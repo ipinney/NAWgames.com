@@ -8,8 +8,9 @@
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { width: 100%; height: 100%; background: #070b1c; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif; color: #fff; }
   canvas#c { position: fixed; z-index: 1; display: block; touch-action: none; }
-  .screen { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: center; background: radial-gradient(circle at 50% 30%, #1d2a5e 0%, #070b1c 75%); padding: 20px; text-align: center; overflow-y: auto; }
+  .screen { position: fixed; inset: 0; z-index: 100; display: none; flex-direction: column; align-items: center; justify-content: flex-start; background: radial-gradient(circle at 50% 30%, #1d2a5e 0%, #070b1c 75%); padding: 20px; text-align: center; overflow-y: auto; }
   .screen.show { display: flex; }
+  .screen > :first-child { margin-top: auto; } .screen > :last-child { margin-bottom: auto; }
   .screen.dim { background: rgba(7, 11, 28, 0.82); }
   h1 { font-size: clamp(40px, 11vw, 74px); line-height: 0.95; letter-spacing: 1px; background: linear-gradient(180deg, #fff9c4, #ffd54f 45%, #ff8a65); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 0 #6a1b9a) drop-shadow(0 0 18px rgba(255, 213, 79, 0.5)); animation: bob 2.2s ease-in-out infinite; }
   h2 { font-size: clamp(30px, 8vw, 48px); color: #ffd54f; text-shadow: 0 3px 0 #6a1b9a; margin-bottom: 8px; }
@@ -17,8 +18,8 @@
   .btn { border: none; border-radius: 18px; padding: 15px 34px; font-size: 24px; font-weight: 800; color: #3a1500; background: linear-gradient(180deg, #ffe082, #ffb300); box-shadow: 0 6px 0 #c67c00, 0 10px 24px rgba(0, 0, 0, 0.4); margin: 8px; cursor: pointer; font-family: inherit; transition: transform 0.08s; }
   .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c67c00; }
   .btn.alt { background: linear-gradient(180deg, #80deea, #26c6da); color: #00303a; box-shadow: 0 6px 0 #00838f, 0 10px 24px rgba(0, 0, 0, 0.4); font-size: 19px; padding: 12px 24px; }
-  .levels { display: grid; grid-template-columns: repeat(5, 58px); gap: 10px; margin: 14px 0 6px; }
-  .lv { width: 58px; height: 64px; border-radius: 14px; border: none; font-family: inherit; font-weight: 800; font-size: 22px; color: #fff; background: linear-gradient(180deg, #5c6bc0, #303f9f); box-shadow: 0 4px 0 #1a237e; cursor: pointer; position: relative; padding-top: 4px; }
+  .levels { display: grid; grid-template-columns: repeat(5, 58px); gap: 8px; margin: 14px 0 6px; }
+  .lv { width: 58px; height: 56px; border-radius: 14px; border: none; font-family: inherit; font-weight: 800; font-size: 22px; color: #fff; background: linear-gradient(180deg, #5c6bc0, #303f9f); box-shadow: 0 4px 0 #1a237e; cursor: pointer; position: relative; padding-top: 4px; }
   .lv small { display: block; font-size: 11px; letter-spacing: -1px; margin-top: 2px; color: #ffd54f; }
   .lv.locked { background: #2a2f4a; box-shadow: 0 4px 0 #161a2e; color: #6b7090; cursor: default; }
   .lv:active:not(.locked) { transform: translateY(3px); box-shadow: 0 1px 0 #1a237e; }
@@ -111,6 +112,11 @@ const THEMES = [
   { name: 'Ocean',   bg: '#03101e', brick: ['#2a6fa8', '#3480bd', '#225e90'], edge: '#143a5e', steel: '#a6c8d8', ball: '#d9fbff', part: ['#7fdbff', '#b3f0ff', '#ffffff'] },
   { name: 'Lava',    bg: '#160705', brick: ['#c2562a', '#d46431', '#a94820'], edge: '#5e230c', steel: '#b8a49c', ball: '#fff1b8', part: ['#ffb74d', '#ff7043', '#ffee58'] },
   { name: 'Galaxy',  bg: '#090418', brick: ['#6a48c9', '#7956d9', '#5a3bb0'], edge: '#2d1a66', steel: '#b8b5d9', ball: '#e9ddff', part: ['#b388ff', '#82b1ff', '#ffffff'] },
+  { name: 'Ice',     bg: '#04121c', brick: ['#7fc4e0', '#94d2ea', '#69b2d2'], edge: '#2f6f8c', steel: '#e3f2fa', ball: '#ffffff', part: ['#e1f5fe', '#b3e5fc', '#ffffff'] },
+  { name: 'Desert',  bg: '#140e05', brick: ['#c9a04a', '#d8b05a', '#b48c3c'], edge: '#6e5220', steel: '#c9bca2', ball: '#fffbe6', part: ['#ffe082', '#ffca28', '#fff8e1'] },
+  { name: 'Neon',    bg: '#05020f', brick: ['#d03ad8', '#e04ee8', '#b52ebd'], edge: '#5d1466', steel: '#7ff6ff', ball: '#e0ffff', part: ['#18ffff', '#ff4dff', '#ffffff'] },
+  { name: 'Jungle',  bg: '#031410', brick: ['#1f8f74', '#26a385', '#187a63'], edge: '#0b4537', steel: '#b5cfa8', ball: '#f1ffd6', part: ['#69f0ae', '#c6ff00', '#ffffff'] },
+  { name: 'Sunset',  bg: '#1a0812', brick: ['#e0704a', '#ec8358', '#c95d3b'], edge: '#7a2c24', steel: '#f2c6b4', ball: '#fff3e0', part: ['#ffab91', '#ff80ab', '#ffe57f'] },
 ];
 
 // ---------- levels ----------
@@ -169,6 +175,81 @@ const LEVELS = [
     gaps: [[9, 19, 4, 'h'], [47, 19, 4, 'h']],
     orbs: [[28, 30, 'burst'], [28, 18, 'split'], [18, 28, 'split'], [38, 28, 'split'], [4, 55, 'burst'], [52, 55, 'burst'], [16, 55, 'split'], [42, 55, 'split'], [10, 6, 'bomb'], [4, 6, 'split'], [54, 6, 'split'], [9, 14, 'burst'], [47, 14, 'burst']],
     heroAt: [28, 8] },
+  { name: 'Zig Zag', hero: '🐢', theme: 5, entrance: [8, 15],
+    chambers: [[4, 62, 50, 7], [48, 52, 6, 10], [8, 46, 46, 6], [8, 36, 6, 10], [8, 30, 40, 6]],
+    gaps: [[48, 30, 6, 'v'], [20, 29, 8, 'h']],
+    orbs: [[10, 15, 'split'], [25, 10, 'burst'], [50, 18, 'split'], [30, 20, 'bomb'], [56, 40, 'split'], [25, 56, 'burst'], [36, 40, 'split']],
+    heroAt: [40, 6] },
+  { name: 'The Spiral', hero: '🐌', theme: 6, entrance: [27, 32],
+    chambers: [[27, 50, 6, 19], [10, 44, 23, 6], [10, 14, 6, 30], [10, 14, 40, 6], [44, 14, 6, 22], [24, 30, 26, 6]],
+    gaps: [[23, 30, 6, 'v'], [27, 43, 6, 'h']],
+    orbs: [[36, 23, 'burst'], [20, 38, 'split'], [3, 30, 'split'], [54, 30, 'burst'], [30, 4, 'bomb'], [50, 58, 'split'], [8, 58, 'burst'], [38, 40, 'split']],
+    heroAt: [24, 22] },
+  { name: 'Two Doors', hero: '🦉', theme: 7, entrance: [26, 33],
+    chambers: [[16, 48, 28, 21]],
+    gaps: [[15, 52, 6, 'v'], [44, 52, 6, 'v'], [17, 47, 6, 'h'], [37, 47, 6, 'h']],
+    orbs: [[6, 40, 'burst'], [52, 40, 'burst'], [6, 58, 'split'], [52, 58, 'split'], [20, 30, 'split'], [38, 30, 'split'], [29, 20, 'bomb'], [10, 12, 'split'], [48, 12, 'split']],
+    heroAt: [28, 5] },
+  { name: 'The Comb', hero: '🐝', theme: 8, entrance: [6, 12],
+    chambers: [[4, 60, 52, 9], [8, 40, 4, 20], [20, 40, 4, 20], [32, 40, 4, 20], [44, 40, 4, 20]],
+    gaps: [[20, 39, 4, 'h'], [44, 39, 4, 'h']],
+    orbs: [[15, 48, 'split'], [39, 48, 'burst'], [27, 48, 'split'], [51, 50, 'split'], [10, 25, 'burst'], [45, 25, 'burst'], [28, 30, 'split'], [50, 8, 'bomb'], [6, 8, 'split']],
+    heroAt: [27, 8] },
+  { name: 'The Island', hero: '🦔', theme: 9, entrance: [27, 32],
+    chambers: [[6, 63, 48, 6], [6, 20, 48, 6], [6, 20, 6, 49], [48, 20, 6, 49]],
+    gaps: [[26, 26, 8, 'h'], [40, 19, 8, 'h']],
+    orbs: [[20, 34, 'burst'], [37, 52, 'split'], [18, 53, 'split'], [38, 32, 'split'], [29, 8, 'bomb'], [2, 40, 'split'], [56, 40, 'burst'], [12, 8, 'split'], [46, 8, 'burst']],
+    heroAt: [27, 42] },
+  { name: 'Pinball', hero: '🐹', theme: 0, entrance: [26, 33],
+    chambers: [[20, 56, 20, 13], [6, 44, 10, 8], [44, 44, 10, 8], [25, 32, 10, 8], [8, 18, 10, 8], [42, 18, 10, 8]],
+    gaps: [[19, 58, 6, 'v'], [40, 58, 6, 'v'], [26, 55, 8, 'h'], [8, 52, 6, 'h'], [46, 52, 6, 'h'], [27, 40, 6, 'h'], [10, 26, 6, 'h'], [44, 26, 6, 'h']],
+    orbs: [[10, 47, 'burst'], [48, 47, 'burst'], [29, 35, 'split'], [12, 21, 'split'], [46, 21, 'bomb'], [2, 60, 'split'], [55, 60, 'split'], [29, 22, 'burst']],
+    heroAt: [28, 4] },
+  { name: 'The Long Way', hero: '🐻', theme: 1, entrance: [5, 8],
+    chambers: [[4, 8, 6, 61], [4, 8, 52, 6], [50, 8, 6, 48]],
+    gaps: [[50, 56, 6, 'h'], [49, 40, 6, 'v']],
+    orbs: [[20, 25, 'burst'], [36, 25, 'split'], [20, 45, 'split'], [36, 45, 'burst'], [28, 35, 'bomb'], [44, 62, 'split'], [14, 62, 'split'], [29, 3, 'split'], [53, 62, 'burst']],
+    heroAt: [28, 57] },
+  { name: 'Lightning', hero: '🦅', theme: 2, entrance: [6, 13],
+    chambers: [[4, 58, 16, 11], [14, 50, 16, 8], [24, 42, 16, 8], [16, 34, 14, 8], [8, 26, 14, 8]],
+    gaps: [[10, 25, 8, 'h'], [40, 43, 6, 'v']],
+    orbs: [[48, 30, 'burst'], [48, 55, 'split'], [34, 60, 'split'], [3, 40, 'split'], [30, 15, 'burst'], [20, 8, 'bomb'], [52, 8, 'split'], [36, 28, 'split']],
+    heroAt: [42, 6] },
+  { name: 'Hourglass', hero: '🦋', theme: 3, entrance: [27, 32],
+    chambers: [[10, 58, 40, 11], [20, 52, 20, 6], [26, 40, 8, 12], [20, 34, 20, 6], [10, 24, 40, 10]],
+    gaps: [[14, 23, 6, 'h'], [40, 23, 6, 'h']],
+    orbs: [[4, 40, 'burst'], [54, 40, 'burst'], [12, 44, 'split'], [44, 44, 'split'], [29, 12, 'bomb'], [8, 10, 'split'], [50, 10, 'split'], [4, 62, 'split'], [54, 62, 'split']],
+    heroAt: [27, 5] },
+  { name: 'The Castle', hero: '🐯', theme: 4, entrance: [27, 32],
+    chambers: [[12, 46, 36, 23], [12, 24, 8, 22], [40, 24, 8, 22]],
+    gaps: [[13, 23, 6, 'h'], [41, 23, 6, 'h'], [26, 45, 8, 'h']],
+    orbs: [[29, 40, 'burst'], [23, 26, 'split'], [35, 26, 'split'], [4, 50, 'split'], [54, 50, 'split'], [4, 20, 'burst'], [54, 20, 'burst'], [29, 8, 'bomb'], [14, 8, 'split'], [44, 8, 'split']],
+    heroAt: [27, 30] },
+  { name: 'Pipes', hero: '🐊', theme: 5, entrance: [8, 13],
+    chambers: [[6, 62, 50, 7], [8, 20, 4, 42], [28, 30, 4, 32], [48, 40, 4, 22]],
+    gaps: [[8, 19, 4, 'h'], [28, 29, 4, 'h'], [48, 39, 4, 'h']],
+    orbs: [[18, 45, 'burst'], [38, 50, 'split'], [18, 30, 'split'], [38, 30, 'burst'], [52, 20, 'split'], [3, 10, 'split'], [16, 6, 'bomb'], [44, 6, 'split'], [55, 50, 'split']],
+    heroAt: [27, 6] },
+  { name: 'Rocket', hero: '🐵', theme: 6, entrance: [27, 32],
+    chambers: [[26, 56, 8, 13], [22, 24, 16, 32], [14, 44, 8, 12], [38, 44, 8, 12], [26, 16, 8, 8]],
+    gaps: [[27, 15, 6, 'h'], [15, 56, 6, 'h'], [39, 56, 6, 'h']],
+    orbs: [[8, 30, 'burst'], [49, 30, 'burst'], [10, 61, 'split'], [47, 61, 'split'], [14, 10, 'bomb'], [36, 8, 'split'], [3, 48, 'split'], [54, 48, 'burst']],
+    heroAt: [49, 5] },
+  { name: 'Crossroads', hero: '🐺', theme: 7, entrance: [27, 32],
+    chambers: [[26, 12, 8, 57], [4, 36, 52, 8]],
+    gaps: [[8, 35, 6, 'h'], [46, 44, 6, 'h'], [27, 11, 6, 'h']],
+    orbs: [[14, 20, 'burst'], [44, 20, 'split'], [14, 55, 'split'], [44, 55, 'burst'], [48, 5, 'bomb'], [19, 27, 'split'], [40, 50, 'split'], [6, 60, 'split'], [52, 60, 'split']],
+    heroAt: [7, 7] },
+  { name: 'The Vault', hero: '🦝', theme: 8, entrance: [28, 31],
+    chambers: [[26, 52, 8, 17], [10, 40, 40, 12], [10, 20, 40, 6]],
+    gaps: [[44, 39, 3, 'h'], [14, 26, 4, 'h']],
+    orbs: [[4, 30, 'burst'], [54, 30, 'burst'], [29, 31, 'bomb'], [20, 22, 'burst'], [38, 22, 'split'], [6, 58, 'split'], [50, 58, 'split'], [14, 8, 'split'], [44, 8, 'burst']],
+    heroAt: [27, 7] },
+  { name: 'Dino Volcano', hero: '🦖', theme: 9, entrance: [27, 32],
+    chambers: [[18, 54, 24, 15], [27, 24, 6, 30], [16, 16, 28, 8], [8, 40, 19, 5], [33, 40, 19, 5]],
+    gaps: [[9, 45, 6, 'h'], [45, 45, 6, 'h'], [20, 15, 6, 'h'], [34, 15, 6, 'h']],
+    orbs: [[6, 56, 'burst'], [52, 56, 'burst'], [10, 30, 'split'], [46, 30, 'split'], [20, 32, 'split'], [38, 32, 'split'], [29, 19, 'bomb'], [8, 8, 'split'], [50, 8, 'split'], [4, 22, 'split'], [54, 22, 'split']],
+    heroAt: [27, 3] },
 ];
 
 const ORB_STYLE = {
@@ -327,7 +408,7 @@ const idx = (c, r) => r * COLS + c;
 // ============================================================
 function buildLevel(n) {
   const L = LEVELS[n];
-  theme = THEMES[n % THEMES.length];
+  theme = THEMES[L.theme != null ? L.theme : n % 5];
   grid = new Uint8Array(COLS * ROWS);
   shade = new Uint8Array(COLS * ROWS);
   orbAt = new Int16Array(COLS * ROWS).fill(-1);
