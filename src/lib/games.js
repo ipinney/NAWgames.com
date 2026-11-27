@@ -3,6 +3,15 @@
 
 const GAMES = [
   {
+    slug: 'dirt-bike-racing',
+    title: 'Dirt Bike Racing',
+    creator: 'Nolan',
+    description: 'Hold GO and race four rival riders over hills, ramps and whoops. Fly off the big jumps and lean back for a BACKFLIP to fill your nitro, then blast past the pack. Grab coins, boost pads and mystery boxes for shields, magnets and double coins. Spend your coins in the garage on a bigger engine, turbo gears, springs and a coin magnet. Finish 3rd or 2nd for a trophy and a sticker. Finish 1st and you open a golden prize box with a brand new special bike. Five tracks: Sunny Hills, Muddy Swamp, Desert Dunes, Snowy Peaks and Volcano Valley.',
+    createdAt: '2026-11-27',
+    thumbnail: '/images/dirt-bike-racing-preview.png',
+    color: 'from-amber-400 to-orange-700',
+  },
+  {
     slug: 'ball-avalanche',
     title: 'Ball Avalanche',
     creator: 'Ivan',
