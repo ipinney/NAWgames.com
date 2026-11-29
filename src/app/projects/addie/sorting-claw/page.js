@@ -125,7 +125,7 @@ export default function SortingClawPage() {
           </div>
         </Section>
 
-        <Section title="The design" sub="The parts every design shares. The arm itself is one of three designs, built and checked in 3D.">
+        <Section title="The design" sub="Picked Nov 29: design C, the Lift Tower. Built and checked in 3D with real part sizes.">
           <div className="grid sm:grid-cols-2 gap-3">
             {DESIGN.map(([t, d]) => (
               <div key={t} className="bg-naw-card rounded-2xl border border-naw-cyan/20 p-4">
@@ -136,10 +136,10 @@ export default function SortingClawPage() {
           </div>
         </Section>
 
-        <Section title="Parts every design needs" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} plus the arm parts for the design you pick, and about $25 of store items. Order by Dec 12.`}>
+        <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} online before shipping, plus store items and about 450 g of PLA. Order by Dec 12.`}>
           <Link href={`${BASE}/designs`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
-            <div className="text-white font-bold">Compare the 3 designs</div>
-            <div className="text-white/60 text-sm">Kit Arm, Claw Crane, Lift Tower: 3D models, checks, and parts for each.</div>
+            <div className="text-white font-bold">See the Lift Tower in 3D</div>
+            <div className="text-white/60 text-sm">And the two designs we passed on, with every fit check.</div>
           </Link>
           <div className="space-y-2">
             {ORDER.map((p) => (

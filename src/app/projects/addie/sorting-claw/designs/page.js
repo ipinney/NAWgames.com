@@ -81,7 +81,7 @@ export default function DesignsPage() {
                   </a>
                   <div className="flex items-center gap-2 mt-3 flex-wrap">
                     <h3 className="text-white font-bold text-lg">{info.name}</h3>
-                    {d.key === REC && <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-naw-green text-naw-dark">Recommended</span>}
+                    {d.key === REC && <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-naw-green text-naw-dark">Picked Nov 29</span>}
                   </div>
                   <p className="text-white/70 text-sm mt-1">{info.how}</p>
                   <p className="text-white/50 text-xs mt-1">{info.moves}</p>
