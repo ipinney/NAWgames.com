@@ -54,8 +54,8 @@ export default function SortingClawPage() {
           <div className="grid md:grid-cols-2 gap-4 mt-8">
             <div className="rounded-2xl border border-naw-cyan/30 bg-naw-cyan/10 p-4">
               <div className="text-naw-cyan text-xs font-semibold">The big question</div>
-              <div className="text-white font-semibold mt-1">Which kind of item does my claw sort into the right bin most often?</div>
-              <div className="text-white/55 text-sm mt-1">Use the exact words Addie turned in on Nov 18 on the board.</div>
+              <div className="text-white font-semibold mt-1">Can a claw tell the difference between trash and recycling?</div>
+              <div className="text-white/55 text-sm mt-1">Recycling: empty aluminum cans. Trash: used paper napkins. Count how many of each land in the right bin.</div>
             </div>
             <div className="rounded-2xl border border-naw-green/30 bg-naw-green/10 p-4">
               <div className="text-naw-green text-xs font-semibold">The big idea</div>
@@ -122,16 +122,18 @@ export default function SortingClawPage() {
           </div>
         </Section>
 
-        <Section title="Decision needed before lock">
-          <div className="rounded-2xl border-2 border-dashed border-naw-orange/50 bg-naw-orange/5 p-5 text-sm text-white/75 space-y-2">
-            <div className="text-white font-bold">What goes in the trash bin?</div>
-            <p>
-              Cardboard and aluminum cans are both recycling in Houston, so with only those two items the trash bin never gets
-              used. Pick the test items:
-            </p>
-            <p><span className="text-white font-semibold">A.</span> Recycling: cans and cardboard. Trash: chip bags. Chip bags are shiny like cans, so they are a good trick item, just like the MIT robot getting fooled.</p>
-            <p><span className="text-white font-semibold">B.</span> Recycling: cans and cardboard. Trash: used paper napkins or paper plates. Brown and white like cardboard, so they test the other side.</p>
-            <p><span className="text-white font-semibold">C.</span> Both trick items: chip bags and napkins. More to test, more rounds.</p>
+        <Section title="Test items">
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="bg-naw-card rounded-2xl border border-naw-green/30 p-4">
+              <div className="text-naw-green text-xs font-semibold">Recycling bin</div>
+              <div className="text-white font-bold mt-0.5">Empty aluminum cans</div>
+              <div className="text-white/55 text-sm mt-1">Rinsed and dry. Shiny metal.</div>
+            </div>
+            <div className="bg-naw-card rounded-2xl border border-naw-orange/30 p-4">
+              <div className="text-naw-orange text-xs font-semibold">Trash bin</div>
+              <div className="text-white font-bold mt-0.5">Used paper napkins</div>
+              <div className="text-white/55 text-sm mt-1">Dirty paper napkins go in the trash, not recycling. Crumpled into a ball about the size of a can.</div>
+            </div>
           </div>
         </Section>
 
