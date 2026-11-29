@@ -18,7 +18,7 @@ export const PHASES = [
   { title: 'Switch projects', when: 'Nov 15', status: 'done', text: 'Moved from the MS-2000 laser to a claw that sorts trash and recycling.' },
   { title: 'Question', when: 'Nov 18', status: 'done', text: 'Turned in at school.' },
   { title: 'Research, sources, Catholic connection', when: 'Due Dec 2', status: 'now', text: 'Four research notes, three sources, and the faith connection. Addie writes them in her own words.', href: `${BASE}/research` },
-  { title: 'Lock the requirements', when: 'By Dec 5', status: 'next', text: 'Test items set: cans for recycling, used paper napkins for trash. Lock the list below, then design and parts.' },
+  { title: 'Lock the requirements', when: 'Nov 29', status: 'done', text: 'All 8 locked. Cans for recycling, used paper napkins for trash.' },
   { title: 'Hypothesis', when: 'Due Dec 9', status: 'next', text: 'Her guess about whether the claw can tell cans from paper, and why. The research notes help here.' },
   { title: 'Design and order parts', when: 'Dec 6 to Dec 12', status: 'next', text: 'Pick the design that meets every requirement, then order.' },
   { title: 'Build and practice', when: 'Dec 13 to Jan 3', status: 'next', text: 'Build the base, the arm, the claw, the sensor, and the two bins. Practice runs over winter break.' },
@@ -29,14 +29,14 @@ export const PHASES = [
 
 // Functional requirements: what it must do, not which parts. Draft until locked.
 export const REQUIREMENTS = [
-  ['Tells the items apart', 'Decides by itself whether each item is trash or recycling. No person tells it.'],
-  ['Picks up one item at a time', 'A claw grabs a single item from the pickup spot and holds it without dropping it.'],
-  ['Strong enough, gentle enough', 'Lifts an empty soda can and a used paper napkin, without crushing the can.'],
-  ['Puts it in the right bin', 'Moves the item over the trash bin or the recycling bin and lets go.'],
-  ['Does not tip over', 'A wide, heavy base so the arm can swing while holding an item.'],
-  ['Same test every time', 'Items go in the same pickup spot, in the same light, so every round is fair.'],
-  ['Kid built and kid run', 'Addie builds it, starts it, and counts the results herself.'],
-  ['Fun to watch', 'Googly eyes, and the bins built into the robot, so the judges remember it.'],
+  ['Tells the items apart', 'Decides by itself whether each item is trash (a used napkin) or recycling (a can). No person tells it.'],
+  ['Picks up one item at a time', 'Addie sets each item on a marked pickup spot. The claw grabs it from there and holds it without dropping it.'],
+  ['Strong enough, gentle enough', 'Lifts an empty soda can and a crumpled napkin, without crushing the can.'],
+  ['Shows its choice, then the right bin', 'Before it lets go, a light or sound shows what it decided: one for recycling, a different one for trash. Then it drops the item in that bin.'],
+  ['Does not tip over', 'A wide, heavy base so the arm can swing while holding an item. The whole robot, bins included, fits on the 3 foot fair table and stays put with no tape or clamps.'],
+  ['Same test every time', '10 cans and 10 napkins per round, in mixed-up order, on the same pickup spot in the same light. 3 rounds on 3 different days, 60 sorts in all.'],
+  ['Kid built and kid run', 'Addie does the building and testing. A grown-up helps only with tools and safety.'],
+  ['Fun to watch', 'Googly eyes, and the two bins built into its tummy, so the judges remember it.'],
 ];
 
 export const RESEARCH = [

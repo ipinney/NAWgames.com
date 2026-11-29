@@ -111,7 +111,7 @@ export default function SortingClawPage() {
           </ol>
         </Section>
 
-        <Section title="Requirements (draft)" sub="What the claw must do, not which parts it uses. Lock this list first; the design and parts list come after.">
+        <Section title="Requirements (locked Nov 29)" sub="What the claw must do, not which parts it uses. The design and parts list are built to meet every one.">
           <div className="grid sm:grid-cols-2 gap-3">
             {REQUIREMENTS.map(([t, d], i) => (
               <div key={t} className="bg-naw-card rounded-2xl border border-white/10 p-4">
