@@ -1,0 +1,554 @@
+{
+ "designs": [
+  {
+   "key": "a",
+   "title": "A: Kit Arm",
+   "checks": [
+    {
+     "name": "Claw opens wider than the can",
+     "ok": true,
+     "value": "112 mm",
+     "need": "76 mm",
+     "note": "printed fingers; stock fingers open about 45 mm, too small for a 66 mm can"
+    },
+    {
+     "name": "Reaches the pickup X",
+     "ok": true,
+     "value": "forearm -38 deg",
+     "need": "-55 deg or less steep",
+     "note": "grabbing 75 mm off the board (on a 25 mm pickup pad) needs the forearm pointing 38 deg down; estimated limit about 55. Check on arrival"
+    },
+    {
+     "name": "Reaches both funnels",
+     "ok": true,
+     "value": "150 mm left and right",
+     "need": "inside the arm range",
+     "note": ""
+    },
+    {
+     "name": "Lifts the can over the tummy box",
+     "ok": true,
+     "value": "18 mm clear",
+     "need": "10 mm",
+     "note": "tummy boxes can only be 160 mm tall; highest grip 228 mm"
+    },
+    {
+     "name": "Camera sees the whole can",
+     "ok": true,
+     "value": "93% of the view used",
+     "need": "under 100%",
+     "note": "222 mm from the X; a can fills about 69% of the picture height"
+    },
+    {
+     "name": "Shoulder motor strong enough",
+     "ok": true,
+     "value": "4.1x",
+     "need": "2x",
+     "note": "needs 2.20 kg-cm arm straight out with a can, MG996R has 9"
+    },
+    {
+     "name": "Elbow motor strong enough",
+     "ok": false,
+     "value": "1.4x",
+     "need": "2x",
+     "note": "needs 1.25 kg-cm with the arm straight out, MG90S has 1.8; may sag or buzz holding a can far out"
+    },
+    {
+     "name": "Nothing bumps into anything",
+     "ok": true,
+     "value": "0 mm3 overlap",
+     "need": "0",
+     "note": "grab, lift, swing to each funnel"
+    },
+    {
+     "name": "Fits the 3 ft table",
+     "ok": true,
+     "value": "24 x 18 in board",
+     "need": "36 x 30 in table",
+     "note": "leaves 12 in behind for the trifold board"
+    }
+   ],
+   "Hb": 160,
+   "lift": 141,
+   "zmax": 228,
+   "kb": 198
+  },
+  {
+   "key": "b",
+   "title": "B: Claw Crane",
+   "checks": [
+    {
+     "name": "Claw opens wider than the can",
+     "ok": true,
+     "value": "110 mm",
+     "need": "76 mm",
+     "note": "3 printed fingers"
+    },
+    {
+     "name": "Reaches the pickup X",
+     "ok": true,
+     "value": "150 mm out",
+     "need": "boom tip over the X",
+     "note": "boom length is fixed"
+    },
+    {
+     "name": "Reaches both funnels",
+     "ok": true,
+     "value": "150 mm left and right",
+     "need": "boom tip over each funnel",
+     "note": "the turntable turns 90 each way"
+    },
+    {
+     "name": "Lifts the can over the tummy box",
+     "ok": true,
+     "value": "25 mm clear",
+     "need": "10 mm",
+     "note": "tummy boxes 200 mm tall"
+    },
+    {
+     "name": "Camera sees the whole can",
+     "ok": true,
+     "value": "85% of the view used",
+     "need": "under 100%",
+     "note": "222 mm from the X; a can fills about 69% of the picture height"
+    },
+    {
+     "name": "Winch strong enough",
+     "ok": true,
+     "value": "19x",
+     "need": "2x",
+     "note": "68 g on a 10 mm spool, FS90R"
+    },
+    {
+     "name": "Claw hangs still",
+     "ok": false,
+     "value": "swings on the string",
+     "need": "no swing",
+     "note": "turn slowly and wait 1 s before letting go; a top switch resets the winch each time"
+    },
+    {
+     "name": "Nothing bumps into anything",
+     "ok": true,
+     "value": "0 mm3 overlap",
+     "need": "0",
+     "note": "grab, lift, swing to each funnel"
+    },
+    {
+     "name": "Fits the 3 ft table",
+     "ok": true,
+     "value": "24 x 18 in board",
+     "need": "36 x 30 in table",
+     "note": "leaves 12 in behind for the trifold board"
+    }
+   ],
+   "Hb": 200.0,
+   "lift": 213,
+   "zmax": 275,
+   "kb": 315
+  },
+  {
+   "key": "c",
+   "title": "C: Lift Tower",
+   "checks": [
+    {
+     "name": "Claw opens wider than the can",
+     "ok": true,
+     "value": "112 mm",
+     "need": "76 mm",
+     "note": "printed wide fingers"
+    },
+    {
+     "name": "Reaches the pickup X",
+     "ok": true,
+     "value": "150 mm out, grip 62 mm up",
+     "need": "carriage clears the base",
+     "note": "carriage bottom 20 mm above the turntable"
+    },
+    {
+     "name": "Reaches both funnels",
+     "ok": true,
+     "value": "150 mm left and right",
+     "need": "boom tip over each funnel",
+     "note": "turntable turns 90 each way"
+    },
+    {
+     "name": "Lifts the can over the tummy box",
+     "ok": true,
+     "value": "42 mm clear",
+     "need": "10 mm",
+     "note": "tummy boxes 200 mm tall"
+    },
+    {
+     "name": "Camera sees the whole can",
+     "ok": true,
+     "value": "85% of the view used",
+     "need": "under 100%",
+     "note": "222 mm from the X; a can fills about 69% of the picture height"
+    },
+    {
+     "name": "Lift motor strong enough",
+     "ok": true,
+     "value": "9x",
+     "need": "2x",
+     "note": "carriage plus can 146 g on a 10 mm gear, FS90R"
+    },
+    {
+     "name": "Claw hangs still",
+     "ok": true,
+     "value": "rigid carriage",
+     "need": "no swing",
+     "note": "rides on the column; two switches mark top and bottom"
+    },
+    {
+     "name": "Nothing bumps into anything",
+     "ok": true,
+     "value": "0 mm3 overlap",
+     "need": "0",
+     "note": "grab, lift, swing to each funnel"
+    },
+    {
+     "name": "Fits the 3 ft table",
+     "ok": true,
+     "value": "24 x 18 in board",
+     "need": "36 x 30 in table",
+     "note": "leaves 12 in behind for the trifold board"
+    }
+   ],
+   "Hb": 200.0,
+   "lift": 230,
+   "zmax": 292,
+   "kb": 304
+  }
+ ],
+ "dims": {
+  "can_d": {
+   "mm": 66.0,
+   "basis": "ds",
+   "note": "12 oz soda can body (Crown 211, 66 mm)"
+  },
+  "can_h": {
+   "mm": 122.2,
+   "basis": "ds",
+   "note": "12 oz can height (Crown, 122.22 mm)"
+  },
+  "can_g": {
+   "mm": 14.9,
+   "basis": "ds",
+   "note": "empty 12 oz can, about 14.9 g"
+  },
+  "napkin_d": {
+   "mm": 60.0,
+   "basis": "pick",
+   "note": "used napkin crumpled to a ball about can-width"
+  },
+  "grip_from_bottom": {
+   "mm": 50.0,
+   "basis": "pick",
+   "note": "claw grabs the can 50 mm up from its bottom"
+  },
+  "table_w": {
+   "mm": 914.4,
+   "basis": "ds",
+   "note": "3 ft fair table"
+  },
+  "table_d": {
+   "mm": 762.0,
+   "basis": "est",
+   "note": "30 in deep table (check at the Parish Hall)"
+  },
+  "board_w": {
+   "mm": 609.6,
+   "basis": "pick",
+   "note": "24 in base board"
+  },
+  "board_d": {
+   "mm": 457.2,
+   "basis": "pick",
+   "note": "18 in base board"
+  },
+  "board_t": {
+   "mm": 12.0,
+   "basis": "pick",
+   "note": "1/2 in plywood"
+  },
+  "pick_r": {
+   "mm": 150.0,
+   "basis": "pick",
+   "note": "pickup X is 150 mm in front of the robot center"
+  },
+  "bin_r": {
+   "mm": 150.0,
+   "basis": "pick",
+   "note": "funnels 150 mm left and right of the robot center"
+  },
+  "husky_w": {
+   "mm": 52.0,
+   "basis": "ds",
+   "note": "SEN0305 board"
+  },
+  "husky_h": {
+   "mm": 44.5,
+   "basis": "ds",
+   "note": "SEN0305 with mounting tab"
+  },
+  "husky_t": {
+   "mm": 12.3,
+   "basis": "ds",
+   "note": "board plus lens side plus screen side"
+  },
+  "husky_hfov": {
+   "mm": 60.0,
+   "basis": "est",
+   "note": "OV2640 stock lens, horizontal (not published for v1)"
+  },
+  "husky_vfov": {
+   "mm": 45.0,
+   "basis": "est",
+   "note": "vertical"
+  },
+  "bit_w": {
+   "mm": 52.0,
+   "basis": "ds",
+   "note": "micro:bit"
+  },
+  "bit_h": {
+   "mm": 42.0,
+   "basis": "ds",
+   "note": "micro:bit"
+  },
+  "drv_w": {
+   "mm": 65.0,
+   "basis": "ds",
+   "note": "Waveshare Servo Driver for micro:bit 65 x 36"
+  },
+  "drv_h": {
+   "mm": 36.0,
+   "basis": "ds",
+   "note": ""
+  },
+  "mg996_l": {
+   "mm": 40.7,
+   "basis": "ds",
+   "note": "MG996R"
+  },
+  "mg996_w": {
+   "mm": 19.7,
+   "basis": "ds",
+   "note": ""
+  },
+  "mg996_h": {
+   "mm": 42.9,
+   "basis": "ds",
+   "note": ""
+  },
+  "mg996_kgcm": {
+   "mm": 9.0,
+   "basis": "ds",
+   "note": "MG996R at 4.8 V"
+  },
+  "mg90_l": {
+   "mm": 22.8,
+   "basis": "ds",
+   "note": "MG90S"
+  },
+  "mg90_w": {
+   "mm": 12.2,
+   "basis": "ds",
+   "note": ""
+  },
+  "mg90_h": {
+   "mm": 28.5,
+   "basis": "ds",
+   "note": ""
+  },
+  "mg90_kgcm": {
+   "mm": 1.8,
+   "basis": "ds",
+   "note": "MG90S at 4.8 V"
+  },
+  "mg90_g": {
+   "mm": 13.4,
+   "basis": "ds",
+   "note": ""
+  },
+  "fs90r_l": {
+   "mm": 23.2,
+   "basis": "ds",
+   "note": "FS90R continuous"
+  },
+  "fs90r_w": {
+   "mm": 12.5,
+   "basis": "ds",
+   "note": ""
+  },
+  "fs90r_h": {
+   "mm": 22.0,
+   "basis": "ds",
+   "note": ""
+  },
+  "fs90r_kgcm": {
+   "mm": 1.3,
+   "basis": "ds",
+   "note": "FS90R at 4.8 V"
+  },
+  "wa_plate_l": {
+   "mm": 149.6,
+   "basis": "ds",
+   "note": "base plate"
+  },
+  "wa_plate_w": {
+   "mm": 80.0,
+   "basis": "ds",
+   "note": ""
+  },
+  "wa_feet": {
+   "mm": 9.37,
+   "basis": "ds",
+   "note": "standoff feet"
+  },
+  "wa_deck_z": {
+   "mm": 36.2,
+   "basis": "ds",
+   "note": "turntable deck top above the table"
+  },
+  "wa_deck": {
+   "mm": 60.0,
+   "basis": "ds",
+   "note": "60 x 60 deck"
+  },
+  "wa_box_w": {
+   "mm": 59.8,
+   "basis": "ds",
+   "note": "shoulder bracket"
+  },
+  "wa_box_d": {
+   "mm": 42.7,
+   "basis": "ds",
+   "note": ""
+  },
+  "wa_shoulder_z": {
+   "mm": 49.84,
+   "basis": "ds",
+   "note": "shoulder pivot above the deck"
+  },
+  "wa_reach": {
+   "mm": 167.0,
+   "basis": "ds",
+   "note": "shoulder to gripper tip, arm level"
+  },
+  "wa_L1": {
+   "mm": 90.0,
+   "basis": "est",
+   "note": "upper arm pivot to pivot"
+  },
+  "wa_L2": {
+   "mm": 120.0,
+   "basis": "est",
+   "note": "forearm elbow to wrist"
+  },
+  "wa_shoulder_fwd": {
+   "mm": 10.0,
+   "basis": "est",
+   "note": "shoulder pivot ahead of the turn axis"
+  },
+  "wa_stock_open": {
+   "mm": 45.0,
+   "basis": "est",
+   "note": "stock flat fingers, tip gap fully open (photos)"
+  },
+  "wa_link_g": {
+   "mm": 25.0,
+   "basis": "est",
+   "note": "each aluminum link"
+  },
+  "wa_a1": {
+   "mm": [
+    35.0,
+    135.0
+   ],
+   "basis": "est",
+   "note": "upper arm angle range from level"
+  },
+  "wa_a2": {
+   "mm": [
+    -55.0,
+    35.0
+   ],
+   "basis": "est",
+   "note": "forearm angle range from level"
+  },
+  "wa_rel": {
+   "mm": [
+    25.0,
+    165.0
+   ],
+   "basis": "est",
+   "note": "upper arm minus forearm angle (linkage limit)"
+  },
+  "fing_pivot_gap": {
+   "mm": 30.0,
+   "basis": "est",
+   "note": "gear pivot spacing (stock gears kept)"
+  },
+  "fing_len": {
+   "mm": 75.0,
+   "basis": "pick",
+   "note": "printed finger length"
+  },
+  "fing_grip_at": {
+   "mm": 50.0,
+   "basis": "pick",
+   "note": "grip pads 50 mm out from the pivots"
+  },
+  "fing_open_deg": {
+   "mm": 55.0,
+   "basis": "pick",
+   "note": "each finger swings 55 deg open"
+  },
+  "fing_g": {
+   "mm": 18.0,
+   "basis": "est",
+   "note": "pair of PLA fingers"
+  },
+  "tower_top": {
+   "mm": 420.0,
+   "basis": "pick",
+   "note": "crane tower top above the table (raised from 380 so the can clears the tummy boxes)"
+  },
+  "riser_a": {
+   "mm": 25.0,
+   "basis": "pick",
+   "note": "design A: pickup pad 25 mm tall so the arm can reach down to it"
+  },
+  "claw3_open": {
+   "mm": 110.0,
+   "basis": "pick",
+   "note": "3-finger claw open circle"
+  },
+  "claw3_h": {
+   "mm": 45.0,
+   "basis": "pick",
+   "note": "claw hub height"
+  },
+  "claw3_fing": {
+   "mm": 60.0,
+   "basis": "pick",
+   "note": "claw finger length"
+  },
+  "spool_r": {
+   "mm": 10.0,
+   "basis": "pick",
+   "note": "winch / pinion radius"
+  },
+  "col_top": {
+   "mm": 400.0,
+   "basis": "pick",
+   "note": "lift column top"
+  },
+  "body_h_tall": {
+   "mm": 200.0,
+   "basis": "pick",
+   "note": "tummy bin box height for B and C"
+  }
+ }
+}
