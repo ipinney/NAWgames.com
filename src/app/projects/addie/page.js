@@ -5,6 +5,18 @@ import { useState } from 'react';
 
 const PROJECTS = [
   {
+    slug: 'sorting-claw',
+    title: 'The Sorting Claw',
+    subject: 'Science Fair',
+    emoji: '🦾',
+    description:
+      'A robot claw with googly eyes that decides if each item is trash or recycling, picks it up, and drops it in the right bin in its tummy.',
+    dueLabel: 'Feb 1, 2027',
+    color: 'from-green-500 to-cyan-500',
+    href: '/projects/addie/sorting-claw',
+    tags: ['Due dates', 'Part 2 research', 'Requirements', 'Printable'],
+  },
+  {
     slug: 'house-flipper',
     title: 'House Flipper',
     subject: 'Flip Academy',
@@ -19,11 +31,11 @@ const PROJECTS = [
   {
     slug: 'mosquito-turret',
     title: 'MS-2000 Mosquito Shooter',
-    subject: 'Science Fair',
+    subject: 'Earlier idea',
     emoji: '🦟',
     description:
       'A trainable laser turret with sound effects that tracks a fake mosquito on a fishing line, proves every hit, and records its own data.',
-    dueLabel: 'Feb 1, 2027',
+    badge: 'Switched to the Sorting Claw',
     color: 'from-fuchsia-700 to-lime-500',
     href: '/projects/addie/mosquito-turret',
     tags: ['Fair guide', 'Build guide', 'Print files', 'Learn the science', 'Build your own', '3D models'],
