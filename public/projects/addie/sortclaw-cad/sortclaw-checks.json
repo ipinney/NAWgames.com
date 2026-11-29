@@ -14,9 +14,16 @@
     {
      "name": "Reaches the pickup X",
      "ok": true,
-     "value": "forearm -38 deg",
+     "value": "forearm -34 deg",
      "need": "-55 deg or less steep",
-     "note": "grabbing 75 mm off the board (on a 25 mm pickup pad) needs the forearm pointing 38 deg down; estimated limit about 55. Check on arrival"
+     "note": "grabbing 80 mm off the board (on a 30 mm pickup pad) needs the forearm pointing 34 deg down; estimated limit about 55. Check on arrival"
+    },
+    {
+     "name": "Reaches down to a napkin",
+     "ok": true,
+     "value": "forearm -51 deg",
+     "need": "-55 deg or less steep",
+     "note": "grabs the napkin ball through its middle, 60 mm off the board"
     },
     {
      "name": "Reaches both funnels",
@@ -26,18 +33,18 @@
      "note": ""
     },
     {
+     "name": "Camera sees the whole can",
+     "ok": true,
+     "value": "95% of the view used",
+     "need": "under 100%",
+     "note": "222 mm from the X; a can fills about 69% of the picture height"
+    },
+    {
      "name": "Lifts the can over the tummy box",
      "ok": true,
      "value": "18 mm clear",
      "need": "10 mm",
      "note": "tummy boxes can only be 160 mm tall; highest grip 228 mm"
-    },
-    {
-     "name": "Camera sees the whole can",
-     "ok": true,
-     "value": "93% of the view used",
-     "need": "under 100%",
-     "note": "222 mm from the X; a can fills about 69% of the picture height"
     },
     {
      "name": "Shoulder motor strong enough",
@@ -69,7 +76,7 @@
     }
    ],
    "Hb": 160,
-   "lift": 141,
+   "lift": 136,
    "zmax": 228,
    "kb": 198
   },
@@ -82,7 +89,7 @@
      "ok": true,
      "value": "110 mm",
      "need": "76 mm",
-     "note": "3 printed fingers"
+     "note": "3 printed fingers; grabs 95 mm up, near the top, and the claw body stays 21 mm above the can"
     },
     {
      "name": "Reaches the pickup X",
@@ -92,6 +99,13 @@
      "note": "boom length is fixed"
     },
     {
+     "name": "Reaches down to a napkin",
+     "ok": true,
+     "value": "lowers 295 mm of string",
+     "need": "string long enough",
+     "note": "goes lower for a napkin (30 mm) than for a can (95 mm); the camera decides first"
+    },
+    {
      "name": "Reaches both funnels",
      "ok": true,
      "value": "150 mm left and right",
@@ -99,18 +113,18 @@
      "note": "the turntable turns 90 each way"
     },
     {
-     "name": "Lifts the can over the tummy box",
-     "ok": true,
-     "value": "25 mm clear",
-     "need": "10 mm",
-     "note": "tummy boxes 200 mm tall"
-    },
-    {
      "name": "Camera sees the whole can",
      "ok": true,
      "value": "85% of the view used",
      "need": "under 100%",
      "note": "222 mm from the X; a can fills about 69% of the picture height"
+    },
+    {
+     "name": "Lifts the can over the tummy box",
+     "ok": true,
+     "value": "30 mm clear",
+     "need": "10 mm",
+     "note": "tummy boxes 190 mm tall; tower 18 in tall"
     },
     {
      "name": "Winch strong enough",
@@ -141,10 +155,10 @@
      "note": "leaves 12 in behind for the trifold board"
     }
    ],
-   "Hb": 200.0,
-   "lift": 213,
-   "zmax": 275,
-   "kb": 315
+   "Hb": 190.0,
+   "lift": 208,
+   "zmax": 315,
+   "kb": 331
   },
   {
    "key": "c",
@@ -153,16 +167,23 @@
     {
      "name": "Claw opens wider than the can",
      "ok": true,
-     "value": "112 mm",
+     "value": "110 mm",
      "need": "76 mm",
-     "note": "printed wide fingers"
+     "note": "printed wide fingers; grabs 95 mm up and the boom stays 23 mm above the can"
     },
     {
      "name": "Reaches the pickup X",
      "ok": true,
-     "value": "150 mm out, grip 62 mm up",
+     "value": "150 mm out",
      "need": "carriage clears the base",
-     "note": "carriage bottom 20 mm above the turntable"
+     "note": "carriage bottom 75 mm above the turntable at the grab"
+    },
+    {
+     "name": "Reaches down to a napkin",
+     "ok": true,
+     "value": "10 mm to spare",
+     "need": "carriage clears the base",
+     "note": "goes lower for a napkin (30 mm) than for a can (95 mm); the camera decides first"
     },
     {
      "name": "Reaches both funnels",
@@ -172,18 +193,18 @@
      "note": "turntable turns 90 each way"
     },
     {
-     "name": "Lifts the can over the tummy box",
-     "ok": true,
-     "value": "42 mm clear",
-     "need": "10 mm",
-     "note": "tummy boxes 200 mm tall"
-    },
-    {
      "name": "Camera sees the whole can",
      "ok": true,
      "value": "85% of the view used",
      "need": "under 100%",
      "note": "222 mm from the X; a can fills about 69% of the picture height"
+    },
+    {
+     "name": "Lifts the can over the tummy box",
+     "ok": true,
+     "value": "37 mm clear",
+     "need": "10 mm",
+     "note": "tummy boxes 200 mm tall; column 18 in tall"
     },
     {
      "name": "Lift motor strong enough",
@@ -215,9 +236,9 @@
     }
    ],
    "Hb": 200.0,
-   "lift": 230,
-   "zmax": 292,
-   "kb": 304
+   "lift": 225,
+   "zmax": 332,
+   "kb": 318
   }
  ],
  "dims": {
@@ -244,7 +265,12 @@
   "grip_from_bottom": {
    "mm": 50.0,
    "basis": "pick",
-   "note": "claw grabs the can 50 mm up from its bottom"
+   "note": "A: side claw grabs the can 50 mm up from its bottom"
+  },
+  "grip_top": {
+   "mm": 95.0,
+   "basis": "pick",
+   "note": "B and C: top-down claw grabs the can 95 mm up, near the top, like an arcade claw"
   },
   "table_w": {
    "mm": 914.4,
@@ -511,14 +537,14 @@
    "note": "pair of PLA fingers"
   },
   "tower_top": {
-   "mm": 420.0,
+   "mm": 460.0,
    "basis": "pick",
-   "note": "crane tower top above the table (raised from 380 so the can clears the tummy boxes)"
+   "note": "crane tower top above the table (raised so the can clears the tummy boxes)"
   },
   "riser_a": {
-   "mm": 25.0,
+   "mm": 30.0,
    "basis": "pick",
-   "note": "design A: pickup pad 25 mm tall so the arm can reach down to it"
+   "note": "design A: pickup pad 30 mm tall so the arm can reach down to it"
   },
   "claw3_open": {
    "mm": 110.0,
@@ -541,14 +567,19 @@
    "note": "winch / pinion radius"
   },
   "col_top": {
-   "mm": 400.0,
+   "mm": 450.0,
    "basis": "pick",
    "note": "lift column top"
   },
   "body_h_tall": {
    "mm": 200.0,
    "basis": "pick",
-   "note": "tummy bin box height for B and C"
+   "note": "tummy bin box height for C"
+  },
+  "body_h_b": {
+   "mm": 190.0,
+   "basis": "pick",
+   "note": "tummy bin box height for B"
   }
  }
 }

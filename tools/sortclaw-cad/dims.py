@@ -8,7 +8,8 @@ D = {
     'can_h':        (122.2, 'ds', '12 oz can height (Crown, 122.22 mm)'),
     'can_g':        (14.9, 'ds', 'empty 12 oz can, about 14.9 g'),
     'napkin_d':     (60.0, 'pick', 'used napkin crumpled to a ball about can-width'),
-    'grip_from_bottom': (50.0, 'pick', 'claw grabs the can 50 mm up from its bottom'),
+    'grip_from_bottom': (50.0, 'pick', 'A: side claw grabs the can 50 mm up from its bottom'),
+    'grip_top':     (95.0, 'pick', 'B and C: top-down claw grabs the can 95 mm up, near the top, like an arcade claw'),
 
     # table and board
     'table_w':      (914.4, 'ds', '3 ft fair table'),
@@ -63,14 +64,15 @@ D = {
     'fing_g':       (18.0, 'est', 'pair of PLA fingers'),
 
     # crane / tower choices
-    'tower_top':    (420.0, 'pick', 'crane tower top above the table (raised from 380 so the can clears the tummy boxes)'),
-    'riser_a':      (25.0, 'pick', 'design A: pickup pad 25 mm tall so the arm can reach down to it'),
+    'tower_top':    (460.0, 'pick', 'crane tower top above the table (raised so the can clears the tummy boxes)'),
+    'riser_a':      (30.0, 'pick', 'design A: pickup pad 30 mm tall so the arm can reach down to it'),
     'claw3_open':   (110.0, 'pick', '3-finger claw open circle'),
     'claw3_h':      (45.0, 'pick', 'claw hub height'),
     'claw3_fing':   (60.0, 'pick', 'claw finger length'),
     'spool_r':      (10.0, 'pick', 'winch / pinion radius'),
-    'col_top':      (400.0, 'pick', 'lift column top'),
-    'body_h_tall':  (200.0, 'pick', 'tummy bin box height for B and C'),
+    'col_top':      (450.0, 'pick', 'lift column top'),
+    'body_h_tall':  (200.0, 'pick', 'tummy bin box height for C'),
+    'body_h_b':     (190.0, 'pick', 'tummy bin box height for B'),
 }
 
 def v(k):

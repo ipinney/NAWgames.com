@@ -42,7 +42,10 @@ export default function SortingClawPage() {
               it in the right bin. It has googly eyes and its bins are built into its tummy.
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
-              <Link href={`${BASE}/research`} className="bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
+              <Link href={`${BASE}/designs`} className="bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
+                3 designs in 3D
+              </Link>
+              <Link href={`${BASE}/research`} className="bg-naw-cyan/15 border border-naw-cyan/40 text-naw-cyan hover:bg-naw-cyan/25 px-3.5 py-2 rounded-lg text-sm font-semibold">
                 Part 2: Research
               </Link>
               <a href={PRINT} target="_blank" rel="noopener noreferrer" className="bg-naw-cyan/15 border border-naw-cyan/40 text-naw-cyan hover:bg-naw-cyan/25 px-3.5 py-2 rounded-lg text-sm font-semibold">
@@ -122,7 +125,7 @@ export default function SortingClawPage() {
           </div>
         </Section>
 
-        <Section title="The design" sub="Picked Nov 29: an AI camera to tell items apart, a kit arm Addie builds, and new parts.">
+        <Section title="The design" sub="The parts every design shares. The arm itself is one of three designs, built and checked in 3D.">
           <div className="grid sm:grid-cols-2 gap-3">
             {DESIGN.map(([t, d]) => (
               <div key={t} className="bg-naw-card rounded-2xl border border-naw-cyan/20 p-4">
@@ -133,7 +136,11 @@ export default function SortingClawPage() {
           </div>
         </Section>
 
-        <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} online plus shipping, and about $25 of store items. Order by Dec 12.`}>
+        <Section title="Parts every design needs" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} plus the arm parts for the design you pick, and about $25 of store items. Order by Dec 12.`}>
+          <Link href={`${BASE}/designs`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
+            <div className="text-white font-bold">Compare the 3 designs</div>
+            <div className="text-white/60 text-sm">Kit Arm, Claw Crane, Lift Tower: 3D models, checks, and parts for each.</div>
+          </Link>
           <div className="space-y-2">
             {ORDER.map((p) => (
               <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block bg-naw-card rounded-2xl border border-white/10 hover:border-naw-cyan/40 p-4">

@@ -20,7 +20,7 @@ export const PHASES = [
   { title: 'Research, sources, Catholic connection', when: 'Due Dec 2', status: 'now', text: 'Four research notes, three sources, and the faith connection. Addie writes them in her own words.', href: `${BASE}/research` },
   { title: 'Lock the requirements', when: 'Nov 29', status: 'done', text: 'All 8 locked. Cans for recycling, used paper napkins for trash.' },
   { title: 'Hypothesis', when: 'Due Dec 9', status: 'next', text: 'Her guess about whether the claw can tell cans from paper, and why. The research notes help here.' },
-  { title: 'Design and order parts', when: 'By Dec 12', status: 'next', text: 'Design picked Nov 29: AI camera, metal kit arm, micro:bit. Order the 3 online parts, about $108 plus shipping.' },
+  { title: 'Pick a design and order parts', when: 'By Dec 12', status: 'next', text: 'Three designs built in 3D and checked (Nov 29). Pick one, then order its parts.', href: `${BASE}/designs` },
   { title: 'Build and practice', when: 'Dec 13 to Jan 3', status: 'next', text: 'Build the base, the arm, the claw, the sensor, and the two bins. Practice runs over winter break.' },
   { title: 'Experiments', when: 'Jan 4 to Jan 15', status: 'next', text: 'Several sorting rounds, same setup every time, a photo of each. Due Jan 19.' },
   { title: 'Data and conclusion', when: 'Jan 16 to Jan 25', status: 'next', text: 'Count right and wrong for each item, make the bar graph, write the conclusion.' },
@@ -73,18 +73,17 @@ export const CATHOLIC = [
 
 // Design picked Nov 29: AI camera sensing, kit arm, new parts (no MS-2000 parts on hand).
 export const DESIGN = [
-  ['Eyes: AI camera', 'A HuskyLens camera on a post looks straight down at the pickup spot. Addie teaches it: hold a can under it and press learn, then a napkin. Googly eyes go on the camera, so the camera is the robot\'s face.'],
+  ['Eyes: AI camera', 'A HuskyLens camera on an eye stalk in front looks down at the pickup X. Addie teaches it: show it a can and press learn, then a napkin. Googly eyes go on the camera.'],
   ['Brain: micro:bit', 'Press button A to start a sort. The micro:bit asks the camera what it sees and decides trash or recycling.'],
   ['Shows its choice', 'The micro:bit screen shows a check mark and plays a happy sound for recycling, or an X and a low sound for trash, before the claw moves. Built in, nothing extra to buy.'],
-  ['Arm and claw', 'A 4-motor metal arm kit with a metal gripper and a heavy base. It grabs the item, lifts it, swings left (recycling) or right (trash), and lets go.'],
-  ['Body and tummy bins', 'A big painted box around the arm with two openings in its tummy: green on the left for recycling, black on the right for trash. Each opening drops into a small bin that slides out the back for counting.'],
+  ['Arm and claw', 'Three ways to build it, each checked in 3D: a metal kit arm, a claw crane, or a lift tower. It grabs the item, lifts it, turns left (recycling) or right (trash), and lets go.'],
+  ['Body and tummy bins', 'A painted U-shaped body around the arm with a funnel on each side: green on the left for recycling, black on the right for trash. Each funnel drops into a bin in its tummy, with a window in front to watch it land.'],
   ['Base board', 'Everything is screwed to one board about 24 by 18 inches, with a taped X for the pickup spot. Fits the 3 foot table, no clamps.'],
 ];
 
 export const ORDER = [
-  { name: 'Robot arm kit, 4 motors, metal', qty: 1, price: 49.99, store: 'Waveshare', pn: 'Robot Arm for micro:bit', url: 'https://www.waveshare.com/robot-arm-for-micro-bit.htm', note: 'Metal arm and gripper, 4 metal gear servos, servo driver board for the micro:bit, power adapter, screwdrivers.' },
-  { name: 'HuskyLens AI camera', qty: 1, price: 34.9, store: 'DFRobot', pn: 'SEN0305', url: 'https://www.dfrobot.com/product-1922.html', note: 'Learns cans and napkins. Comes with its cable.' },
-  { name: 'micro:bit V2', qty: 1, price: 22.9, store: 'DFRobot', pn: 'MBT0039', url: 'https://www.dfrobot.com/product-2125.html', note: 'V2 has the speaker for the choice sounds.' },
+  { name: 'HuskyLens AI camera', qty: 1, price: 34.9, store: 'DFRobot', pn: 'SEN0305', url: 'https://www.dfrobot.com/product-1922.html', note: 'Every design. Learns cans and napkins. Comes with its cable.' },
+  { name: 'micro:bit V2', qty: 1, price: 22.9, store: 'DFRobot', pn: 'MBT0039', url: 'https://www.dfrobot.com/product-2125.html', note: 'Every design. V2 has the speaker for the choice sounds.' },
 ];
 
 export const LOCAL = [
@@ -100,7 +99,7 @@ export const LOCAL = [
 
 // Check these the day the parts arrive, before building.
 export const CHECKS = [
-  'The gripper opens wide enough for the cans. If not, use slimmer cans; standard 12 oz cans are about 2.6 inches across.',
+  'Measure the arm parts with calipers and re-run the 3D checks with the real sizes.',
   'The camera cable reaches the I2C pins on the arm\'s driver board. The board has spare I2C pins for extra parts.',
   'The arm lifts a can without sagging.',
 ];

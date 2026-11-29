@@ -165,17 +165,24 @@ def fov_check(S):
     return worst, dist, can_frac
 
 
-def sweep_check(S, pose_fn, z_lift, z_pick):
-    """grab at the X, lift, swing to each funnel: largest overlap (mm3) of moving parts or the held can with anything fixed"""
+def sweep_check(S, pose_fn, z_lift, z_pick, gfb):
+    """grab at the X, lift, swing to each funnel: largest overlap (mm3) of moving parts or the held can with anything fixed.
+    At the X the waiting can is an obstacle for every moving part except the fingers that close on it."""
     fixed = union([S[k] for k in ('body', 'funnels', 'post', 'camera') if k in S])
+    z0 = BT + S.get('_rise', 0.0)
+    waiting = can_at(PICK[0], PICK[1], z0)
     worst, where = 0.0, ''
     steps = [(0, z_pick, False)] + [(0, z_lift, True)] + [(sg * a, z_lift, True) for sg in (1, -1) for a in range(15, 91, 15)]
     for phi, z, held in steps:
         o, g = pose_fn(phi, z)
-        mov = union([s for k, s in o.items() if k not in ('mg996', 'b_base', 'b_susan', 'wa_plate', 'wa_feet')])
+        skip = ('mg996', 'b_base', 'b_susan', 'wa_plate', 'wa_feet')
+        mov = union([s for k, s in o.items() if k not in skip])
         if held:
-            mov = mov + can_at(g[0], g[1], g[2] - v('grip_from_bottom'))
-        vol = (mov ^ fixed).volume()
+            mov = mov + can_at(g[0], g[1], g[2] - gfb)
+            vol = (mov ^ fixed).volume()
+        else:
+            body = union([s for k, s in o.items() if k not in skip + ('fingers', 'claw')])
+            vol = (mov ^ fixed).volume() + (body ^ waiting).volume()
         if vol > worst:
             worst, where = vol, f'turned {phi:+.0f} deg, grip {z:.0f} mm'
     return worst, where
@@ -303,13 +310,20 @@ def design_a():
     def pf(phi, z):
         a = ik_a(BIN_R, z) or ik_a(BIN_R, z, limits=False)
         return arm_a(phi, *a, grip_open=False, holding='can')
-    vol, where = sweep_check(S, pf, zmax, GRIP_Z + RISE)
+    nap = ik_a(v('pick_r'), BT + RISE + v('napkin_d') / 2)
+    nap_free = nap or ik_a(v('pick_r'), BT + RISE + v('napkin_d') / 2, limits=False)
+    checks.insert(2, check('Reaches down to a napkin', nap is not None, f'forearm {nap_free[1]:.0f} deg', f'{v("wa_a2")[0]:.0f} deg or less steep',
+                           f'grabs the napkin ball through its middle, {RISE + v("napkin_d") / 2:.0f} mm off the board'))
+    vol, where = sweep_check(S, pf, zmax, GRIP_Z + RISE, v('grip_from_bottom'))
     checks.append(check('Nothing bumps into anything', vol < 1, f'{vol:.0f} mm3 overlap', '0', where or 'grab, lift, swing to each funnel'))
-    meta = {'Hb': Hb, 'lift': lift, 'zmax': zmax}
+    meta = {'Hb': Hb, 'lift': lift, 'zmax': zmax, 'gfb': v('grip_from_bottom')}
     return S, [('pose', o1), ('ghostL', o2), ('ghostR', o3)], [g1, g2], checks, meta, (fw, fd, fcf)
 
 
 # ---------------- Design B: claw crane ----------------
+GT = BT + v('grip_top')                          # top-down claws grab near the top of the can
+
+
 def crane_b(phi, drop, open_):
     o = {}
     top = v('tower_top')
@@ -331,11 +345,13 @@ def crane_b(phi, drop, open_):
     for k in range(3):
         a = math.radians(k * 120 + 90)
         p0 = np.array([30 * math.cos(a), 30 * math.sin(a), hub_top - v('claw3_h')])
-        p1 = np.array([rr * math.cos(a), rr * math.sin(a), hub_top - v('claw3_h') - v('claw3_fing')])
+        pm = np.array([(rr + 10) * math.cos(a), (rr + 10) * math.sin(a), hub_top - v('claw3_h') - 18])
+        p1 = np.array([(rr + 4) * math.cos(a), (rr + 4) * math.sin(a), hub_top - v('claw3_h') - v('claw3_fing')])
         tip = p1 + np.array([-8 * math.cos(a), -8 * math.sin(a), -6])
-        fing.append(tube(p0, p1, 4, 10) + tube(p1, tip, 4, 10))
+        fing.append(tube(p0, pm, 4, 10) + tube(pm, p1, 4, 10) + tube(p1, tip, 4, 10))
     c = P(phi, BIN_R, 0, 0)
-    o['claw'] = (hub + union(fing)).translate([c[0], c[1], 0])
+    o['claw_hub'] = hub.translate([c[0], c[1], 0])
+    o['claw'] = union(fing).translate([c[0], c[1], 0])
     o['mg90_grip'] = srv.translate([c[0], c[1], 0])
     o['string'] = tube(pul - [0, 0, 10], np.array([c[0], c[1], hub_top]), 0.6, 6)
     grip = np.array([c[0], c[1], hub_top - v('claw3_h') - v('claw3_fing') + 12])
@@ -343,38 +359,48 @@ def crane_b(phi, drop, open_):
 
 
 def design_b():
-    Hb = v('body_h_tall')
+    Hb = v('body_h_b')
     S = common(Hb)
     top = v('tower_top')
     pul_z = top - 30
     fing_reach = v('claw3_h') + v('claw3_fing') - 12      # hub top to grip center
-    drop_pick = pul_z - GRIP_Z - fing_reach
+    drop_pick = pul_z - GT - fing_reach
     drop_min = 22.0                                         # hub top stops just under the pulley
     zmax = pul_z - drop_min - fing_reach
     o1, g1 = crane_b(0, drop_pick, False)
     o2, g2 = crane_b(LEFT, drop_min, False)
     o3, g3 = crane_b(RIGHT, drop_min, True)
-    can_bottom = zmax - v('grip_from_bottom')
+    gfb = v('grip_top')
+    can_bottom = zmax - gfb
+    hub_clear = (GT - 12 + v('claw3_fing')) - (BT + v('can_h'))
     load = (v('mg90_g') + 40 + v('can_g')) / 1000           # kg on the string
     winch = v('fs90r_kgcm') / (load * v('spool_r') / 10)
     fw, fd, fcf = fov_check(S)
     checks = [
-        check('Claw opens wider than the can', v('claw3_open') >= v('can_d') + 10, f'{v("claw3_open"):.0f} mm', f'{v("can_d") + 10:.0f} mm', '3 printed fingers'),
+        check('Claw opens wider than the can', v('claw3_open') >= v('can_d') + 10, f'{v("claw3_open"):.0f} mm', f'{v("can_d") + 10:.0f} mm',
+              f'3 printed fingers; grabs {gfb:.0f} mm up, near the top, and the claw body stays {hub_clear:.0f} mm above the can'),
         check('Reaches the pickup X', abs(BIN_R - v('pick_r')) < 1, f'{v("pick_r"):.0f} mm out', 'boom tip over the X', 'boom length is fixed'),
         check('Reaches both funnels', True, f'{BIN_R:.0f} mm left and right', 'boom tip over each funnel', 'the turntable turns 90 each way'),
-        check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm', f'tummy boxes {Hb:.0f} mm tall'),
+        check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm',
+              f'tummy boxes {Hb:.0f} mm tall; tower {top / 25.4:.0f} in tall'),
         check('Winch strong enough', winch >= 2, f'{winch:.0f}x', '2x', f'{load * 1000:.0f} g on a {v("spool_r"):.0f} mm spool, FS90R'),
         check('Claw hangs still', False, 'swings on the string', 'no swing',
               'turn slowly and wait 1 s before letting go; a top switch resets the winch each time'),
     ]
+    nz = BT + v('napkin_d') / 2
+    checks.insert(2, check('Reaches down to a napkin', pul_z - nz - fing_reach > 0, f'lowers {pul_z - nz - fing_reach:.0f} mm of string', 'string long enough',
+                           f'goes lower for a napkin ({nz - BT:.0f} mm) than for a can ({GT - BT:.0f} mm); the camera decides first'))
     pf = lambda phi, z: crane_b(phi, pul_z - z - fing_reach, False)
-    vol, where = sweep_check(S, pf, zmax, GRIP_Z)
+    vol, where = sweep_check(S, pf, zmax, GT, gfb)
     checks.append(check('Nothing bumps into anything', vol < 1, f'{vol:.0f} mm3 overlap', '0', where or 'grab, lift, swing to each funnel'))
-    meta = {'Hb': Hb, 'lift': zmax - GRIP_Z, 'zmax': zmax}
+    meta = {'Hb': Hb, 'lift': zmax - GT, 'zmax': zmax, 'gfb': gfb}
     return S, [('pose', o1), ('ghostL', o2), ('ghostR', o3)], [g1, g2], checks, meta, (fw, fd, fcf)
 
 
 # ---------------- Design C: lift tower ----------------
+C_BOOM = 58.0                                     # boom underside above the grip center
+
+
 def tower_c(phi, gz, open_):
     o = {}
     top = v('col_top')
@@ -386,23 +412,23 @@ def tower_c(phi, gz, open_):
     cap = box(-30, 30, -30, 30, top, top + 6)
     o['c_column'] = rot(col + cap, phi)
     o['c_rack'] = rot(rack, phi)
-    bz = gz + 48.0                                       # boom underside above the grip center
+    bz = gz + C_BOOM
     car = box(-36, 36, -40, 36, bz - 10, bz + 50) - box(-27, 27, -27, 27, bz - 11, bz + 51)
-    boom = box(-14, 14, -BIN_R - 30, -36, bz, bz + 20)
+    boom = box(-14, 14, -BIN_R - 22, -36, bz, bz + 20)
     o['c_carriage'] = rot(car + boom, phi)
     o['fs90r'] = rot(box(-v('fs90r_l') / 2, v('fs90r_l') / 2, -40 - v('fs90r_w'), -40, bz + 5, bz + 5 + v('fs90r_h')), phi)
     o['c_switches'] = rot(box(30, 42, -10, 10, top - 16, top - 4) + box(30, 42, -10, 10, BT + 74, BT + 86), phi)
-    # claw: gripper servo under the boom tip, printed wide fingers pointing down
-    gap, fl = v('fing_pivot_gap'), v('fing_len')
-    ang = math.radians(v('fing_open_deg') if open_ else math.degrees(math.asin(max(0.0, (v('can_d') + 2 - gap) / 2 / v('fing_grip_at')))))
-    pieces = [box(-14, 14, -BIN_R - 14, -BIN_R + 14, bz - 8, bz)]
-    for s in (-1, 1):
-        # finger hangs from the pivot, swings outward in the lateral direction
-        p0 = np.array([s * gap / 2, -BIN_R, bz - 8])
-        p1 = p0 + np.array([s * fl * math.sin(ang) * 0.85, 0, -fl * math.cos(ang * 0.6)])
-        pieces.append(bar(p0, p1, 24, 4))
+    # claw: gripper servo on top of the boom tip, printed wide fingers hang below and close on the can
+    gap = v('fing_pivot_gap')
+    half = (v('can_d') / 2 + 1) if not open_ else (v('can_d') / 2 + 22)
+    pieces = [box(-22, 22, -BIN_R - 10, -BIN_R + 10, bz - 8, bz)]
+    for sx in (-1, 1):
+        p0 = np.array([sx * gap / 2, -BIN_R, bz - 8])
+        pm = np.array([sx * (half + 8), -BIN_R, bz - 26])
+        p1 = np.array([sx * (half + 2), -BIN_R, gz - 12])
+        pieces.append(bar(p0, pm, 26, 4) + bar(pm, p1, 26, 4))
     o['claw'] = rot(union(pieces), phi)
-    o['mg90_grip'] = rot(box(-v('mg90_w') / 2, v('mg90_w') / 2, -BIN_R + 14, -BIN_R + 14 + v('mg90_l'), bz - 26, bz - 26 + v('mg90_h')), phi)
+    o['mg90_grip'] = rot(box(-v('mg90_w') / 2, v('mg90_w') / 2, -BIN_R + 2, -BIN_R + 2 + v('mg90_l'), bz + 20, bz + 20 + v('mg90_h')), phi)
     grip = P(phi, BIN_R, 0, gz)
     return o, grip
 
@@ -411,29 +437,37 @@ def design_c():
     Hb = v('body_h_tall')
     S = common(Hb)
     top = v('col_top')
-    zmax = top - 6 - 50 - 48 - 4                    # carriage top just under the cap switch
-    o1, g1 = tower_c(0, GRIP_Z, False)
+    zmax = top - 6 - 4 - 50 - C_BOOM            # carriage top just under the cap switch
+    o1, g1 = tower_c(0, GT, False)
     o2, g2 = tower_c(LEFT, zmax, False)
     o3, g3 = tower_c(RIGHT, zmax, True)
-    can_bottom = zmax - v('grip_from_bottom')
-    gap = v('fing_pivot_gap') + 2 * v('fing_grip_at') * math.sin(math.radians(v('fing_open_deg')))
+    gfb = v('grip_top')
+    can_bottom = zmax - gfb
+    gap = v('can_d') + 44
     load = (60 + 30 + v('mg90_g') + v('fing_g') + v('can_g') + 10) / 1000
     lift = v('fs90r_kgcm') / (load * v('spool_r') / 10)
-    lowest = GRIP_Z + 48 - 10 - (BT + 68)
+    lowest = GT + C_BOOM - 10 - (BT + 68)
+    boom_clear = GT + C_BOOM - 8 - (BT + v('can_h'))
     fw, fd, fcf = fov_check(S)
     checks = [
-        check('Claw opens wider than the can', gap >= v('can_d') + 10, f'{gap:.0f} mm', f'{v("can_d") + 10:.0f} mm', 'printed wide fingers'),
-        check('Reaches the pickup X', lowest >= 0, f'{v("pick_r"):.0f} mm out, grip {GRIP_Z:.0f} mm up', 'carriage clears the base',
-              f'carriage bottom {lowest:.0f} mm above the turntable'),
+        check('Claw opens wider than the can', gap >= v('can_d') + 10, f'{gap:.0f} mm', f'{v("can_d") + 10:.0f} mm',
+              f'printed wide fingers; grabs {gfb:.0f} mm up and the boom stays {boom_clear:.0f} mm above the can'),
+        check('Reaches the pickup X', lowest >= 0, f'{v("pick_r"):.0f} mm out', 'carriage clears the base',
+              f'carriage bottom {lowest:.0f} mm above the turntable at the grab'),
         check('Reaches both funnels', True, f'{BIN_R:.0f} mm left and right', 'boom tip over each funnel', 'turntable turns 90 each way'),
-        check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm', f'tummy boxes {Hb:.0f} mm tall'),
+        check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm',
+              f'tummy boxes {Hb:.0f} mm tall; column {top / 25.4:.0f} in tall'),
         check('Lift motor strong enough', lift >= 2, f'{lift:.0f}x', '2x', f'carriage plus can {load * 1000:.0f} g on a {v("spool_r"):.0f} mm gear, FS90R'),
         check('Claw hangs still', True, 'rigid carriage', 'no swing', 'rides on the column; two switches mark top and bottom'),
     ]
+    nz = BT + v('napkin_d') / 2
+    nlow = nz + C_BOOM - 10 - (BT + 68)
+    checks.insert(2, check('Reaches down to a napkin', nlow >= 2, f'{nlow:.0f} mm to spare', 'carriage clears the base',
+                           f'goes lower for a napkin ({nz - BT:.0f} mm) than for a can ({GT - BT:.0f} mm); the camera decides first'))
     pf = lambda phi, z: tower_c(phi, z, False)
-    vol, where = sweep_check(S, pf, zmax, GRIP_Z)
+    vol, where = sweep_check(S, pf, zmax, GT, gfb)
     checks.append(check('Nothing bumps into anything', vol < 1, f'{vol:.0f} mm3 overlap', '0', where or 'grab, lift, swing to each funnel'))
-    meta = {'Hb': Hb, 'lift': zmax - GRIP_Z, 'zmax': zmax}
+    meta = {'Hb': Hb, 'lift': zmax - GT, 'zmax': zmax, 'gfb': gfb}
     return S, [('pose', o1), ('ghostL', o2), ('ghostR', o3)], [g1, g2], checks, meta, (fw, fd, fcf)
 
 
@@ -450,7 +484,7 @@ COL = {
     'wa_wrist': ('#2f6fd6', False, 1.0), 'fingers': ('#f4f4f4', False, 1.0), 'mg996': ('#222222', False, 1.0), 'mg90_side': ('#3a2a5a', False, 1.0),
     'mg90_grip': ('#3a2a5a', False, 1.0),
     'b_base': ('#ff5fa2', False, 1.0), 'b_susan': ('#c0c6cf', False, 1.0), 'b_tower': ('#ff5fa2', False, 1.0), 'fs90r': ('#222222', False, 1.0),
-    'spool': ('#f4f4f4', False, 1.0), 'pulley': ('#f4f4f4', False, 1.0), 'claw': ('#f4f4f4', False, 1.0), 'string': ('#cfe8ff', False, 1.0),
+    'spool': ('#f4f4f4', False, 1.0), 'pulley': ('#f4f4f4', False, 1.0), 'claw': ('#f4f4f4', False, 1.0), 'claw_hub': ('#ff5fa2', False, 1.0), 'string': ('#cfe8ff', False, 1.0),
     'c_column': ('#ff5fa2', False, 1.0), 'c_rack': ('#f4f4f4', False, 1.0), 'c_carriage': ('#ff5fa2', False, 1.0), 'c_switches': ('#e74c3c', False, 1.0),
     'can': ('#c0c6cf', False, 1.0), 'can_held': ('#c0c6cf', 'beam', 0.35), 'napkin': ('#f7f3e8', False, 1.0),
 }
@@ -486,9 +520,9 @@ def build(key, title, fn, legend_rows, specs_extra):
                 add(k, s, ghost='beam', op=0.28)
     # items: the can held at the pickup (grip pose), a napkin waiting on the right
     g0 = grips[0]
-    add('can', can_at(g0[0], g0[1], g0[2] - v('grip_from_bottom')))
+    add('can', can_at(g0[0], g0[1], g0[2] - meta['gfb']))
     gl = grips[1]
-    add('can_held', can_at(gl[0], gl[1], gl[2] - v('grip_from_bottom')))
+    add('can_held', can_at(gl[0], gl[1], gl[2] - meta['gfb']))
     add('napkin', napkin_at(200, -240, BT))
     add('napkin', napkin_at(255, -205, BT))
     add('can', can_at(-230, -235, BT))
