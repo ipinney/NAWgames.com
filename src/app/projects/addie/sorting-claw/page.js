@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Back, Section } from '../mosquito-turret/ui';
-import { BASE, PRINT, DUE, PHASES, REQUIREMENTS } from './data';
+import { BASE, PRINT, DUE, PHASES, REQUIREMENTS, DESIGN, ORDER, LOCAL, CHECKS } from './data';
 
 export const metadata = {
   title: "The Sorting Claw: Addie's science fair project | NAW Games",
@@ -120,6 +120,45 @@ export default function SortingClawPage() {
               </div>
             ))}
           </div>
+        </Section>
+
+        <Section title="The design" sub="Picked Nov 29: an AI camera to tell items apart, a kit arm Addie builds, and new parts.">
+          <div className="grid sm:grid-cols-2 gap-3">
+            {DESIGN.map(([t, d]) => (
+              <div key={t} className="bg-naw-card rounded-2xl border border-naw-cyan/20 p-4">
+                <div className="text-white font-bold">{t}</div>
+                <div className="text-white/55 text-sm mt-1">{d}</div>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} online plus shipping, and about $25 of store items. Order by Dec 12.`}>
+          <div className="space-y-2">
+            {ORDER.map((p) => (
+              <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block bg-naw-card rounded-2xl border border-white/10 hover:border-naw-cyan/40 p-4">
+                <div className="flex justify-between gap-3">
+                  <span className="text-white font-bold">{p.qty} x {p.name}</span>
+                  <span className="text-naw-cyan font-semibold whitespace-nowrap">${(p.price * p.qty).toFixed(2)}</span>
+                </div>
+                <div className="text-white/40 text-xs mt-0.5">{p.store} · {p.pn}</div>
+                <div className="text-white/55 text-sm mt-1">{p.note}</div>
+              </a>
+            ))}
+          </div>
+          <h3 className="text-white font-bold mt-6">From the store</h3>
+          <div className="mt-2 grid sm:grid-cols-2 gap-2">
+            {LOCAL.map(([n, q, w]) => (
+              <div key={n} className="bg-naw-card rounded-xl border border-white/10 px-4 py-2 text-sm">
+                <div className="text-white">{n}</div>
+                <div className="text-white/45">{q} · {w}</div>
+              </div>
+            ))}
+          </div>
+          <h3 className="text-white font-bold mt-6">Check when the parts arrive</h3>
+          <ul className="mt-2 space-y-1 text-white/65 text-sm list-disc ml-5">
+            {CHECKS.map((c) => <li key={c}>{c}</li>)}
+          </ul>
         </Section>
 
         <Section title="Test items">

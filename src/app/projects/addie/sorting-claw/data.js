@@ -20,7 +20,7 @@ export const PHASES = [
   { title: 'Research, sources, Catholic connection', when: 'Due Dec 2', status: 'now', text: 'Four research notes, three sources, and the faith connection. Addie writes them in her own words.', href: `${BASE}/research` },
   { title: 'Lock the requirements', when: 'Nov 29', status: 'done', text: 'All 8 locked. Cans for recycling, used paper napkins for trash.' },
   { title: 'Hypothesis', when: 'Due Dec 9', status: 'next', text: 'Her guess about whether the claw can tell cans from paper, and why. The research notes help here.' },
-  { title: 'Design and order parts', when: 'Dec 6 to Dec 12', status: 'next', text: 'Pick the design that meets every requirement, then order.' },
+  { title: 'Design and order parts', when: 'By Dec 12', status: 'next', text: 'Design picked Nov 29: AI camera, metal kit arm, micro:bit. Order the 3 online parts, about $108 plus shipping.' },
   { title: 'Build and practice', when: 'Dec 13 to Jan 3', status: 'next', text: 'Build the base, the arm, the claw, the sensor, and the two bins. Practice runs over winter break.' },
   { title: 'Experiments', when: 'Jan 4 to Jan 15', status: 'next', text: 'Several sorting rounds, same setup every time, a photo of each. Due Jan 19.' },
   { title: 'Data and conclusion', when: 'Jan 16 to Jan 25', status: 'next', text: 'Count right and wrong for each item, make the bar graph, write the conclusion.' },
@@ -69,4 +69,38 @@ export const CATHOLIC = [
   'Pope Francis wrote a letter called Laudato Si\'. He called the Earth "our common home." He asked everyone to help in small ways, like separating our trash.',
   'When we recycle, we waste less of God\'s creation. My sorting claw puts recycling where it belongs, so it can be used again instead of being thrown away.',
   'St. Francis of Assisi loved all of God\'s creation. He is the patron saint of ecology.',
+];
+
+// Design picked Nov 29: AI camera sensing, kit arm, new parts (no MS-2000 parts on hand).
+export const DESIGN = [
+  ['Eyes: AI camera', 'A HuskyLens camera on a post looks straight down at the pickup spot. Addie teaches it: hold a can under it and press learn, then a napkin. Googly eyes go on the camera, so the camera is the robot\'s face.'],
+  ['Brain: micro:bit', 'Press button A to start a sort. The micro:bit asks the camera what it sees and decides trash or recycling.'],
+  ['Shows its choice', 'The micro:bit screen shows a check mark and plays a happy sound for recycling, or an X and a low sound for trash, before the claw moves. Built in, nothing extra to buy.'],
+  ['Arm and claw', 'A 4-motor metal arm kit with a metal gripper and a heavy base. It grabs the item, lifts it, swings left (recycling) or right (trash), and lets go.'],
+  ['Body and tummy bins', 'A big painted box around the arm with two openings in its tummy: green on the left for recycling, black on the right for trash. Each opening drops into a small bin that slides out the back for counting.'],
+  ['Base board', 'Everything is screwed to one board about 24 by 18 inches, with a taped X for the pickup spot. Fits the 3 foot table, no clamps.'],
+];
+
+export const ORDER = [
+  { name: 'Robot arm kit, 4 motors, metal', qty: 1, price: 49.99, store: 'Waveshare', pn: 'Robot Arm for micro:bit', url: 'https://www.waveshare.com/robot-arm-for-micro-bit.htm', note: 'Metal arm and gripper, 4 metal gear servos, servo driver board for the micro:bit, power adapter, screwdrivers.' },
+  { name: 'HuskyLens AI camera', qty: 1, price: 34.9, store: 'DFRobot', pn: 'SEN0305', url: 'https://www.dfrobot.com/product-1922.html', note: 'Learns cans and napkins. Comes with its cable.' },
+  { name: 'micro:bit V2', qty: 1, price: 22.9, store: 'DFRobot', pn: 'MBT0039', url: 'https://www.dfrobot.com/product-2125.html', note: 'V2 has the speaker for the choice sounds.' },
+];
+
+export const LOCAL = [
+  ['Slim cans, about 2 inches across, rinsed', '12 or more (mini soda or slim sparkling water cans)', 'Grocery store'],
+  ['Paper napkins', '1 pack (used, crumpled, dried)', 'Grocery store'],
+  ['Big sturdy box for the body', '1', 'Moving box or craft store'],
+  ['Two small bins that fit inside the box', '2', 'Dollar store'],
+  ['Plywood or thick foam board, about 24 x 18 in', '1', 'Hardware store'],
+  ['Wood dowel or stick for the camera post', '1', 'Craft store'],
+  ['Giant googly eyes, paint, tape, hot glue', 'Some', 'Craft store'],
+  ['Micro-USB data cable', '1', 'Probably on hand'],
+];
+
+// Check these the day the parts arrive, before building.
+export const CHECKS = [
+  'The gripper opens wide enough for the cans. If not, use slimmer cans; standard 12 oz cans are about 2.6 inches across.',
+  'The camera cable reaches the I2C pins on the arm\'s driver board. The board has spare I2C pins for extra parts.',
+  'The arm lifts a can without sagging.',
 ];
