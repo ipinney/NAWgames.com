@@ -511,7 +511,7 @@ def build(key, title, fn, legend_rows, specs_extra):
     focus_btns = ''.join(f'<button data-f="{k}"{" class=on" if k == "robot" else ""}>{t}</button>'
                          for k, t in (('robot', 'Robot'), ('claw', 'Claw and can'), ('setup', 'Whole table')))
     data = {'parts': parts, 'bounds': focus['setup'], 'dims': dims, 'focus': focus, 'focusStart': 'robot', 'fitPad': 1.0,
-            'views': {'iso': [2.5, 1.05], 'front': [math.pi, 1.45], 'side': [math.pi / 2, 1.45], 'top': [math.pi, .02]}}
+            'views': {'iso': [-0.65, 1.08], 'front': [0, 1.42], 'side': [-math.pi / 2, 1.42], 'top': [0, .02]}}
     tpl = open(os.path.join(HERE, '..', 'ms2000-cad', 'setup.tpl.html')).read()
     page = (tpl.replace('__TITLE_TEXT__', f'Sorting Claw {title} in 3D')
             .replace('__TITLE_HTML__', f'Sorting Claw <span>{html.escape(title)}</span>')
