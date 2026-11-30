@@ -9,7 +9,7 @@ D = {
     'can_g':        (14.9, 'ds', 'empty 12 oz can, about 14.9 g'),
     'napkin_d':     (60.0, 'pick', 'used napkin crumpled to a ball about can-width'),
     'grip_from_bottom': (50.0, 'pick', 'A: side claw grabs the can 50 mm up from its bottom'),
-    'grip_top':     (95.0, 'pick', 'B and C: top-down claw grabs the can 95 mm up, near the top, like an arcade claw'),
+    'grip_top':     (90.0, 'pick', 'B and C: top-down claw grabs the can 90 mm up, below the neck, like an arcade claw'),
 
     # table and board
     'table_w':      (914.4, 'ds', '3 ft fair table'),

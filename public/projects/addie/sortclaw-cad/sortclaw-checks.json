@@ -89,7 +89,7 @@
      "ok": true,
      "value": "110 mm",
      "need": "76 mm",
-     "note": "3 printed fingers; grabs 95 mm up, near the top, and the claw body stays 21 mm above the can"
+     "note": "3 printed fingers; grabs 90 mm up, near the top, and the claw body stays 16 mm above the can"
     },
     {
      "name": "Reaches the pickup X",
@@ -103,7 +103,7 @@
      "ok": true,
      "value": "lowers 295 mm of string",
      "need": "string long enough",
-     "note": "goes lower for a napkin (30 mm) than for a can (95 mm); the camera decides first"
+     "note": "goes lower for a napkin (30 mm) than for a can (90 mm); the camera decides first"
     },
     {
      "name": "Turns far enough",
@@ -122,7 +122,7 @@
     {
      "name": "Lifts the can over the tummy box",
      "ok": true,
-     "value": "30 mm clear",
+     "value": "35 mm clear",
      "need": "10 mm",
      "note": "tummy boxes 190 mm tall; tower 18 in tall"
     },
@@ -156,7 +156,7 @@
     }
    ],
    "Hb": 190.0,
-   "lift": 208,
+   "lift": 213,
    "zmax": 315,
    "kb": 345
   },
@@ -169,12 +169,12 @@
      "ok": true,
      "value": "110 mm",
      "need": "76 mm",
-     "note": "printed wide fingers; grabs 95 mm up, near the top"
+     "note": "printed wide fingers; grabs 90 mm up, near the top"
     },
     {
      "name": "Reaches the pickup X",
      "ok": true,
-     "value": "can grab at 95 mm",
+     "value": "can grab at 90 mm",
      "need": "lowest 20 mm",
      "note": "stepper counts steps, so it stops at exactly the right height"
     },
@@ -202,7 +202,7 @@
     {
      "name": "Lifts the can over the tummy box",
      "ok": true,
-     "value": "29 mm clear",
+     "value": "34 mm clear",
      "need": "10 mm",
      "note": "tummy boxes 150 mm tall; tower 22 in tall"
     },
@@ -264,7 +264,7 @@
     }
    ],
    "Hb": 150.0,
-   "lift": 167,
+   "lift": 172,
    "zmax": 274,
    "kb": 346
   }
@@ -296,9 +296,9 @@
    "note": "A: side claw grabs the can 50 mm up from its bottom"
   },
   "grip_top": {
-   "mm": 95.0,
+   "mm": 90.0,
    "basis": "pick",
-   "note": "B and C: top-down claw grabs the can 95 mm up, near the top, like an arcade claw"
+   "note": "B and C: top-down claw grabs the can 90 mm up, below the neck, like an arcade claw"
   },
   "table_w": {
    "mm": 914.4,

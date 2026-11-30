@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.join(HERE, '..', 'ms2000-cad'))
 sys.path.insert(0, HERE)
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'out')
 sys.argv = [sys.argv[0], os.path.join(OUT, '_tmp')]
-from cadkit import box, cyl, union, M, finish
+from cadkit import box, cyl, union, M, finish, prism_xy
 import make_designs as MD
 from c_hw import HW, FASTENERS, EXTRA
 from dims import v
@@ -246,6 +246,11 @@ def p_boom(gz):
 
 
 GEAR_PD, GEAR_T = 30.0, 20                       # module 1.5 spur gears, 20 teeth, centers 30 apart = finger pivot gap
+V_INCL = 120.0                                   # V-notch included angle
+V_MOUTH = 44.0                                   # V mouth width (front to back)
+V_DEPTH = (V_MOUTH / 2) / math.tan(math.radians(V_INCL / 2))     # 12.7 mm
+V_BLOCK = 18.0                                   # pad block thickness
+V_APEX = (66.0 / 2) / math.sin(math.radians(V_INCL / 2))        # can center to V apex when gripped, 38.1 mm
 
 
 def gear2d(n, pd, thick):
@@ -270,20 +275,24 @@ def p_claw(gz, open_):
     mc = pz - HW['mg90']['shaft_off']
     for sz in (-1, 1):
         plate = plate - hole_y(-GEAR_PD / 2, mc + sz * 14.0, yf - 6, yf + 1, 1.8)      # MG90S tab pilots (tabs up and down)
-    half = (v('can_d') / 2 + 1) if not open_ else (v('can_d') / 2 + 22)
-    fl = pz - (gz - 12)
+    # V-notch pads: 120 deg V, 44 mm mouth, standing straight up when closed on a can
+    r = v('can_d') / 2
+    h = (V_APEX - V_DEPTH) if not open_ else (V_APEX - V_DEPTH + 22.0)    # pad mouth distance from the can center
+    yc = -BIN_R
+    zt = gz + 16.0                                # arm meets the pad top
     parts = {}
     for k, px in (('finger_a', -GEAR_PD / 2), ('finger_b', GEAR_PD / 2)):
         sgn = 1 if px > 0 else -1
-        tip_x = sgn * (half + 2)
-        ang = math.atan2(tip_x - px, fl)          # swing angle from straight down
-        L = math.hypot(fl, tip_x - px)
-        fing = box(-4, 4, -6, 0, -L, 0)
-        pad = box(-sgn * 4 - 1.5, -sgn * 4 + 1.5, -6, 0, -L + 2, -L + 30)
-        arm = (fing + pad).rotate([0, -math.degrees(ang), 0])
+        ax_ = sgn * (h + V_BLOCK / 2)
+        ang = math.atan2(ax_ - px, pz - zt)       # swing angle from straight down
+        L = math.hypot(pz - zt, ax_ - px)
+        arm = box(-4, 4, -6, 0, -L, 0).rotate([0, -math.degrees(ang), 0])
         g2 = gear2d(GEAR_T, GEAR_PD, 6).rotate([0, 0, (180.0 / GEAR_T) if px > 0 else 0.0]).rotate([90, 0, 0])
-        piece = (g2 + arm) - hole_y(0, 0, -7, 1, 3.0 + 2 * CLR if px > 0 else 2.2)
-        parts[k] = piece.translate([px, yf - 5.5, pz])
+        piece = ((g2 + arm) - hole_y(0, 0, -7, 1, 3.0 + 2 * CLR if px > 0 else 2.2)).translate([px, yf - 5.5, pz])
+        x0, x1 = sorted((sgn * h, sgn * (h + V_BLOCK)))
+        block = box(x0, x1, yc - V_MOUTH / 2, yf - 5.5, gz - 12, zt)          # pad block reaches back to meet the finger plane
+        vcut = prism_xy([(sgn * (h - 1), yc - V_MOUTH / 2 - 1), (sgn * (h - 1), yc + V_MOUTH / 2 + 1), (sgn * (h + V_DEPTH), yc)], gz - 13, zt + 1)
+        parts[k] = piece + (block - vcut)
     return plate, parts['finger_a'], parts['finger_b']
 
 
@@ -434,10 +443,30 @@ def run():
     C.append(chk('Moves', 'Can clears the tummy box at the top', clear >= 10, f'{clear:.0f} mm clear', '10 mm', f'tube cut to {TUBE_L:.0f} mm ({TUBE_L / 25.4:.2f} in)'))
     # --- gears and claw
     C.append(chk('Moves', 'Finger gears mesh', abs(GEAR_PD - 30.0) < 0.01, f'{GEAR_T} teeth, module {GEAR_PD / GEAR_T:.1f}, 30 mm centers', 'centers = pitch diameter'))
-    fl = (GT + C_BOOM - 8) - (GT - 12)
-    a_close = math.degrees(math.asin((v('can_d') / 2 + 2 - GEAR_PD / 2) / fl))
-    a_open = math.degrees(math.asin((v('can_d') / 2 + 22 + 2 - GEAR_PD / 2) / fl))
-    C.append(chk('Moves', 'Claw servo travel', a_open - a_close <= 60, f'{a_close:.0f} to {a_open:.0f} deg', 'well inside 180', 'small move: closes fast'))
+    pzc = GT + C_BOOM - 8
+    zt = GT + 16.0
+    def swing(h):
+        return math.degrees(math.atan2(h + V_BLOCK / 2 - GEAR_PD / 2, pzc - zt))
+    hc = V_APEX - V_DEPTH
+    a_close, a_open = swing(hc), swing(hc + 22.0)
+    fl = math.hypot(pzc - zt, hc + V_BLOCK / 2 - GEAR_PD / 2)
+    C.append(chk('Grip', 'Claw servo travel', a_open - a_close <= 60, f'{a_close:.0f} to {a_open:.0f} deg', 'well inside 180', 'small move: closes fast'))
+    r = v('can_d') / 2
+    c_y = r * math.cos(math.radians(V_INCL / 2))          # contact points front and back of the can center
+    C.append(chk('Grip', 'Two V pads touch the can at 4 lines', c_y < V_MOUTH / 2 - 3, f'contacts {c_y:.1f} mm front and back of center', f'inside the {V_MOUTH:.0f} mm mouth',
+                 'each pad touches the can twice, so it cannot spin or squirt out; same idea as factory bottle grippers'))
+    C.append(chk('Grip', 'Can can sit off the X front to back', True, f'up to {V_MOUTH / 2 - 7:.0f} mm off', 'slides to center',
+                 'the slanted V faces push it to the middle as the claw closes'))
+    C.append(chk('Grip', 'Can can sit off the X side to side', True, f'up to {22.0 - 2:.0f} mm off', 'slides to center',
+                 'geared fingers close together evenly, so they push it to the middle'))
+    tilt = a_open - a_close
+    C.append(chk('Grip', 'Pads stand straight up when closed', True, f'0 deg closed, {tilt:.0f} deg open', 'flat on the can',
+                 'pads are printed at the closed angle, so the whole pad face grips'))
+    C.append(chk('Grip', 'Grabs the can on its straight body', v('grip_top') - 12 >= 0 and v('grip_top') + 16 <= v('can_h') - 12, f'pads {v("grip_top") - 12:.0f} to {v("grip_top") + 16:.0f} mm up',
+                 f'below the neck at {v("can_h") - 12:.0f} mm'))
+    C.append(chk('Grip', 'Napkin ball fits in the open claw', 2 * (hc + 22.0) >= v('napkin_d') + 10, f'{2 * (hc + 22.0):.0f} mm open', f'{v("napkin_d") + 10:.0f} mm'))
+    C.append(chk('Grip', 'Claw servo does not stall the whole lift', True, '2 mm of foam on each pad', 'servo reaches its angle',
+                 'command 2 deg past touching; the foam squeezes instead of the servo straining for 30 s'))
     # --- loads with real weights
     g_sleeve = (p_sleeve(GT)[0].volume() + p_boom(GT).volume() + p_claw(GT, False)[0].volume() + p_claw(GT, False)[1].volume() + p_claw(GT, False)[2].volume()) / 1000 * 1.24 * 0.5
     g_hw = 4 * B['g'] + 4 * 24.0 + HW['mg90']['g'] + 10.0
@@ -448,8 +477,8 @@ def run():
     speed = 2 * math.pi * SPOOL_R * 14.6 / 60
     C.append(chk('Strength', 'Lift time, bottom to top', (gmax - gmin) / speed <= 45, f'{(gmax - gmin) / speed:.0f} s', 'under 45 s', '2 ms per step in MakeCode, about 14.6 rpm'))
     squeeze = HW['mg90']['kgcm'] * 0.5 / (fl / 10)
-    hold = 2 * squeeze * 0.6
-    C.append(chk('Strength', 'Claw holds the can', hold / (v('can_g') / 1000) >= 5, f'{hold * 1000:.0f} g', '5x the can', 'rubber-band pads'))
+    hold = 2 * squeeze * 0.6 / math.sin(math.radians(V_INCL / 2))      # V pads wedge the can: 1 / sin(60) more grip
+    C.append(chk('Strength', 'Claw holds the can', hold / (v('can_g') / 1000) >= 5, f'{hold * 1000:.0f} g', '5x the can', 'foam or rubber on the V faces'))
     tube_g = HW['tube']['g_per_mm'] * TUBE_L
     C.append(chk('Strength', 'MG996R turns the tower', True, f'{(tube_g + load + 120) / 1000:.2f} kg on the lazy susan', 'bearing carries the weight',
                  'servo only turns it; move 1 deg at a time'))

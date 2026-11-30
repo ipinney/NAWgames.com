@@ -60,7 +60,7 @@
    "group": "Printing",
    "name": "Finger A (on the servo) fits the 220 mm printer",
    "ok": true,
-   "value": "121 mm longest",
+   "value": "120 mm longest",
    "need": "under 215 mm",
    "note": ""
   },
@@ -68,7 +68,7 @@
    "group": "Printing",
    "name": "Finger B (on the M3 pivot) fits the 220 mm printer",
    "ok": true,
-   "value": "121 mm longest",
+   "value": "120 mm longest",
    "need": "under 215 mm",
    "note": ""
   },
@@ -220,7 +220,7 @@
    "group": "Moves",
    "name": "Reaches the can grab height",
    "ok": true,
-   "value": "can grab 95 mm, lowest 8 mm",
+   "value": "can grab 90 mm, lowest 8 mm",
    "need": "lowest at or below the grab",
    "note": ""
   },
@@ -236,7 +236,7 @@
    "group": "Moves",
    "name": "Can clears the tummy box at the top",
    "ok": true,
-   "value": "26 mm clear",
+   "value": "31 mm clear",
    "need": "10 mm",
    "note": "tube cut to 438 mm (17.24 in)"
   },
@@ -249,12 +249,68 @@
    "note": ""
   },
   {
-   "group": "Moves",
+   "group": "Grip",
    "name": "Claw servo travel",
    "ok": true,
-   "value": "11 to 24 deg",
+   "value": "14 to 29 deg",
    "need": "well inside 180",
    "note": "small move: closes fast"
+  },
+  {
+   "group": "Grip",
+   "name": "Two V pads touch the can at 4 lines",
+   "ok": true,
+   "value": "contacts 16.5 mm front and back of center",
+   "need": "inside the 44 mm mouth",
+   "note": "each pad touches the can twice, so it cannot spin or squirt out; same idea as factory bottle grippers"
+  },
+  {
+   "group": "Grip",
+   "name": "Can can sit off the X front to back",
+   "ok": true,
+   "value": "up to 15 mm off",
+   "need": "slides to center",
+   "note": "the slanted V faces push it to the middle as the claw closes"
+  },
+  {
+   "group": "Grip",
+   "name": "Can can sit off the X side to side",
+   "ok": true,
+   "value": "up to 20 mm off",
+   "need": "slides to center",
+   "note": "geared fingers close together evenly, so they push it to the middle"
+  },
+  {
+   "group": "Grip",
+   "name": "Pads stand straight up when closed",
+   "ok": true,
+   "value": "0 deg closed, 14 deg open",
+   "need": "flat on the can",
+   "note": "pads are printed at the closed angle, so the whole pad face grips"
+  },
+  {
+   "group": "Grip",
+   "name": "Grabs the can on its straight body",
+   "ok": true,
+   "value": "pads 78 to 106 mm up",
+   "need": "below the neck at 110 mm",
+   "note": ""
+  },
+  {
+   "group": "Grip",
+   "name": "Napkin ball fits in the open claw",
+   "ok": true,
+   "value": "95 mm open",
+   "need": "70 mm",
+   "note": ""
+  },
+  {
+   "group": "Grip",
+   "name": "Claw servo does not stall the whole lift",
+   "ok": true,
+   "value": "2 mm of foam on each pad",
+   "need": "servo reaches its angle",
+   "note": "command 2 deg past touching; the foam squeezes instead of the servo straining for 30 s"
   },
   {
    "group": "Strength",
@@ -262,7 +318,7 @@
    "ok": true,
    "value": "2.3x",
    "need": "2x",
-   "note": "256 g on a 5 mm spool (was 7 mm; cut to 5 for margin)"
+   "note": "264 g on a 5 mm spool (was 7 mm; cut to 5 for margin)"
   },
   {
    "group": "Strength",
@@ -276,15 +332,15 @@
    "group": "Strength",
    "name": "Claw holds the can",
    "ok": true,
-   "value": "104 g",
+   "value": "159 g",
    "need": "5x the can",
-   "note": "rubber-band pads"
+   "note": "foam or rubber on the V faces"
   },
   {
    "group": "Strength",
    "name": "MG996R turns the tower",
    "ok": true,
-   "value": "0.52 kg on the lazy susan",
+   "value": "0.53 kg on the lazy susan",
    "need": "bearing carries the weight",
    "note": "servo only turns it; move 1 deg at a time"
   },
@@ -434,22 +490,22 @@
   "finger_a": {
    "title": "Finger A (on the servo)",
    "size": [
-    121,
-    41,
-    6
+    120,
+    45,
+    26
    ],
-   "g": 5,
+   "g": 10,
    "qty": 1,
    "watertight": true
   },
   "finger_b": {
    "title": "Finger B (on the M3 pivot)",
    "size": [
-    121,
-    41,
-    6
+    120,
+    45,
+    26
    ],
-   "g": 5,
+   "g": 9,
    "qty": 1,
    "watertight": true
   },
@@ -487,7 +543,7 @@
    "watertight": true
   }
  },
- "pla_g": 338,
+ "pla_g": 346,
  "tube_cut_mm": 438.0,
  "grip_range": [
   8,

@@ -142,7 +142,7 @@ export default function SortingClawPage() {
         <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} online before shipping, plus store items and about 450 g of PLA. Order by Dec 12.`}>
           <Link href={`${BASE}/build`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
             <div className="text-white font-bold">Build sheet</div>
-            <div className="text-white/60 text-sm">Every printed part, bolt and wire, the build order, and 44 fit checks.</div>
+            <div className="text-white/60 text-sm">Every printed part, bolt and wire, the build order, and 51 fit checks.</div>
           </Link>
           <div className="space-y-2">
             {ORDER.map((p) => (
