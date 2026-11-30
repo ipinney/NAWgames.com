@@ -26,8 +26,8 @@ for pk in 'abc':
         ax.text(c[0], c[1], m.bounds[1][2] + 6, os.path.basename(f)[:-4].replace('_', ' '), color='white', fontsize=7, ha='center')
     span = (hi - lo).max()
     mid = (hi + lo) / 2
-    ax.set_xlim(mid[0] - span / 2, mid[0] + span / 2); ax.set_ylim(mid[1] - span / 2, mid[1] + span / 2); ax.set_zlim(0, span / 2)
-    ax.view_init(elev=48, azim=-62)
+    ax.set_xlim(mid[0] - span / 2, mid[0] + span / 2); ax.set_ylim(mid[1] - span / 2, mid[1] + span / 2); ax.set_zlim(0, span * 0.2); ax.set_box_aspect((1, 1, 0.2), zoom=1.35)
+    ax.view_init(elev=58, azim=-70)
     ax.set_axis_off()
     plt.subplots_adjust(0, 0, 1, 1)
     plt.savefig(f'{OUT}/c-tests/fitcheck-{pk}.jpg', dpi=110, facecolor='#0d1b2e')
