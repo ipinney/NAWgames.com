@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Back, Section } from '../mosquito-turret/ui';
-import { BASE, PRINT, DUE, PHASES, REQUIREMENTS, DESIGN, ORDER, LOCAL, CHECKS } from './data';
+import { BASE, PRINT, DUE, PHASES, REQUIREMENTS, DESIGN, ORDER, LOCAL, CHECKS, AMAZON_CART } from './data';
 
 export const metadata = {
   title: "The Sorting Claw: Addie's science fair project | NAW Games",
@@ -139,28 +139,32 @@ export default function SortingClawPage() {
           </div>
         </Section>
 
-        <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} online before shipping, plus store items and about 450 g of PLA. Order by Dec 12.`}>
+        <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} on one Amazon cart, plus the tube and plywood at Home Depot and about 360 g of PLA. Order by Dec 12.`}>
           <Link href={`${BASE}/build`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
             <div className="text-white font-bold">Build sheet</div>
             <div className="text-white/60 text-sm">Every printed part, bolt and wire, the build order, and 53 fit checks.</div>
           </Link>
+          <a href={AMAZON_CART} target="_blank" rel="noopener noreferrer" className="inline-block mb-3 bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
+            Put all {ORDER.length} Amazon items in the cart
+          </a>
           <div className="space-y-2">
             {ORDER.map((p) => (
-              <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block bg-naw-card rounded-2xl border border-white/10 hover:border-naw-cyan/40 p-4">
+              <div key={p.name} className="bg-naw-card rounded-2xl border border-white/10 p-4">
                 <div className="flex justify-between gap-3">
-                  <span className="text-white font-bold">{p.qty} x {p.name}</span>
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-white font-bold hover:text-naw-cyan">{p.qty} x {p.name}</a>
                   <span className="text-naw-cyan font-semibold whitespace-nowrap">${(p.price * p.qty).toFixed(2)}</span>
                 </div>
-                <div className="text-white/40 text-xs mt-0.5">{p.store} · {p.pn}</div>
+                <div className="text-white/40 text-xs mt-0.5">{p.store} · {p.pn} · arrives {p.arrives}</div>
                 <div className="text-white/55 text-sm mt-1">{p.note}</div>
-              </a>
+                {p.backup && <a href={p.backup.url} target="_blank" rel="noopener noreferrer" className="block text-naw-cyan text-xs mt-1 hover:underline">Backup: {p.backup.store}, ${p.backup.price.toFixed(2)}</a>}
+              </div>
             ))}
           </div>
-          <h3 className="text-white font-bold mt-6">From the store</h3>
+          <h3 className="text-white font-bold mt-6">Home Depot, then things on hand</h3>
           <div className="mt-2 grid sm:grid-cols-2 gap-2">
-            {LOCAL.map(([n, q, w]) => (
+            {LOCAL.map(([n, q, w, u]) => (
               <div key={n} className="bg-naw-card rounded-xl border border-white/10 px-4 py-2 text-sm">
-                <div className="text-white">{n}</div>
+                {u ? <a href={u} target="_blank" rel="noopener noreferrer" className="text-white hover:text-naw-cyan">{n}</a> : <div className="text-white">{n}</div>}
                 <div className="text-white/45">{q} · {w}</div>
               </div>
             ))}

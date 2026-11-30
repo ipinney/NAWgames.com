@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Back, Section } from '../../mosquito-turret/ui';
-import { BASE, ORDER, LOCAL } from '../data';
+import { BASE, ORDER, LOCAL, AMAZON_CART } from '../data';
 import D from './detail.json';
 
 export const metadata = {
@@ -124,33 +124,36 @@ export default function BuildPage() {
           </div>
         </Section>
 
-        <Section title="Buy online" sub={`About ${money(online)} before shipping.`}>
+        <Section title="Buy online: one Amazon cart" sub={`${ORDER.length} items, about ${money(online)}. Links and stock checked Nov 29 for delivery to 77009. Most arrive Dec 2; the lazy susan Dec 7; the driver board Dec 17. Each item has a backup source.`}>
+          <a href={AMAZON_CART} target="_blank" rel="noopener noreferrer" className="inline-block mb-3 bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
+            Put all {ORDER.length} in the Amazon cart
+          </a>
+          <div className="text-white/45 text-xs mb-3">The button only fills the cart. Nothing is bought until checkout.</div>
           <div className="space-y-2">
-            {ORDER.map((p) => {
-              const inner = (
-                <>
-                  <div className="flex justify-between gap-3">
-                    <span className="text-white font-semibold text-sm">{p.qty} x {p.name}</span>
-                    <span className="text-naw-cyan font-semibold text-sm whitespace-nowrap">{money(p.price * p.qty)}</span>
+            {ORDER.map((p) => (
+              <div key={p.name} className="bg-naw-card rounded-xl border border-white/10 px-4 py-3">
+                <div className="flex justify-between gap-3">
+                  <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-white font-semibold text-sm hover:text-naw-cyan">{p.qty} x {p.name}</a>
+                  <span className="text-naw-cyan font-semibold text-sm whitespace-nowrap">{money(p.price * p.qty)}</span>
+                </div>
+                <div className="text-white/40 text-xs">{p.store} · {p.pn} · arrives {p.arrives}</div>
+                <div className="text-white/60 text-xs mt-0.5">{p.note}</div>
+                {p.backup && (
+                  <div className="text-xs mt-1">
+                    <span className="text-white/40">Backup: </span>
+                    <a href={p.backup.url} target="_blank" rel="noopener noreferrer" className="text-naw-cyan hover:underline">{p.backup.store}, {money(p.backup.price)}</a>
                   </div>
-                  <div className="text-white/40 text-xs">{p.store} · {p.pn}</div>
-                  <div className="text-white/60 text-xs mt-0.5">{p.note}</div>
-                </>
-              );
-              return p.url ? (
-                <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="block bg-naw-card rounded-xl border border-white/10 hover:border-naw-cyan/40 px-4 py-3">{inner}</a>
-              ) : (
-                <div key={p.name} className="bg-naw-card rounded-xl border border-white/10 px-4 py-3">{inner}</div>
-              );
-            })}
+                )}
+              </div>
+            ))}
           </div>
         </Section>
 
-        <Section title="From the store">
+        <Section title="Home Depot, then things on hand">
           <div className="grid sm:grid-cols-2 gap-2">
-            {LOCAL.map(([n, q, w]) => (
+            {LOCAL.map(([n, q, w, u]) => (
               <div key={n} className="bg-naw-card rounded-xl border border-white/10 px-4 py-2 text-sm">
-                <div className="text-white">{n}</div>
+                {u ? <a href={u} target="_blank" rel="noopener noreferrer" className="text-white hover:text-naw-cyan">{n}</a> : <div className="text-white">{n}</div>}
                 <div className="text-white/45 text-xs">{q} · {w}</div>
               </div>
             ))}

@@ -6,30 +6,30 @@ HW = {
     # structure
     'tube':      dict(name='1 in square aluminum tube, 4 ft', src='Home Depot, Everbilt 6616', w=25.4, wall=1.27, g_per_mm=0.33, basis='ds',
                       note='1 in square, 1/20 in wall (Everbilt 802537 spec)'),
-    'susan':     dict(name='4 in square lazy susan bearing', src='Hardware store (Triangle 4C or Shepherd)', w=101.6, t=7.94, hole_pitch=80.8,
+    'susan':     dict(name='4 in square lazy susan bearing', src='Triangle 4 in, Amazon B009NY8ZGK', w=101.6, t=7.94, hole_pitch=80.8,
                       center=54.9, screw='#6 (use M3)', basis='ds', note='5/16 in thick, holes 3.18 in on center, 2.16 in center hole'),
-    'b608':      dict(name='608 skateboard bearing', src='Hardware or sporting goods', d=22.0, bore=8.0, t=7.0, g=12.0, basis='std'),
+    'b608':      dict(name='608 skateboard bearing', src='Amazon B09PKD8QZZ', d=22.0, bore=8.0, t=7.0, g=12.0, basis='std'),
     'board':     dict(name='Plywood 24 x 18 x 1/2 in', w=609.6, d=457.2, t=12.0, basis='std'),
 
     # motors
-    'mg996':     dict(name='MG996R servo', src='Waveshare 15299', l=40.7, w=19.7, h_case=38.9, spline_h=4.0, tab_l=54.0, tab_t=2.5,
+    'mg996':     dict(name='MG996R servo', src='Amazon B09JWK494C (Deegoo)', l=40.7, w=19.7, h_case=38.9, spline_h=4.0, tab_l=54.0, tab_t=2.5,
                       tab_under=26.0, shaft_off=10.0, spline='25T', kgcm=9.4, g=55.0, basis='ds/est',
                       note='40.7 x 19.7 x 42.9 total; tabs 54 long with underside 26 up; shaft about 10 mm off center (est); comes with circle horn, grommets, 4 screws'),
     'horn996':   dict(name='MG996R circle horn (in the box)', d=25.0, t=2.5, basis='est'),
-    'mg90':      dict(name='MG90S servo', src='PiShop (Waveshare 15024)', l=22.8, w=12.2, h=28.5, tab_l=32.5, tab_under=18.5, shaft_off=6.0,
+    'mg90':      dict(name='MG90S servo', src='Amazon B0CNL755KP (Deegoo)', l=22.8, w=12.2, h=28.5, tab_l=32.5, tab_under=18.5, shaft_off=6.0,
                       kgcm=1.8, g=13.4, basis='ds/est', note='22.8 x 12.2 x 28.5; tabs 32.5 long; comes with horns and screws'),
-    'stepper':   dict(name='28BYJ-48 stepper, 5 V, with ULN2003 board', src='Amazon or eBay', d=28.0, t=19.0, ear_pitch=35.0, ear_hole=3.5,
+    'stepper':   dict(name='28BYJ-48 stepper, 5 V, with ULN2003 board', src='Amazon B01CP18J4A (ELEGOO)', d=28.0, t=19.0, ear_pitch=35.0, ear_hole=3.5,
                       ear_w=42.0, shaft_d=5.0, shaft_flats=3.0, shaft_len=9.0, boss_d=9.0, boss_h=1.5, shaft_off=8.0, kgcm=0.30, g=37.0,
                       basis='ds', note='28 x 19 body, ears 35 mm apart, 5 mm double-D shaft 9 mm long, shaft 8 mm off center, 300 gf-cm pull-in'),
 
     # electronics
-    'switch':    dict(name='Omron D2F-L lever micro switch', src='DigiKey or Mouser', l=12.8, w=5.8, h=6.5, hole_d=2.0, hole_pitch=6.5,
+    'switch':    dict(name='Omron D2F-L lever micro switch', src='Amazon B0DBV8XGG4, or DigiKey Omron D2F-L', l=12.8, w=5.8, h=6.5, hole_d=2.0, hole_pitch=6.5,
                       lever_l=12.7, op_h=6.8, basis='ds', note='12.8 x 5.8 x 6.5, two 2 mm holes 6.5 apart, M2 screws'),
-    'husky':     dict(name='HuskyLens AI camera', src='DFRobot SEN0305', w=52.0, h=44.5, ma_5v=230, basis='ds',
+    'husky':     dict(name='HuskyLens AI camera', src='Amazon B085NL4XCB (DFRobot SEN0305)', w=52.0, h=44.5, ma_5v=230, basis='ds',
                       note='3.3-5 V; DFRobot says it needs 5 V I2C, so it goes through a level shifter'),
-    'shifter':   dict(name='SparkFun bi-directional logic level converter', src='SparkFun BOB-12009', basis='ds',
+    'shifter':   dict(name='SparkFun bi-directional logic level converter', src='Amazon B088FYQJYZ (SparkFun BOB-12009)', basis='ds',
                       note='3.3 V micro:bit I2C <-> 5 V HuskyLens I2C'),
-    'driver':    dict(name='Waveshare Servo Driver for micro:bit', src='Waveshare 15072', w=65.0, h=36.0, basis='ds',
+    'driver':    dict(name='Waveshare Servo Driver for micro:bit', src='Amazon B07H19K9S2 (Waveshare 15072)', w=65.0, h=36.0, basis='ds',
                       note='PCA9685; POWER micro USB 5 V or VIN 6-12 V; header with P0 P1 P2 P8 P12-P16, SCL, SDA, GND, 3V3, 5V'),
 }
 
@@ -52,9 +52,9 @@ FASTENERS = [
 
 # extra small parts added in the deep dive
 EXTRA = [
-    ('BOB-12009 logic level converter', 'SparkFun', 3.95, 'https://www.sparkfun.com/products/12009', 'keeps the micro:bit safe from the camera\'s 5 V I2C'),
-    ('Omron D2F-L lever micro switch x2', 'DigiKey / Mouser', 4.0, 'https://www.digikey.com/en/products/result?keywords=D2F-L', 'top and bottom limit switches, documented size'),
-    ('Servo extension cable 50 cm x2', 'Amazon', 6.0, '', 'MG90S lead from the claw down the tower; MG996R lead to the back panel'),
-    ('Female-female jumper wires 40 cm (pack)', 'Amazon', 6.0, '', 'stepper board, switches, camera, level shifter'),
-    ('M3 / M4 / M2 bolt and nut assortment', 'Amazon or hardware', 15.0, '', 'covers every small bolt in the list'),
+    ('BOB-12009 logic level converter', 'Amazon (SparkFun)', 4.99, 'https://www.amazon.com/dp/B088FYQJYZ', 'keeps the micro:bit safe from the camera\'s 5 V I2C'),
+    ('D2F-L lever micro switch, 4-pack', 'Amazon', 8.99, 'https://www.amazon.com/dp/B0DBV8XGG4', 'top and bottom limit switches, documented size'),
+    ('Servo extension cable 50 cm, 10-pack', 'Amazon', 9.99, 'https://www.amazon.com/dp/B07PP732XF', 'MG90S lead from the claw down the tower; MG996R lead to the back panel'),
+    ('Jumper wires 50 cm, 120 pack', 'Amazon', 13.99, 'https://www.amazon.com/dp/B07GD3KDG9', 'stepper board, switches, camera, level shifter'),
+    ('M3 and M2 bolt kits, M4 x 45, lock nuts', 'Amazon', 35.56, 'https://www.amazon.com/dp/B0FGV5FCBN', 'covers every small bolt in the list'),
 ]

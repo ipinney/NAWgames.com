@@ -595,7 +595,7 @@
   },
   "susan": {
    "name": "4 in square lazy susan bearing",
-   "src": "Hardware store (Triangle 4C or Shepherd)",
+   "src": "Triangle 4 in, Amazon B009NY8ZGK",
    "w": 101.6,
    "t": 7.94,
    "hole_pitch": 80.8,
@@ -606,7 +606,7 @@
   },
   "b608": {
    "name": "608 skateboard bearing",
-   "src": "Hardware or sporting goods",
+   "src": "Amazon B09PKD8QZZ",
    "d": 22.0,
    "bore": 8.0,
    "t": 7.0,
@@ -622,7 +622,7 @@
   },
   "mg996": {
    "name": "MG996R servo",
-   "src": "Waveshare 15299",
+   "src": "Amazon B09JWK494C (Deegoo)",
    "l": 40.7,
    "w": 19.7,
    "h_case": 38.9,
@@ -645,7 +645,7 @@
   },
   "mg90": {
    "name": "MG90S servo",
-   "src": "PiShop (Waveshare 15024)",
+   "src": "Amazon B0CNL755KP (Deegoo)",
    "l": 22.8,
    "w": 12.2,
    "h": 28.5,
@@ -659,7 +659,7 @@
   },
   "stepper": {
    "name": "28BYJ-48 stepper, 5 V, with ULN2003 board",
-   "src": "Amazon or eBay",
+   "src": "Amazon B01CP18J4A (ELEGOO)",
    "d": 28.0,
    "t": 19.0,
    "ear_pitch": 35.0,
@@ -678,7 +678,7 @@
   },
   "switch": {
    "name": "Omron D2F-L lever micro switch",
-   "src": "DigiKey or Mouser",
+   "src": "Amazon B0DBV8XGG4, or DigiKey Omron D2F-L",
    "l": 12.8,
    "w": 5.8,
    "h": 6.5,
@@ -691,7 +691,7 @@
   },
   "husky": {
    "name": "HuskyLens AI camera",
-   "src": "DFRobot SEN0305",
+   "src": "Amazon B085NL4XCB (DFRobot SEN0305)",
    "w": 52.0,
    "h": 44.5,
    "ma_5v": 230,
@@ -700,13 +700,13 @@
   },
   "shifter": {
    "name": "SparkFun bi-directional logic level converter",
-   "src": "SparkFun BOB-12009",
+   "src": "Amazon B088FYQJYZ (SparkFun BOB-12009)",
    "basis": "ds",
    "note": "3.3 V micro:bit I2C <-> 5 V HuskyLens I2C"
   },
   "driver": {
    "name": "Waveshare Servo Driver for micro:bit",
-   "src": "Waveshare 15072",
+   "src": "Amazon B07H19K9S2 (Waveshare 15072)",
    "w": 65.0,
    "h": 36.0,
    "basis": "ds",
@@ -796,37 +796,37 @@
  "extra": [
   [
    "BOB-12009 logic level converter",
-   "SparkFun",
-   3.95,
-   "https://www.sparkfun.com/products/12009",
+   "Amazon (SparkFun)",
+   4.99,
+   "https://www.amazon.com/dp/B088FYQJYZ",
    "keeps the micro:bit safe from the camera's 5 V I2C"
   ],
   [
-   "Omron D2F-L lever micro switch x2",
-   "DigiKey / Mouser",
-   4.0,
-   "https://www.digikey.com/en/products/result?keywords=D2F-L",
+   "D2F-L lever micro switch, 4-pack",
+   "Amazon",
+   8.99,
+   "https://www.amazon.com/dp/B0DBV8XGG4",
    "top and bottom limit switches, documented size"
   ],
   [
-   "Servo extension cable 50 cm x2",
+   "Servo extension cable 50 cm, 10-pack",
    "Amazon",
-   6.0,
-   "",
+   9.99,
+   "https://www.amazon.com/dp/B07PP732XF",
    "MG90S lead from the claw down the tower; MG996R lead to the back panel"
   ],
   [
-   "Female-female jumper wires 40 cm (pack)",
+   "Jumper wires 50 cm, 120 pack",
    "Amazon",
-   6.0,
-   "",
+   13.99,
+   "https://www.amazon.com/dp/B07GD3KDG9",
    "stepper board, switches, camera, level shifter"
   ],
   [
-   "M3 / M4 / M2 bolt and nut assortment",
-   "Amazon or hardware",
-   15.0,
-   "",
+   "M3 and M2 bolt kits, M4 x 45, lock nuts",
+   "Amazon",
+   35.56,
+   "https://www.amazon.com/dp/B0FGV5FCBN",
    "covers every small bolt in the list"
   ]
  ]

@@ -23,7 +23,7 @@ export const PHASES = [
   { title: 'Pick a design', when: 'Nov 29', status: 'done', text: 'Picked C, the Lift Tower: passed all 10 fit checks in 3D.', href: `${BASE}/designs` },
   { title: 'Red team and rework', when: 'Nov 29', status: 'done', text: 'Fixed the turn range, the lift, the sleeve, printing and power. Passes all 14 checks in 3D.', href: `${BASE}/designs` },
   { title: 'Detail every part', when: 'Nov 29', status: 'done', text: '13 printed parts drawn around the real hardware; V-notch claw pads, pickup nest; 53 fit checks pass.', href: `${BASE}/build` },
-  { title: 'Order parts and print', when: 'By Dec 12', status: 'next', text: 'Order from the build sheet, then print the 13 parts (about 340 g).', href: `${BASE}/build` },
+  { title: 'Order parts and print', when: 'By Dec 12', status: 'next', text: 'Order from the build sheet, then print the 14 parts (about 360 g).', href: `${BASE}/build` },
   { title: 'Build and practice', when: 'Dec 13 to Jan 3', status: 'next', text: 'Build the base, the arm, the claw, the sensor, and the two bins. Practice runs over winter break.' },
   { title: 'Experiments', when: 'Jan 4 to Jan 15', status: 'next', text: 'Several sorting rounds, same setup every time, a photo of each. Due Jan 19.' },
   { title: 'Data and conclusion', when: 'Jan 16 to Jan 25', status: 'next', text: 'Count right and wrong for each item, make the bar graph, write the conclusion.' },
@@ -86,46 +86,59 @@ export const DESIGN = [
   ['Base and power', 'Everything screws to one 24 x 18 inch board. The tower is about 22 inches tall. A wall plug at home, and a 6 AA pack as backup at the fair.'],
 ];
 
+// One Amazon cart (checked in Ivan's Chrome Nov 29, ship to 77009) plus one Home Depot stop.
+// arrives: Amazon delivery promise on Nov 29. backup: second source checked the same day.
+const AMZ = (a) => `https://www.amazon.com/dp/${a}`;
 export const ORDER = [
-  { name: 'HuskyLens AI camera', qty: 1, price: 34.9, store: 'DFRobot', pn: 'SEN0305', url: 'https://www.dfrobot.com/product-1922.html', note: 'Learns cans and napkins. Comes with its cable.' },
-  { name: 'micro:bit V2', qty: 1, price: 22.9, store: 'DFRobot', pn: 'MBT0039', url: 'https://www.dfrobot.com/product-2125.html', note: 'The brain. V2 has the speaker for the choice sounds.' },
-  { name: 'Servo driver board for micro:bit', qty: 1, price: 14.99, store: 'Waveshare', pn: '15072', url: 'https://www.waveshare.com/servo-driver-for-micro-bit.htm', note: 'The micro:bit plugs in. Runs the 2 servos, and its spare pins take the camera, the stepper and the 2 switches. Has a battery input for the AA pack.' },
-  { name: 'MG996R big servo, metal gear', qty: 1, price: 4.99, store: 'Waveshare', pn: '15299', url: 'https://www.waveshare.com/mg996r-servo.htm', note: 'Turns the tower 50 degrees left and right.' },
-  { name: 'MG90S small servo, metal gear', qty: 1, price: 4.95, store: 'PiShop', pn: 'Waveshare 15024', url: 'https://www.pishop.us/product/mg90s-micro-servo-metal-gear/', note: 'Opens and closes the claw.' },
-  { name: '28BYJ-48 stepper motor with ULN2003 driver board, 5 V', qty: 1, price: 10, store: 'Amazon or eBay', pn: '28BYJ-48 + ULN2003', url: 'https://www.ebay.com/itm/185760227689', note: 'Winds the string that lifts the arm. Counts its steps, so it stops at exactly the right height and holds there.' },
-  { name: '5 V 2.5 A power plug, micro USB', qty: 1, price: 8.25, store: 'Adafruit', pn: '1995', url: 'https://www.adafruit.com/product/1995', note: 'Powers everything from the wall at home.' },
-  { name: 'Logic level converter, bi-directional', qty: 1, price: 3.95, store: 'SparkFun', pn: 'BOB-12009', url: 'https://www.sparkfun.com/products/12009', note: 'The camera needs 5 V I2C and the micro:bit runs at 3.3 V; this sits between them so the micro:bit is safe.' },
-  { name: 'Omron D2F-L lever micro switch', qty: 2, price: 2.0, store: 'DigiKey or Mouser', pn: 'D2F-L', url: 'https://www.digikey.com/en/products/result?keywords=D2F-L', note: 'Top and bottom limit switches. Two 2 mm holes 6.5 mm apart; the printed pads match.' },
-  { name: 'Servo extension cable, 50 cm', qty: 2, price: 3.0, store: 'Amazon', pn: 'JR/Futaba 3-pin', url: '', note: 'The claw servo wire runs about 1 m from the claw down the tower to the board.' },
-  { name: 'Female-female jumper wires, 40 cm', qty: 1, price: 6.0, store: 'Amazon', pn: '40-pack', url: '', note: 'Stepper board, switches, camera and level shifter wiring.' },
-  { name: 'M2 / M3 / M4 bolt and nut assortment', qty: 1, price: 15.0, store: 'Amazon or hardware store', pn: 'socket head kit', url: '', note: 'Covers every small bolt on the build sheet.' },
+  { name: 'HuskyLens AI camera (K210)', qty: 1, price: 34.9, store: 'Amazon', pn: 'B085NL4XCB, sold by DFRobot', url: AMZ('B085NL4XCB'), arrives: 'Dec 2', note: 'Learns cans and napkins. Comes with its cable.', backup: { store: 'DFRobot SEN0305', price: 34.9, url: 'https://www.dfrobot.com/product-1922.html' } },
+  { name: 'micro:bit V2.2 board', qty: 1, price: 25.8, store: 'Amazon', pn: 'B0B2836JNC, ELECFREAKS', url: AMZ('B0B2836JNC'), arrives: 'Dec 2', note: 'The brain. V2 has the speaker for the choice sounds.', backup: { store: 'SparkFun DEV-17287', price: 16.5, url: 'https://www.sparkfun.com/micro-bit-v2-board.html' } },
+  { name: 'Waveshare Servo Driver for micro:bit', qty: 1, price: 23.99, store: 'Amazon', pn: 'B07H19K9S2, shipped by Waveshare', url: AMZ('B07H19K9S2'), arrives: 'Dec 17', note: 'The micro:bit plugs in. Runs the 2 servos; spare pins take the camera, stepper and switches. Not Prime: it comes last, so wire the electronics after the tower is built.', backup: { store: 'Waveshare 15072', price: 14.99, url: 'https://www.waveshare.com/servo-driver-for-micro-bit.htm' } },
+  { name: 'MG996R big servo, metal gear (2-pack)', qty: 1, price: 13.98, store: 'Amazon', pn: 'B09JWK494C, Deegoo-FPV', url: AMZ('B09JWK494C'), arrives: 'Dec 2', note: 'Turns the tower 50 degrees left and right. Second one is a spare.', backup: { store: 'Waveshare 15299', price: 4.99, url: 'https://www.waveshare.com/mg996r-servo.htm' } },
+  { name: 'MG90S small servo, metal gear (2-pack)', qty: 1, price: 8.99, store: 'Amazon', pn: 'B0CNL755KP, Deegoo-FPV', url: AMZ('B0CNL755KP'), arrives: 'Dec 2', note: 'Opens and closes the claw. Second one is a spare.', backup: { store: 'Amazon, Miuzeipro 2-pack', price: 8.98, url: AMZ('B0BWJ4RKGV') } },
+  { name: '28BYJ-48 stepper with ULN2003 board (5 sets)', qty: 1, price: 12.74, store: 'Amazon', pn: 'B01CP18J4A, ELEGOO', url: AMZ('B01CP18J4A'), arrives: 'Dec 2', note: 'Winds the string that lifts the arm and holds the height. Four spares.', backup: { store: 'Amazon, 6-set pack', price: 14.99, url: AMZ('B07YRHX73L') } },
+  { name: '5 V 2.5 A micro USB power plug', qty: 1, price: 9.99, store: 'Amazon', pn: 'B00MARDJZ4, CanaKit, UL listed', url: AMZ('B00MARDJZ4'), arrives: 'Dec 2', note: 'Plugs into the driver board POWER port. Powers everything at home.', backup: { store: 'Adafruit 1995', price: 8.25, url: 'https://www.adafruit.com/product/1995' } },
+  { name: 'SparkFun logic level converter', qty: 1, price: 4.99, store: 'Amazon', pn: 'B088FYQJYZ, sold by SparkFun', url: AMZ('B088FYQJYZ'), arrives: 'Dec 2', note: 'Sits between the 5 V camera and the 3.3 V micro:bit so the micro:bit is safe.', backup: { store: 'SparkFun BOB-12009', price: 3.95, url: 'https://www.sparkfun.com/sparkfun-logic-level-converter-bi-directional.html' } },
+  { name: 'D2F-L lever micro switch (4-pack)', qty: 1, price: 8.99, store: 'Amazon', pn: 'B0DBV8XGG4', url: AMZ('B0DBV8XGG4'), arrives: 'Dec 2', note: 'Top and bottom limit switches. Check: two 2 mm holes 6.5 mm apart. If not, use the Omron backup.', backup: { store: 'DigiKey, genuine Omron D2F-L, $2.55 each', price: 5.1, url: 'https://www.digikey.com/en/products/detail/aratas-formerly-omron-components/D2F-L/83251' } },
+  { name: 'Servo extension cables, 50 cm (10)', qty: 1, price: 9.99, store: 'Amazon', pn: 'B07PP732XF', url: AMZ('B07PP732XF'), arrives: 'Dec 2', note: 'Claw servo wire runs about 1 m down the tower; use 2 joined.', backup: { store: 'Amazon, 28-piece mixed lengths', price: 9.99, url: AMZ('B0B4YTWL1M') } },
+  { name: 'Jumper wires, 50 cm (120: F-F, M-F, M-M)', qty: 1, price: 13.99, store: 'Amazon', pn: 'B07GD3KDG9, EDGELEC', url: AMZ('B07GD3KDG9'), arrives: 'Dec 2', note: 'Stepper board, switches, camera and level shifter wiring.', backup: { store: 'Amazon, same kit in 40 cm', price: 6.98, url: AMZ('B07GD1XFWV') } },
+  { name: 'Lazy susan bearing, 4 in square (Triangle)', qty: 1, price: 11.34, store: 'Amazon', pn: 'B009NY8ZGK', url: AMZ('B009NY8ZGK'), arrives: 'Dec 7', note: 'The tower turns on it. Must be a true 4 in (101.6 mm) plate: most "4 inch" ones online are 95 mm and the holes will not line up.', backup: { store: 'Amazon, 4 in x 5/16 in', price: 5.49, url: AMZ('B071LPSVTH') } },
+  { name: '608 skateboard bearings (20)', qty: 1, price: 6.99, store: 'Amazon', pn: 'B09PKD8QZZ', url: AMZ('B09PKD8QZZ'), arrives: 'Dec 2', note: '4 needed; the sleeve rolls on them.', backup: { store: 'Amazon, PGN 10-pack', price: 9.95, url: AMZ('B07XVPGMXQ') } },
+  { name: 'M8 x 30 bolts, nylon lock nuts, washers (14 sets)', qty: 1, price: 7.99, store: 'Amazon', pn: 'B0H3NY63HV', url: AMZ('B0H3NY63HV'), arrives: 'Dec 2', note: '4 sets needed: the bearing axles.', backup: { store: 'Amazon, 10-pack', price: 7.99, url: AMZ('B0CM3MS5H7') } },
+  { name: 'M4 x 45 socket head bolts (30)', qty: 1, price: 7.59, store: 'Amazon', pn: 'B0DYS34JK4', url: AMZ('B0DYS34JK4'), arrives: 'Dec 2', note: '2 needed: tube to socket and to top cap.', backup: { store: 'Amazon, M4 x 45 pan head', price: 6.29, url: AMZ('B0FKG3HH44') } },
+  { name: 'Nylon lock nut kit, M3 to M12', qty: 1, price: 7.99, store: 'Amazon', pn: 'B0F61WKT6R', url: AMZ('B0F61WKT6R'), arrives: 'Dec 2', note: 'M4 lock nuts for the tube bolts, M3 for the finger pivot.', backup: { store: 'Amazon, 150-piece kit', price: 8.96, url: AMZ('B0HKMYRYZ9') } },
+  { name: 'M3 bolt kit, 6 to 30 mm, with nuts and washers', qty: 1, price: 9.99, store: 'Amazon', pn: 'B0FGV5FCBN', url: AMZ('B0FGV5FCBN'), arrives: 'Dec 2', note: '14 x M3x10, 1 x M3x20, 14 nuts, 3 washers.', backup: { store: 'Amazon, M3 x 20 (50)', price: 6.99, url: AMZ('B0GH3DMVP3') } },
+  { name: 'M2 bolt kit, 4 to 20 mm, with nuts', qty: 1, price: 9.99, store: 'Amazon', pn: 'B0FG2CC91J', url: AMZ('B0FG2CC91J'), arrives: 'Dec 2', note: '4 x M2x10 with nuts for the two switches.', backup: { store: 'Amazon, 660-piece M2 kit', price: 7.99, url: AMZ('B0F8HPXXQK') } },
+  { name: '#8 x 3/4 in wood screws (100)', qty: 1, price: 7.35, store: 'Amazon', pn: 'B07B5K71KY', url: AMZ('B07B5K71KY'), arrives: 'Dec 2', note: '8 needed: tower base and eye stalk foot to the board.', backup: { store: 'Amazon, 120 black flat head', price: 5.99, url: AMZ('B0CZNB6TQR') } },
+  { name: '3/4 in x 12 in wood dowels (6)', qty: 1, price: 9.99, store: 'Amazon', pn: 'B0BXWBV2VJ', url: AMZ('B0BXWBV2VJ'), arrives: 'Dec 2', note: 'Cut one to 200 mm for the camera eye stalk.', backup: { store: 'Amazon, oak 3/4 x 12', price: 6.39, url: AMZ('B0B2ZCDFXP') } },
+  { name: '6 x AA battery holder with leads (3)', qty: 1, price: 7.99, store: 'Amazon', pn: 'B07KVJ9FPN', url: AMZ('B07KVJ9FPN'), arrives: 'Dec 2', note: 'Backup power at the fair, into the VIN terminal. Never with the wall plug at the same time.', backup: { store: 'Amazon, 2-set kit', price: 7.99, url: AMZ('B0858ZNNPK') } },
+  { name: '1000 uF 16 V capacitors (50)', qty: 1, price: 5.49, store: 'Amazon', pn: 'B0B63J68KJ', url: AMZ('B0B63J68KJ'), arrives: 'Dec 2', note: '1 needed: stops resets when the motors start.', backup: { store: 'Amazon, 1000 uF 16 V', price: 6.99, url: AMZ('B0CMQBD1C3') } },
+  { name: 'Battery LED puck light', qty: 1, price: 7.53, store: 'Amazon', pn: 'B0B4SC22T4, Amazon Basics', url: AMZ('B0B4SC22T4'), arrives: 'Dec 2', note: 'Same light on the items every time, on the eye stalk.', backup: { store: 'Amazon, 5-pack', price: 9.99, url: AMZ('B07SD3T8M1') } },
+  { name: '#18 braided nylon mason line', qty: 1, price: 7.99, store: 'Amazon', pn: 'B0BFBRRQ3P', url: AMZ('B0BFBRRQ3P'), arrives: 'Dec 2', note: 'The lift string.', backup: { store: 'Amazon, 300 ft', price: 5.99, url: AMZ('B0D7PYHDMV') } },
+  { name: 'Neoprene rubber sheet, 1/16 in, 12 x 12 in', qty: 1, price: 6.99, store: 'Amazon', pn: 'B0D4Q12FT7', url: AMZ('B0D4Q12FT7'), arrives: 'Dec 2', note: 'Lines the V notches in the claw pads.', backup: { store: 'Amazon, nitrile 1/16 in', price: 15.99, url: AMZ('B0DTH587T4') } },
+  { name: 'Foam board, 22 x 28 in (5)', qty: 1, price: 19.28, store: 'Amazon', pn: 'B00IWSHEB0', url: AMZ('B00IWSHEB0'), arrives: 'Dec 2', note: 'Tummy boxes and back panel.', backup: { store: 'Amazon, Office Depot 3-pack', price: 19.06, url: AMZ('B011BQW9Y6') } },
+  { name: 'Googly eyes, 3 in (4)', qty: 1, price: 8.99, store: 'Amazon', pn: 'B0177WIJ3I', url: AMZ('B0177WIJ3I'), arrives: 'Dec 2', note: 'Fun to watch.', backup: { store: 'Amazon, 3 in', price: 7.99, url: AMZ('B09SFY1F38') } },
 ];
 
+// Amazon "add all to cart" link. It only fills the cart; nothing is bought until checkout.
+export const AMAZON_CART = 'https://www.amazon.com/gp/aws/cart/add.html?' + ORDER.filter((p) => p.store === 'Amazon').map((p, i) => `ASIN.${i + 1}=${p.url.split('/dp/')[1]}&Quantity.${i + 1}=1`).join('&');
+
+// Home Depot (checked Nov 29: tube 3 in stock nearby, both free delivery tomorrow), then things on hand.
 export const LOCAL = [
-  ['1 in square aluminum tube, 4 ft (Everbilt 6616)', '1, cut to 438 mm (17 1/4 in), plus 2 holes 4.2 mm', 'Home Depot, about $29'],
-  ['M8 x 30 bolts, M8 nylon lock nuts, M8 washers', '4 of each (bearing axles)', 'Hardware store'],
-  ['M4 x 45 bolts and M4 nylon lock nuts', '2 of each (tube to socket and cap)', 'Hardware store'],
-  ['#8 x 3/4 in wood screws', '8 (base and eye stalk foot)', 'Hardware store'],
-  ['3/4 in wood dowel', '1, cut to 200 mm (camera eye stalk)', 'Craft or hardware store'],
-  ['608 skateboard bearings', '4 (the sleeve rolls on them)', 'Hardware or sporting goods'],
-  ['Lazy susan bearing, 4 in', '1 (the tower turns on it)', 'Hardware store'],
-  ['6 x AA battery holder with wire leads, plus 6 AA', '1 (backup power at the fair)', 'Electronics store or online'],
-  ['1000 uF capacitor, 10 V or more', '1 (stops resets when the motors start)', 'Electronics store'],
-  ['Small battery LED puck light', '1 (same light everywhere, on the eye stalk)', 'Hardware store'],
-  ['Strong braided string or fishing line', '1 small spool', 'Sporting goods'],
-  ['Thin rubber sheet, about 1/16 in (neoprene or silicone), or a bike inner tube', '1 small piece (lines the V notches in the claw pads)', 'Hardware store or bike shop'],
-  ['PLA filament', 'About 340 g for the 13 printed parts', 'On hand'],
+  ['1 in square aluminum tube, 4 ft (Everbilt 6616)', '1, cut to 438 mm (17 1/4 in), plus 2 holes 4.2 mm', 'Home Depot, $33.00', 'https://www.homedepot.com/p/Everbilt-1-in-x-4-ft-Aluminum-Square-Tube-6616/332733652'],
+  ['Plywood, 1/2 in x 2 x 4 ft project panel (ProWood)', '1, have the store cut it to 24 x 18 in', 'Home Depot, $27.26', 'https://www.homedepot.com/p/ProWood-1-2-in-x-2-ft-x-4-ft-Sande-Plywood-Project-Panel-109068/202093791'],
+  ['Two small bins, up to 4.3 in square and 3 in deep', '2 (fit inside the 5 in tummy boxes)', 'Dollar store'],
+  ['PLA filament', 'About 360 g for the 14 printed parts', 'On hand'],
   ['12 oz soda cans, rinsed and dry', '12 or more', 'Grocery store'],
   ['Paper napkins', '1 pack (used, crumpled, dried)', 'Grocery store'],
-  ['Plywood, 24 x 18 in, 1/2 in thick', '1', 'Hardware store'],
-  ['Foam board for the tummy boxes and back panel', '2 sheets', 'Craft store'],
-  ['Two small bins, up to 4.3 in square and 3 in deep', '2 (fit inside the 5 in tummy boxes)', 'Dollar store'],
-  ['Giant googly eyes, paint, tape, hot glue', 'Some', 'Craft store'],
-  ['Micro-USB data cable', '1', 'Probably on hand'],
+  ['6 AA batteries', 'For the fair backup pack', 'On hand'],
+  ['Micro-USB data cable', '1, to load code onto the micro:bit', 'On hand'],
+  ['Paint, tape, hot glue', 'Some', 'On hand'],
 ];
 
 // Check these the day the parts arrive, before building.
 export const CHECKS = [
+  'Lazy susan: plate is 4.0 in (101.6 mm) square and the corner holes are 3.18 in (80.8 mm) apart.',
+  'Limit switches: two 2 mm holes 6.5 mm apart. If not, order the Omron D2F-L from DigiKey.',
   'Measure the parts with calipers and re-run the 3D checks with the real sizes.',
   'Check how far the MG996R really turns; the funnels need 50 degrees each way.',
   'The camera cable reaches the I2C pins on the arm\'s driver board. The board has spare I2C pins for extra parts.',
