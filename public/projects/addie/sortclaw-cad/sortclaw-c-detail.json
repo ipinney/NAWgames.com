@@ -1,0 +1,750 @@
+{
+ "checks": [
+  {
+   "group": "Printing",
+   "name": "Tower base fits the 220 mm printer",
+   "ok": true,
+   "value": "154 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Turret plate and tube socket fits the 220 mm printer",
+   "ok": true,
+   "value": "102 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Top cap and stepper bracket fits the 220 mm printer",
+   "ok": true,
+   "value": "68 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "String spool fits the 220 mm printer",
+   "ok": true,
+   "value": "16 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Sliding sleeve fits the 220 mm printer",
+   "ok": true,
+   "value": "120 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Arm fits the 220 mm printer",
+   "ok": true,
+   "value": "175 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Claw plate fits the 220 mm printer",
+   "ok": true,
+   "value": "60 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Finger A (on the servo) fits the 220 mm printer",
+   "ok": true,
+   "value": "121 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Finger B (on the M3 pivot) fits the 220 mm printer",
+   "ok": true,
+   "value": "121 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Funnel (print 2) fits the 220 mm printer",
+   "ok": true,
+   "value": "140 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Eye stalk foot fits the 220 mm printer",
+   "ok": true,
+   "value": "70 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
+   "name": "Eye stalk head fits the 220 mm printer",
+   "ok": true,
+   "value": "80 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Fits",
+   "name": "Tube in the socket and cap",
+   "ok": true,
+   "value": "0.6 mm total play",
+   "need": "0.4 to 0.8 mm",
+   "note": "print a test ring first; sand or shim with tape if loose"
+  },
+  {
+   "group": "Fits",
+   "name": "M4 bolt long enough for the socket",
+   "ok": true,
+   "value": "M4 x 45 vs 37 mm socket + nut",
+   "need": "thread past the nut",
+   "note": "changed from M4 x 35 in the deep dive"
+  },
+  {
+   "group": "Fits",
+   "name": "M8 x 30 bolt through each fork",
+   "ok": true,
+   "value": "25 mm needed",
+   "need": "30 mm bolt",
+   "note": "fork + washer + lock nut"
+  },
+  {
+   "group": "Fits",
+   "name": "Bearing fits between the fork cheeks",
+   "ok": true,
+   "value": "9 mm gap for a 7 mm bearing",
+   "need": "1 mm each side",
+   "note": "print 1 mm bosses on the cheeks so only the inner race is clamped"
+  },
+  {
+   "group": "Fits",
+   "name": "Bearings touch the tube",
+   "ok": true,
+   "value": "axle slots +-1.5 mm",
+   "need": "adjustable",
+   "note": "slide the axle in its slot until the bearing just touches, then tighten"
+  },
+  {
+   "group": "Fits",
+   "name": "Sleeve slides on the tube sides",
+   "ok": true,
+   "value": "0.75 mm each side",
+   "need": "free slide",
+   "note": "a strip of PTFE or packing tape on the inside faces helps"
+  },
+  {
+   "group": "Fits",
+   "name": "Lazy susan holes land on the base deck",
+   "ok": true,
+   "value": "holes at 57 mm radius",
+   "need": "inside the 65 mm deck",
+   "note": "bottom plate to the base; turn the top plate 45 deg to reach the bolts"
+  },
+  {
+   "group": "Fits",
+   "name": "Servo top passes through the lazy susan hole",
+   "ok": true,
+   "value": "48 mm servo diagonal",
+   "need": "55 mm hole",
+   "note": ""
+  },
+  {
+   "group": "Fits",
+   "name": "Horn sits between the spline and the turret plate",
+   "ok": true,
+   "value": "0.5 mm gap",
+   "need": "0 to 1 mm",
+   "note": "horn pocket in the plate locates it; a washer shims it if the real servo is taller"
+  },
+  {
+   "group": "Fits",
+   "name": "Servo hangs clear of the board",
+   "ok": true,
+   "value": "4.0 mm under the servo",
+   "need": "2 mm",
+   "note": ""
+  },
+  {
+   "group": "Fits",
+   "name": "Spool on the stepper shaft",
+   "ok": true,
+   "value": "9 mm shaft, 9 mm hub",
+   "need": "full hub on the flats",
+   "note": "double-D hole 5.2 x 3.2 mm"
+  },
+  {
+   "group": "Fits",
+   "name": "Stepper body clears the cap",
+   "ok": true,
+   "value": "4 mm",
+   "need": "2 mm",
+   "note": ""
+  },
+  {
+   "group": "Fits",
+   "name": "Spool clears the cap",
+   "ok": true,
+   "value": "1.5 mm",
+   "need": "1 mm",
+   "note": ""
+  },
+  {
+   "group": "Fits",
+   "name": "String clears the sleeve wall",
+   "ok": true,
+   "value": "2.5 mm",
+   "need": "1.5 mm",
+   "note": ""
+  },
+  {
+   "group": "Fits",
+   "name": "String clears the bearing forks",
+   "ok": true,
+   "value": "3.0 mm",
+   "need": "2.5 mm",
+   "note": "string runs in a slot in the cap"
+  },
+  {
+   "group": "Moves",
+   "name": "Reaches the can grab height",
+   "ok": true,
+   "value": "can grab 95 mm, lowest 8 mm",
+   "need": "lowest at or below the grab",
+   "note": ""
+  },
+  {
+   "group": "Moves",
+   "name": "Reaches the napkin grab height",
+   "ok": true,
+   "value": "napkin grab 30 mm, lowest 8 mm",
+   "need": "lowest at or below the grab",
+   "note": ""
+  },
+  {
+   "group": "Moves",
+   "name": "Can clears the tummy box at the top",
+   "ok": true,
+   "value": "26 mm clear",
+   "need": "10 mm",
+   "note": "tube cut to 438 mm (17.24 in)"
+  },
+  {
+   "group": "Moves",
+   "name": "Finger gears mesh",
+   "ok": true,
+   "value": "20 teeth, module 1.5, 30 mm centers",
+   "need": "centers = pitch diameter",
+   "note": ""
+  },
+  {
+   "group": "Moves",
+   "name": "Claw servo travel",
+   "ok": true,
+   "value": "11 to 24 deg",
+   "need": "well inside 180",
+   "note": "small move: closes fast"
+  },
+  {
+   "group": "Strength",
+   "name": "Stepper lifts the sleeve, arm, claw and can",
+   "ok": true,
+   "value": "2.4x",
+   "need": "2x",
+   "note": "255 g on a 5 mm spool (was 7 mm; cut to 5 for margin)"
+  },
+  {
+   "group": "Strength",
+   "name": "Lift time, bottom to top",
+   "ok": true,
+   "value": "33 s",
+   "need": "under 45 s",
+   "note": "2 ms per step in MakeCode, about 14.6 rpm"
+  },
+  {
+   "group": "Strength",
+   "name": "Claw holds the can",
+   "ok": true,
+   "value": "104 g",
+   "need": "5x the can",
+   "note": "rubber-band pads"
+  },
+  {
+   "group": "Strength",
+   "name": "MG996R turns the tower",
+   "ok": true,
+   "value": "0.52 kg on the lazy susan",
+   "need": "bearing carries the weight",
+   "note": "servo only turns it; move 1 deg at a time"
+  },
+  {
+   "group": "Power",
+   "name": "Wall plug covers the worst moment",
+   "ok": true,
+   "value": "1.49 A",
+   "need": "2.0 A (80% of 2.5)",
+   "note": "tower turning while the stepper holds and the camera runs"
+  },
+  {
+   "group": "Power",
+   "name": "Camera talks safely to the micro:bit",
+   "ok": true,
+   "value": "through the level shifter",
+   "need": "3.3 V <-> 5 V",
+   "note": "HuskyLens on 5 V, micro:bit pins stay at 3.3 V"
+  },
+  {
+   "group": "Power",
+   "name": "No pin used twice",
+   "ok": true,
+   "value": "P13-P16 stepper, P1 bottom switch, P2 top switch, SDA/SCL camera, servo ch 0 tower, ch 1 claw",
+   "need": "unique",
+   "note": "PCA9685 at 0x40 and HuskyLens at 0x32 share the I2C wires"
+  },
+  {
+   "group": "Wires",
+   "name": "Claw servo lead",
+   "ok": true,
+   "value": "1055 mm run",
+   "need": "25 cm lead + 50 cm extension + 50 cm extension",
+   "note": "leave a loop at the base so the tower can turn"
+  },
+  {
+   "group": "Wires",
+   "name": "Stepper lead",
+   "ok": true,
+   "value": "984 mm run",
+   "need": "ULN2003 board on the tower top; 6 jumper wires down",
+   "note": "mount the driver board on the cap bracket back"
+  },
+  {
+   "group": "Wires",
+   "name": "Camera lead",
+   "ok": true,
+   "value": "936 mm run",
+   "need": "40 cm jumpers, joined",
+   "note": "tape to the board"
+  },
+  {
+   "group": "Moves",
+   "name": "Detailed parts bump into nothing",
+   "ok": true,
+   "value": "0 mm3",
+   "need": "0",
+   "note": "grab, lift, both funnels"
+  },
+  {
+   "group": "Fits",
+   "name": "Parts do not overlap each other",
+   "ok": true,
+   "value": "none",
+   "need": "none",
+   "note": "printed parts vs the bought parts they hold"
+  }
+ ],
+ "parts": {
+  "base": {
+   "title": "Tower base",
+   "size": [
+    154,
+    154,
+    42
+   ],
+   "g": 94,
+   "qty": 1,
+   "watertight": true
+  },
+  "turret": {
+   "title": "Turret plate and tube socket",
+   "size": [
+    102,
+    102,
+    48
+   ],
+   "g": 69,
+   "qty": 1,
+   "watertight": true
+  },
+  "cap": {
+   "title": "Top cap and stepper bracket",
+   "size": [
+    68,
+    56,
+    46
+   ],
+   "g": 20,
+   "qty": 1,
+   "watertight": true
+  },
+  "spool": {
+   "title": "String spool",
+   "size": [
+    16,
+    16,
+    9
+   ],
+   "g": 1,
+   "qty": 1,
+   "watertight": true
+  },
+  "sleeve": {
+   "title": "Sliding sleeve",
+   "size": [
+    120,
+    77,
+    43
+   ],
+   "g": 28,
+   "qty": 1,
+   "watertight": true
+  },
+  "boom": {
+   "title": "Arm",
+   "size": [
+    175,
+    45,
+    20
+   ],
+   "g": 26,
+   "qty": 1,
+   "watertight": true
+  },
+  "claw_plate": {
+   "title": "Claw plate",
+   "size": [
+    60,
+    42,
+    5
+   ],
+   "g": 8,
+   "qty": 1,
+   "watertight": true
+  },
+  "finger_a": {
+   "title": "Finger A (on the servo)",
+   "size": [
+    121,
+    41,
+    6
+   ],
+   "g": 5,
+   "qty": 1,
+   "watertight": true
+  },
+  "finger_b": {
+   "title": "Finger B (on the M3 pivot)",
+   "size": [
+    121,
+    41,
+    6
+   ],
+   "g": 5,
+   "qty": 1,
+   "watertight": true
+  },
+  "funnel": {
+   "title": "Funnel (print 2)",
+   "size": [
+    140,
+    140,
+    34
+   ],
+   "g": 24,
+   "qty": 2,
+   "watertight": true
+  },
+  "cam_foot": {
+   "title": "Eye stalk foot",
+   "size": [
+    70,
+    70,
+    30
+   ],
+   "g": 14,
+   "qty": 1,
+   "watertight": true
+  },
+  "cam_head": {
+   "title": "Eye stalk head",
+   "size": [
+    80,
+    60,
+    28
+   ],
+   "g": 19,
+   "qty": 1,
+   "watertight": true
+  }
+ },
+ "pla_g": 337,
+ "tube_cut_mm": 438.0,
+ "grip_range": [
+  8,
+  259
+ ],
+ "stack": {
+  "deck_top": 54.0,
+  "plate_bottom": 61.94,
+  "tube_bottom": 69.94,
+  "tube_top": 507.94,
+  "cap_top": 511.94
+ },
+ "hw": {
+  "tube": {
+   "name": "1 in square aluminum tube, 4 ft",
+   "src": "Home Depot, Everbilt 6616",
+   "w": 25.4,
+   "wall": 1.27,
+   "g_per_mm": 0.33,
+   "basis": "ds",
+   "note": "1 in square, 1/20 in wall (Everbilt 802537 spec)"
+  },
+  "susan": {
+   "name": "4 in square lazy susan bearing",
+   "src": "Hardware store (Triangle 4C or Shepherd)",
+   "w": 101.6,
+   "t": 7.94,
+   "hole_pitch": 80.8,
+   "center": 54.9,
+   "screw": "#6 (use M3)",
+   "basis": "ds",
+   "note": "5/16 in thick, holes 3.18 in on center, 2.16 in center hole"
+  },
+  "b608": {
+   "name": "608 skateboard bearing",
+   "src": "Hardware or sporting goods",
+   "d": 22.0,
+   "bore": 8.0,
+   "t": 7.0,
+   "g": 12.0,
+   "basis": "std"
+  },
+  "board": {
+   "name": "Plywood 24 x 18 x 1/2 in",
+   "w": 609.6,
+   "d": 457.2,
+   "t": 12.0,
+   "basis": "std"
+  },
+  "mg996": {
+   "name": "MG996R servo",
+   "src": "Waveshare 15299",
+   "l": 40.7,
+   "w": 19.7,
+   "h_case": 38.9,
+   "spline_h": 4.0,
+   "tab_l": 54.0,
+   "tab_t": 2.5,
+   "tab_under": 26.0,
+   "shaft_off": 10.0,
+   "spline": "25T",
+   "kgcm": 9.4,
+   "g": 55.0,
+   "basis": "ds/est",
+   "note": "40.7 x 19.7 x 42.9 total; tabs 54 long with underside 26 up; shaft about 10 mm off center (est); comes with circle horn, grommets, 4 screws"
+  },
+  "horn996": {
+   "name": "MG996R circle horn (in the box)",
+   "d": 25.0,
+   "t": 2.5,
+   "basis": "est"
+  },
+  "mg90": {
+   "name": "MG90S servo",
+   "src": "PiShop (Waveshare 15024)",
+   "l": 22.8,
+   "w": 12.2,
+   "h": 28.5,
+   "tab_l": 32.5,
+   "tab_under": 18.5,
+   "shaft_off": 6.0,
+   "kgcm": 1.8,
+   "g": 13.4,
+   "basis": "ds/est",
+   "note": "22.8 x 12.2 x 28.5; tabs 32.5 long; comes with horns and screws"
+  },
+  "stepper": {
+   "name": "28BYJ-48 stepper, 5 V, with ULN2003 board",
+   "src": "Amazon or eBay",
+   "d": 28.0,
+   "t": 19.0,
+   "ear_pitch": 35.0,
+   "ear_hole": 3.5,
+   "ear_w": 42.0,
+   "shaft_d": 5.0,
+   "shaft_flats": 3.0,
+   "shaft_len": 9.0,
+   "boss_d": 9.0,
+   "boss_h": 1.5,
+   "shaft_off": 8.0,
+   "kgcm": 0.3,
+   "g": 37.0,
+   "basis": "ds",
+   "note": "28 x 19 body, ears 35 mm apart, 5 mm double-D shaft 9 mm long, shaft 8 mm off center, 300 gf-cm pull-in"
+  },
+  "switch": {
+   "name": "Omron D2F-L lever micro switch",
+   "src": "DigiKey or Mouser",
+   "l": 12.8,
+   "w": 5.8,
+   "h": 6.5,
+   "hole_d": 2.0,
+   "hole_pitch": 6.5,
+   "lever_l": 12.7,
+   "op_h": 6.8,
+   "basis": "ds",
+   "note": "12.8 x 5.8 x 6.5, two 2 mm holes 6.5 apart, M2 screws"
+  },
+  "husky": {
+   "name": "HuskyLens AI camera",
+   "src": "DFRobot SEN0305",
+   "w": 52.0,
+   "h": 44.5,
+   "ma_5v": 230,
+   "basis": "ds",
+   "note": "3.3-5 V; DFRobot says it needs 5 V I2C, so it goes through a level shifter"
+  },
+  "shifter": {
+   "name": "SparkFun bi-directional logic level converter",
+   "src": "SparkFun BOB-12009",
+   "basis": "ds",
+   "note": "3.3 V micro:bit I2C <-> 5 V HuskyLens I2C"
+  },
+  "driver": {
+   "name": "Waveshare Servo Driver for micro:bit",
+   "src": "Waveshare 15072",
+   "w": 65.0,
+   "h": 36.0,
+   "basis": "ds",
+   "note": "PCA9685; POWER micro USB 5 V or VIN 6-12 V; header with P0 P1 P2 P8 P12-P16, SCL, SDA, GND, 3V3, 5V"
+  }
+ },
+ "fasteners": [
+  [
+   "m8x30",
+   "M8 x 30 bolt",
+   4,
+   "bearing axles through the sleeve forks"
+  ],
+  [
+   "m8nut",
+   "M8 nylon lock nut",
+   4,
+   "bearing axles"
+  ],
+  [
+   "m8w",
+   "M8 washer",
+   4,
+   "under each nut"
+  ],
+  [
+   "m4x45",
+   "M4 x 45 bolt",
+   2,
+   "through the socket and the tube, and through the top cap and the tube"
+  ],
+  [
+   "m4nut",
+   "M4 nylon lock nut",
+   2,
+   "tube bolts"
+  ],
+  [
+   "m3x10",
+   "M3 x 10 bolt",
+   14,
+   "lazy susan to base (4) and to turret plate (4), boom to sleeve (4), stepper to bracket (2)"
+  ],
+  [
+   "m3x20",
+   "M3 x 20 bolt",
+   1,
+   "claw finger B pivot"
+  ],
+  [
+   "m3nut",
+   "M3 nut",
+   14,
+   "captured in printed hex pockets"
+  ],
+  [
+   "m3nyloc",
+   "M3 nylon lock nut",
+   1,
+   "finger B pivot"
+  ],
+  [
+   "m3w",
+   "M3 washer",
+   3,
+   "stepper ears (2), finger pivot (1)"
+  ],
+  [
+   "m2x10",
+   "M2 x 10 bolt with nut",
+   4,
+   "the two limit switches"
+  ],
+  [
+   "wood8",
+   "#8 x 3/4 in wood screw",
+   8,
+   "tower base (4) and camera foot (4) to the board"
+  ],
+  [
+   "servoscr",
+   "Screws in the servo boxes",
+   0,
+   "MG996R into the base, MG90S onto the claw plate, horns onto the gear and turret plate"
+  ]
+ ],
+ "extra": [
+  [
+   "BOB-12009 logic level converter",
+   "SparkFun",
+   3.95,
+   "https://www.sparkfun.com/products/12009",
+   "keeps the micro:bit safe from the camera's 5 V I2C"
+  ],
+  [
+   "Omron D2F-L lever micro switch x2",
+   "DigiKey / Mouser",
+   4.0,
+   "https://www.digikey.com/en/products/result?keywords=D2F-L",
+   "top and bottom limit switches, documented size"
+  ],
+  [
+   "Servo extension cable 50 cm x2",
+   "Amazon",
+   6.0,
+   "",
+   "MG90S lead from the claw down the tower; MG996R lead to the back panel"
+  ],
+  [
+   "Female-female jumper wires 40 cm (pack)",
+   "Amazon",
+   6.0,
+   "",
+   "stepper board, switches, camera, level shifter"
+  ],
+  [
+   "M3 / M4 / M2 bolt and nut assortment",
+   "Amazon or hardware",
+   15.0,
+   "",
+   "covers every small bolt in the list"
+  ]
+ ]
+}

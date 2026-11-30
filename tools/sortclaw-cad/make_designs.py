@@ -92,7 +92,7 @@ def fpos(sign):
     return float(p[0]), float(p[1])
 
 
-BOARD_Y0 = -362.0                                # board front edge; back edge = front + 457
+BOARD_Y0 = -340.0                                # board front edge; back edge = front + 457
 
 
 def common(Hb, rise=0.0):
@@ -106,7 +106,7 @@ def common(Hb, rise=0.0):
     S['pickx'] = union([bar([PICK[0] - 30 * c, PICK[1] - 30 * s, BT + 0.6], [PICK[0] + 30 * c, PICK[1] + 30 * s, BT + 0.6], 8, 1.2)
                         for c, s in ((1, 1), (1, -1))])
     # tummy blocks: one under each funnel, a window on the front to watch items land
-    hs = 72.0
+    hs = 64.0                                    # 128 mm boxes: clears the 72 mm sweep of the lazy susan corners
     shell, bins, wins, marks = [], [], [], {}
     for sg in (1, -1):
         fx, fy = fpos(sg)
@@ -116,7 +116,7 @@ def common(Hb, rise=0.0):
         win = box(fx - hs + 22, fx + hs - 22, fy - hs - 1, fy - hs + 5, BT + 25, Hb - 45)
         shell.append(outer - inner - hole - win)
         bh = max(60.0, Hb - BT - 70)
-        bins.append(box(fx - 62, fx + 62, fy - 62, fy + 62, BT + 6, BT + 6 + bh) - box(fx - 59, fx + 59, fy - 59, fy + 59, BT + 9, BT + 7 + bh))
+        bins.append(box(fx - 55, fx + 55, fy - 55, fy + 55, BT + 6, BT + 6 + bh) - box(fx - 52, fx + 52, fy - 52, fy + 52, BT + 9, BT + 7 + bh))
         wins.append(box(fx - hs + 20, fx + hs - 20, fy - hs - 1.5, fy - hs - 0.5, BT + 25, Hb - 45))
         marks['recycle_mark' if sg > 0 else 'trash_mark'] = box(fx - 40, fx + 40, fy - hs - 2.5, fy - hs - 1.5, Hb - 38, Hb - 14)
     yb = y0 + bd - 26
@@ -132,7 +132,7 @@ def common(Hb, rise=0.0):
     S['uln'] = box(70, 70 + v('uln_w'), yb - 1.6, yb, Hb - 60, Hb - 60 + v('uln_h'))
     S['battery'] = box(-200, -120, yb - 30, yb - 1, BT, BT + 30)
     # camera eye-stalk in front, looking back and down at the pickup X, with an LED light
-    cy = y0 + 32
+    cy = y0 + 38
     cam = np.array([0.0, cy, 235.0])
     aim = np.array([PICK[0], PICK[1], BT + rise + 55.0])
     S['_rise'] = rise
@@ -593,7 +593,7 @@ def build(key, title, fn, legend_rows, specs_extra):
     dims = [
         {'a': [-bw / 2, BOARD_Y0, 0], 'b': [bw / 2, BOARD_Y0, 0], 'off': [0, -50, 0], 'text': '24 in', 'note': 'board'},
         {'a': [bw / 2, BOARD_Y0, 0], 'b': [bw / 2, BOARD_Y0 + bd, 0], 'off': [50, 0, 0], 'text': '18 in', 'note': ''},
-        {'a': [fx - 72, fy - 72, BT], 'b': [fx - 72, fy - 72, Hb], 'off': [-40, 0, 0], 'text': f'{Hb:.0f}', 'note': 'tummy box'},
+        {'a': [fx - 64, fy - 64, BT], 'b': [fx - 64, fy - 64, Hb], 'off': [-40, 0, 0], 'text': f'{Hb:.0f}', 'note': 'tummy box'},
         {'a': [0, 0, BT], 'b': [0, -v('pick_r'), BT], 'off': [0, 0, 0], 'text': f'{v("pick_r"):.0f}', 'note': 'to the X'},
     ]
     legend = '<span class="sep">Colors</span>' + ''.join(f'<span class="key"><i style="background:{c}"></i>{html.escape(n)}</span>' for n, c in legend_rows)
@@ -622,17 +622,18 @@ def build(key, title, fn, legend_rows, specs_extra):
             'kb': len(page) // 1024}
 
 
-LEG = [('Base board', '#c89b6a'), ('Tummy body', '#9be15d'), ('Camera', '#ff9f43'), ('Printed parts', '#ff5fa2'),
-       ('Claw fingers', '#f4f4f4'), ('Motors', '#222222'), ('Camera view', '#4ad0e8')]
-res = [
-    build('a', 'A: Kit Arm', design_a, [('Metal kit arm', '#2f6fd6')] + LEG, [('Arm', 'Waveshare metal kit')]),
-    build('b', 'B: Claw Crane', design_b, LEG, [('Arm', 'printed crane, string winch')]),
-    build('c', 'C: Lift Tower', design_c, LEG, [('Arm', 'printed column, gear lift')]),
-]
-json.dump({'designs': res, 'dims': {k: {'mm': list(val) if isinstance(val, tuple) else val, 'basis': b, 'note': n}
-                                     for k, (val, b, n) in D.items()}},
-          open(os.path.join(OUT, 'sortclaw-checks.json'), 'w'), indent=1)
-for r in res:
-    print(r['title'], 'Hb', r['Hb'], 'lift', r['lift'], 'zmax', r['zmax'], r['kb'], 'KB')
-    for c in r['checks']:
-        print('   ', 'OK ' if c['ok'] else 'NO ', c['name'], '|', c['value'], '| need', c['need'], '|', c['note'])
+if __name__ == '__main__':
+    LEG = [('Base board', '#c89b6a'), ('Tummy body', '#9be15d'), ('Camera', '#ff9f43'), ('Printed parts', '#ff5fa2'),
+           ('Claw fingers', '#f4f4f4'), ('Motors', '#222222'), ('Camera view', '#4ad0e8')]
+    res = [
+        build('a', 'A: Kit Arm', design_a, [('Metal kit arm', '#2f6fd6')] + LEG, [('Arm', 'Waveshare metal kit')]),
+        build('b', 'B: Claw Crane', design_b, LEG, [('Arm', 'printed crane, string winch')]),
+        build('c', 'C: Lift Tower', design_c, LEG, [('Arm', 'printed column, gear lift')]),
+    ]
+    json.dump({'designs': res, 'dims': {k: {'mm': list(val) if isinstance(val, tuple) else val, 'basis': b, 'note': n}
+                                         for k, (val, b, n) in D.items()}},
+              open(os.path.join(OUT, 'sortclaw-checks.json'), 'w'), indent=1)
+    for r in res:
+        print(r['title'], 'Hb', r['Hb'], 'lift', r['lift'], 'zmax', r['zmax'], r['kb'], 'KB')
+        for c in r['checks']:
+            print('   ', 'OK ' if c['ok'] else 'NO ', c['name'], '|', c['value'], '| need', c['need'], '|', c['note'])
