@@ -34,10 +34,10 @@
     },
     {
      "name": "Camera sees the whole can",
-     "ok": true,
-     "value": "91% of the view used",
+     "ok": false,
+     "value": "103% of the view used",
      "need": "under 100%",
-     "note": "228 mm from the X; a can fills about 67% of the picture height"
+     "note": "210 mm from the X; a can fills about 72% of the picture height"
     },
     {
      "name": "Lifts the can over the tummy box",
@@ -115,9 +115,9 @@
     {
      "name": "Camera sees the whole can",
      "ok": true,
-     "value": "82% of the view used",
+     "value": "90% of the view used",
      "need": "under 100%",
-     "note": "228 mm from the X; a can fills about 67% of the picture height"
+     "note": "210 mm from the X; a can fills about 72% of the picture height"
     },
     {
      "name": "Lifts the can over the tummy box",
@@ -158,7 +158,7 @@
    "Hb": 190.0,
    "lift": 208,
    "zmax": 315,
-   "kb": 344
+   "kb": 345
   },
   {
    "key": "c",
@@ -195,9 +195,9 @@
     {
      "name": "Camera sees the whole can",
      "ok": true,
-     "value": "82% of the view used",
+     "value": "90% of the view used",
      "need": "under 100%",
-     "note": "228 mm from the X; a can fills about 67% of the picture height"
+     "note": "210 mm from the X; a can fills about 72% of the picture height"
     },
     {
      "name": "Lifts the can over the tummy box",
@@ -266,7 +266,7 @@
    "Hb": 150.0,
    "lift": 167,
    "zmax": 274,
-   "kb": 345
+   "kb": 346
   }
  ],
  "dims": {

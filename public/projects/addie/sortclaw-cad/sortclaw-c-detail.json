@@ -260,9 +260,9 @@
    "group": "Strength",
    "name": "Stepper lifts the sleeve, arm, claw and can",
    "ok": true,
-   "value": "2.4x",
+   "value": "2.3x",
    "need": "2x",
-   "note": "255 g on a 5 mm spool (was 7 mm; cut to 5 for margin)"
+   "note": "256 g on a 5 mm spool (was 7 mm; cut to 5 for margin)"
   },
   {
    "group": "Strength",
@@ -416,7 +416,7 @@
     45,
     20
    ],
-   "g": 26,
+   "g": 25,
    "qty": 1,
    "watertight": true
   },
@@ -424,10 +424,10 @@
    "title": "Claw plate",
    "size": [
     60,
-    42,
+    50,
     5
    ],
-   "g": 8,
+   "g": 9,
    "qty": 1,
    "watertight": true
   },
@@ -487,7 +487,7 @@
    "watertight": true
   }
  },
- "pla_g": 337,
+ "pla_g": 338,
  "tube_cut_mm": 438.0,
  "grip_range": [
   8,

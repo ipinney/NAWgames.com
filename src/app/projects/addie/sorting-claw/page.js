@@ -42,7 +42,10 @@ export default function SortingClawPage() {
               it in the right bin. It has googly eyes and its bins are built into its tummy.
             </p>
             <div className="flex flex-wrap gap-2 mt-5">
-              <Link href={`${BASE}/designs`} className="bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
+              <Link href={`${BASE}/build`} className="bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
+                Build sheet
+              </Link>
+              <Link href={`${BASE}/designs`} className="bg-naw-cyan/15 border border-naw-cyan/40 text-naw-cyan hover:bg-naw-cyan/25 px-3.5 py-2 rounded-lg text-sm font-semibold">
                 3 designs in 3D
               </Link>
               <Link href={`${BASE}/research`} className="bg-naw-cyan/15 border border-naw-cyan/40 text-naw-cyan hover:bg-naw-cyan/25 px-3.5 py-2 rounded-lg text-sm font-semibold">
@@ -137,9 +140,9 @@ export default function SortingClawPage() {
         </Section>
 
         <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} online before shipping, plus store items and about 450 g of PLA. Order by Dec 12.`}>
-          <Link href={`${BASE}/designs`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
-            <div className="text-white font-bold">See the Lift Tower in 3D</div>
-            <div className="text-white/60 text-sm">And the two designs we passed on, with every fit check.</div>
+          <Link href={`${BASE}/build`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
+            <div className="text-white font-bold">Build sheet</div>
+            <div className="text-white/60 text-sm">Every printed part, bolt and wire, the build order, and 44 fit checks.</div>
           </Link>
           <div className="space-y-2">
             {ORDER.map((p) => (

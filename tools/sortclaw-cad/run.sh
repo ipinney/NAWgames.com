@@ -15,3 +15,17 @@ for k in 'abc':
 cp out/sortclaw-*-3d.html out/sortclaw-checks.json $PUB/
 cp out/sortclaw-checks.json ../../src/app/projects/addie/sorting-claw/designs/checks.json
 echo published
+# detailed Design C: parts, checks, assembly view, thumbnails
+/opt/cad-venv/bin/python make_c_parts.py out
+/opt/cad-venv/bin/python make_c_view.py out
+/opt/batchzero/venv/bin/python shots_c.py out out/shots
+python3 -c "
+from PIL import Image
+for k in ('tower','top','claw','base','setup'):
+    im=Image.open(f'out/shots/c-{k}.png').convert('RGB'); im.thumbnail((640,640)); im.save(f'$PUB/shots/sortclaw-c-{k}.jpg',quality=80)
+"
+mkdir -p $PUB/c-parts
+cp out/sortclaw-c-detail-3d.html out/sortclaw-c-detail.json $PUB/
+cp out/c-parts/*.stl out/c-parts/*.html $PUB/c-parts/
+cp out/sortclaw-c-detail.json ../../src/app/projects/addie/sorting-claw/build/detail.json
+echo published detail

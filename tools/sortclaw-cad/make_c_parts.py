@@ -240,7 +240,9 @@ def p_boom(gz):
     yj = -(AX_OFF + B['d'] / 2 + 8)
     join = box(-ox - 5, ox + 5, yj - 8, yj, bz, bz + BOOM_H)
     beam = box(-BOOM_W / 2, BOOM_W / 2, -BIN_R + 10, yj - 8, bz, bz + BOOM_H) - box(-BOOM_W / 2 + 3, BOOM_W / 2 - 3, -BIN_R + 14, yj - 12, bz + 3, bz + BOOM_H + 1)
-    return union(rails) + join + beam
+    yf = -BIN_R + 10
+    notch = box(-GEAR_PD / 2 - HW['mg90']['w'] / 2 - 0.5, -GEAR_PD / 2 + HW['mg90']['w'] / 2 + 0.5, yf - 1, yf + HW['mg90']['h'], bz - 1, bz + 3.01)
+    return union(rails) + join + (beam - notch)
 
 
 GEAR_PD, GEAR_T = 30.0, 20                       # module 1.5 spur gears, 20 teeth, centers 30 apart = finger pivot gap
@@ -260,13 +262,14 @@ def gear2d(n, pd, thick):
 def p_claw(gz, open_):
     """claw plate at the boom tip (xz plane), MG90S behind it, two geared fingers in front hanging down"""
     bz = gz + C_BOOM
-    yf = -BIN_R + 10                              # plate front face
+    yf = -BIN_R + 10                              # plate back face (the arm tip and the servo are behind it, +y)
     pz = bz - 8.0                                 # finger pivot height
-    plate = box(-30, 30, yf - 5, yf, pz - 14, bz + BOOM_H)
+    plate = box(-30, 30, yf - 5, yf, pz - 22, bz + BOOM_H)
     plate = plate - hole_y(-GEAR_PD / 2, pz, yf - 6, yf + 1, 5.0)          # servo spline through
     plate = plate - hole_y(GEAR_PD / 2, pz, yf - 6, yf + 1, 3.0 + 2 * CLR)  # M3 pivot
-    for sx in (-1, 1):
-        plate = plate - hole_y(-GEAR_PD / 2 + sx * 14.0, pz + 0, yf - 6, yf + 1, 1.8)   # MG90S tab pilots
+    mc = pz - HW['mg90']['shaft_off']
+    for sz in (-1, 1):
+        plate = plate - hole_y(-GEAR_PD / 2, mc + sz * 14.0, yf - 6, yf + 1, 1.8)      # MG90S tab pilots (tabs up and down)
     half = (v('can_d') / 2 + 1) if not open_ else (v('can_d') / 2 + 22)
     fl = pz - (gz - 12)
     parts = {}
@@ -280,7 +283,7 @@ def p_claw(gz, open_):
         arm = (fing + pad).rotate([0, -math.degrees(ang), 0])
         g2 = gear2d(GEAR_T, GEAR_PD, 6).rotate([0, 0, (180.0 / GEAR_T) if px > 0 else 0.0]).rotate([90, 0, 0])
         piece = (g2 + arm) - hole_y(0, 0, -7, 1, 3.0 + 2 * CLR if px > 0 else 2.2)
-        parts[k] = piece.translate([px, yf - 0.5, pz])
+        parts[k] = piece.translate([px, yf - 5.5, pz])
     return plate, parts['finger_a'], parts['finger_b']
 
 
@@ -335,8 +338,10 @@ def bought(gz, phi, open_):
     o['string'] = MD.rot(MD.tube([STR_X, STR_Y, SHAFT_Z], [STR_X, STR_Y, sl_top - 4], 0.6, 6), phi)
     yf = -BIN_R + 10
     pz = bz - 8.0
-    o['mg90'] = MD.rot(box(-GEAR_PD / 2 - HW['mg90']['w'] / 2, -GEAR_PD / 2 + HW['mg90']['w'] / 2, yf - 5 - HW['mg90']['h'] + 4, yf - 5,
-                           pz - HW['mg90']['l'] / 2 + HW['mg90']['shaft_off'], pz + HW['mg90']['l'] / 2 + HW['mg90']['shaft_off']), phi)
+    # MG90S behind the claw plate (tower side), hanging below the arm, spline through the plate to finger A's gear
+    mc = pz - HW['mg90']['shaft_off']
+    o['mg90'] = MD.rot(box(-GEAR_PD / 2 - HW['mg90']['w'] / 2, -GEAR_PD / 2 + HW['mg90']['w'] / 2, yf, yf + HW['mg90']['h'] - 4,
+                           mc - HW['mg90']['l'] / 2, mc + HW['mg90']['l'] / 2), phi)
     return o
 
 
