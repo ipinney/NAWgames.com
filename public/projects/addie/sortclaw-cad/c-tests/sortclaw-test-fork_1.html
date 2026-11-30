@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sorting Claw test piece: fork 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1b2e;--grid:#1c3150;--line:#8fd3ea;--part:#f0b43c;--text:#dbe5f1;--dim:#7d93ad}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--text);font-family:"Barlow Semi Condensed",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none}
+.dl{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--line);border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl small{color:var(--dim);font-weight:500;margin-left:4px}
+.hidden .dl{display:none}
+header{position:fixed;top:14px;left:16px;right:16px;pointer-events:none}
+h1{font-size:26px;font-weight:700;letter-spacing:.01em;line-height:1.1}
+h1 span{color:var(--part)}
+header p{color:var(--dim);font-size:15px;margin-top:2px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--ink) 30%)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;font-weight:600;color:var(--text);background:#152a45;border:1px solid var(--grid);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+button.on{border-color:var(--line);color:var(--line)}
+button.go{background:var(--part);color:var(--ink);border-color:var(--part);margin-left:auto}
+dl.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 14px;margin:0 0 10px;font-size:15px}
+dl.specs div{border-left:2px solid var(--grid);padding-left:8px}
+dt{color:var(--dim);font-size:13px}
+dd{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-height:520px){dl.specs{grid-template-columns:repeat(4,auto)}#hint{display:none}h1{font-size:20px}header p{display:none}}
+#hint{color:var(--dim);font-size:13px;margin-top:8px}
+#hint a{color:var(--line)}
+</style></head><body>
+<canvas id="stage"></canvas>
+<div id="labels"></div>
+<header><h1>Sorting Claw <span>test piece: fork 1</span></h1><p>Drag to rotate, pinch or scroll to zoom. All dimensions in mm.</p></header>
+<footer>
+<dl class="specs"></dl>
+<div class="row">
+<button data-v="iso" class="on">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="top">Top</button>
+<button id="dims" class="on">Dimensions</button>
+<button id="dl" class="go">Download STL</button>
+</div>
+<p id="hint"></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DATA = {"v":[-7.5,-7.0,0.0,-7.5,-7.0,3.0,-4.5,-7.0,3.0,-7.5,-3.64,8.4,-4.5,-3.64,8.4,-7.5,-2.1,6.86,-7.5,-2.97,7.53,-7.5,-1.09,6.44,-4.5,-2.1,6.86,-4.5,-2.97,7.53,-4.5,-1.09,6.44,-7.5,-4.06,9.41,-7.5,-4.2,10.5,-7.5,-4.06,11.59,-7.5,-3.64,12.6,-4.5,-4.06,9.41,-4.5,-4.2,10.5,-4.5,-4.06,11.59,-4.5,-3.64,12.6,-7.5,-7.0,18.0,-7.1,-6.0,18.0,-7.1,-6.0,18.8,-7.1,-4.8,18.0,-7.1,-4.8,18.8,-4.9,-6.0,18.0,-4.9,-6.0,18.8,-4.5,-7.0,18.0,-4.9,-4.8,18.0,-4.9,-4.8,18.8,-7.5,-2.97,13.47,-4.5,-2.97,13.47,-7.5,-2.1,14.14,-7.5,-1.09,14.56,-4.5,-2.1,14.14,-4.5,-1.09,14.56,-7.5,0.0,6.3,-7.5,1.09,6.44,-7.5,2.1,6.86,-7.5,2.97,7.53,-4.5,0.0,6.3,-4.5,1.09,6.44,-4.5,2.1,6.86,-4.5,2.97,7.53,-7.5,7.0,0.0,-7.5,7.0,3.0,-4.5,7.0,3.0,-7.5,3.64,8.4,-4.5,3.64,8.4,-7.5,2.97,13.47,-4.5,2.97,13.47,-7.5,0.0,14.7,-7.5,1.09,14.56,-7.5,2.1,14.14,-4.5,0.0,14.7,-4.5,1.09,14.56,-4.5,2.1,14.14,-7.5,4.06,9.41,-7.5,4.2,10.5,-7.5,4.06,11.59,-7.5,3.64,12.6,-4.5,4.06,9.41,-4.5,4.2,10.5,-4.5,4.06,11.59,-4.5,3.64,12.6,-7.5,7.0,18.0,-4.5,7.0,18.0,4.5,-7.0,3.0,7.5,-7.0,0.0,7.5,-7.0,3.0,4.5,-3.64,8.4,7.5,-3.64,8.4,4.5,-2.1,6.86,4.5,-2.97,7.53,4.5,-1.09,6.44,7.5,-2.1,6.86,7.5,-2.97,7.53,7.5,-1.09,6.44,4.5,-4.06,9.41,4.5,-4.2,10.5,4.5,-4.06,11.59,4.5,-3.64,12.6,7.5,-4.06,9.41,7.5,-4.2,10.5,7.5,-4.06,11.59,7.5,-3.64,12.6,4.5,-7.0,18.0,7.5,-7.0,18.0,4.5,-2.97,13.47,7.5,-2.97,13.47,4.5,-2.1,14.14,4.5,-1.09,14.56,7.5,-2.1,14.14,7.5,-1.09,14.56,4.5,0.0,6.3,4.5,1.09,6.44,4.5,2.1,6.86,4.5,2.97,7.53,7.5,0.0,6.3,7.5,1.09,6.44,7.5,2.1,6.86,7.5,2.97,7.53,4.5,7.0,3.0,7.5,7.0,0.0,7.5,7.0,3.0,4.5,3.64,8.4,7.5,3.64,8.4,4.5,2.97,13.47,7.5,2.97,13.47,4.5,0.0,14.7,4.5,1.09,14.56,4.5,2.1,14.14,7.5,0.0,14.7,7.5,1.09,14.56,7.5,2.1,14.14,4.5,4.06,9.41,4.5,4.2,10.5,4.5,4.06,11.59,4.5,3.64,12.6,7.5,4.06,9.41,7.5,4.2,10.5,7.5,4.06,11.59,7.5,3.64,12.6,4.5,7.0,18.0,7.5,7.0,18.0],"f":[0,1,44,0,67,1,1,67,2,2,66,45,0,44,43,43,44,45,0,43,102,43,45,101,2,67,66,0,102,67,66,67,68,45,66,101,43,101,103,43,103,102,1,2,19,1,11,3,1,3,6,1,6,5,1,12,11,1,13,12,2,4,15,2,9,4,2,8,9,1,7,44,1,5,7,2,10,8,2,39,10,2,40,39,1,19,13,13,19,14,2,15,26,2,26,19,15,16,26,16,17,26,17,18,26,19,26,20,14,19,29,19,31,29,26,24,20,26,27,24,18,30,26,26,30,33,19,32,31,19,50,32,19,51,50,19,20,64,64,20,22,26,33,34,65,22,27,26,65,27,26,34,65,2,45,40,7,35,44,35,36,44,36,37,44,40,45,41,37,38,44,38,46,44,44,46,56,41,45,42,42,45,47,45,60,47,45,61,60,45,62,61,44,65,45,19,64,51,51,64,52,64,22,65,34,53,65,53,54,65,54,55,65,56,57,64,57,58,64,58,59,64,44,56,64,44,64,65,62,65,63,45,65,62,48,52,64,48,64,59,49,65,55,49,63,65,66,68,85,66,77,69,66,69,72,66,72,71,66,78,77,66,79,78,68,70,81,68,75,70,68,74,75,66,73,101,67,102,68,66,71,73,68,76,74,68,97,76,66,85,79,79,85,80,68,81,86,68,86,85,81,82,86,82,83,86,83,84,86,80,85,87,85,89,87,84,88,86,86,88,91,85,90,89,85,108,90,85,109,108,85,86,122,86,91,92,86,92,123,68,102,97,97,102,98,73,93,101,93,94,101,94,95,101,98,103,99,98,102,103,95,96,101,96,104,101,101,104,114,99,103,100,100,103,105,103,118,105,103,119,118,103,120,119,101,123,103,85,122,109,109,122,110,92,111,123,111,112,123,112,113,123,86,123,122,114,115,122,115,116,122,116,117,122,101,114,122,101,122,123,120,123,121,103,123,120,106,110,122,106,122,117,107,123,113,107,121,123,3,11,15,3,15,4,5,8,7,3,4,6,6,9,5,7,10,35,4,9,6,5,9,8,7,8,10,10,39,35,11,12,16,12,13,17,13,14,18,11,16,15,12,17,16,13,18,17,14,29,30,29,31,33,14,30,18,29,33,30,31,32,34,32,50,53,31,34,33,32,53,34,35,39,36,36,40,37,37,41,38,38,42,46,36,39,40,37,40,41,38,41,42,42,47,46,46,47,56,47,60,56,48,59,63,48,49,52,49,55,52,48,63,49,50,51,54,51,52,55,50,54,53,51,55,54,56,60,57,57,61,58,58,62,59,57,60,61,58,61,62,59,62,63,69,77,81,69,81,70,71,74,73,69,70,72,72,75,71,73,76,93,70,75,72,71,75,74,73,74,76,76,97,93,77,78,82,78,79,83,79,80,84,77,82,81,78,83,82,79,84,83,80,87,88,87,89,91,80,88,84,87,91,88,89,90,92,90,108,111,89,92,91,90,111,92,93,97,94,94,98,95,95,99,96,96,100,104,94,97,98,95,98,99,96,99,100,100,105,104,104,105,114,105,118,114,106,117,121,106,107,110,107,113,110,106,121,107,108,109,112,109,110,113,108,112,111,109,113,112,114,118,115,115,119,116,116,120,117,115,118,119,116,119,120,117,120,121,21,23,20,21,20,24,21,25,23,21,24,25,23,22,20,23,28,22,23,25,28,28,27,22,25,24,27,25,27,28],"bounds":[[-7.5,-7.0,0.0],[7.5,7.0,18.799999237060547]],"dims":[],"stlName":"sortclaw-test-fork_1.stl","fitPad":1.3};
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1b2e);
+const camera = new THREE.PerspectiveCamera(35,1,1,5000);
+
+// model (x,y,z) with y = depth from front lip, z = up  ->  three (x, z, -y)
+const v = DATA.v, pos = new Float32Array(v.length);
+for (let i=0;i<v.length;i+=3){pos[i]=v[i];pos[i+1]=v[i+2];pos[i+2]=-v[i+1];}
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+g.setIndex(DATA.f);
+const ng = g.toNonIndexed(); ng.computeVertexNormals();
+const part = new THREE.Mesh(ng, new THREE.MeshStandardMaterial({color:0xf0b43c, roughness:.55, metalness:.05}));
+scene.add(part);
+const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({color:0x5a3b06}));
+scene.add(edges);
+scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x1a2436, .75));
+const sun = new THREE.DirectionalLight(0xffffff,.85); sun.position.set(80,160,120); scene.add(sun);
+const fill = new THREE.DirectionalLight(0x8fd3ea,.25); fill.position.set(-120,40,-80); scene.add(fill);
+const BB=DATA.bounds; // model coords [[minx,miny,minz],[maxx,maxy,maxz]]
+const CX=(BB[0][0]+BB[1][0])/2, CY=(BB[0][1]+BB[1][1])/2, CZ=(BB[0][2]+BB[1][2])/2;
+const DIAG=Math.hypot(BB[1][0]-BB[0][0],BB[1][1]-BB[0][1],BB[1][2]-BB[0][2]);
+const grid = new THREE.GridHelper(Math.ceil(DIAG*2.5/10)*10,30,0x2a4a73,0x1c3150); grid.position.set(CX,BB[0][2]-.05,-CY); scene.add(grid);
+
+// dimension lines (DATA.dims, model coords)
+const dimMat = new THREE.LineBasicMaterial({color:0x8fd3ea});
+const dimGroup = new THREE.Group(); scene.add(dimGroup);
+const labelsEl = document.getElementById('labels');
+const labels = [];
+const V = (x,y,z)=>new THREE.Vector3(x,z,-y); // model coords -> three
+function dim(a,b,off,text,note){
+  const A=V(...a),B=V(...b),o=V(...off);
+  const A2=A.clone().add(o),B2=B.clone().add(o);
+  const ext=o.clone().setLength(3);
+  const pts=[A,A2.clone().add(ext),B,B2.clone().add(ext),A2,B2];
+  const dir=B2.clone().sub(A2).normalize(), t=Math.max(1.5,DIAG*.02);
+  const perp=o.clone().normalize().multiplyScalar(t);
+  const tk=[A2.clone().add(dir.clone().multiplyScalar(t)).add(perp),A2.clone().sub(dir.clone().multiplyScalar(t)).sub(perp),
+            B2.clone().add(dir.clone().multiplyScalar(t)).add(perp),B2.clone().sub(dir.clone().multiplyScalar(t)).sub(perp)];
+  dimGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([...pts,...tk]),dimMat));
+  const el=document.createElement('div'); el.className='dl';
+  el.textContent=text; if(note){const s=document.createElement('small');s.textContent=note;el.appendChild(s);}
+  labelsEl.appendChild(el);
+  labels.push({el,p:A2.clone().add(B2).multiplyScalar(.5)});
+}
+(DATA.dims||[]).forEach(d=>dim(d.a,d.b,d.off,d.text,d.note));
+
+// orbit controls
+const target=V(CX,CY,CZ);                    // orbit around the part's center
+const FIT_R=DIAG*.5*(DATA.fitPad||1.3);      // bounding sphere of part + dimension labels
+let theta=-.75, phi=1.0, zoom=1, fitDist=300, anim=null, shiftNdc=0;
+const views={iso:[-.75,1.0],front:[0,1.45],side:[Math.PI/2,1.45],top:[0,.02]};
+function place(){const radius=fitDist*zoom;camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);}
+const ptrs=new Map(); let pinch0=0, z0=1;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});anim=null;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=zoom;}});
+canvas.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);
+  if(ptrs.size===1){theta-=(e.clientX-p.x)*.008;phi=Math.min(Math.PI-.02,Math.max(.02,phi-(e.clientY-p.y)*.008));}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoom=Math.min(3,Math.max(.35,z0*pinch0/d));}
+  setActive(null);});
+['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,e=>ptrs.delete(e.pointerId)));
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(3,Math.max(.35,zoom*Math.exp(e.deltaY*.001)));},{passive:false});
+
+function setActive(k){document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const [t,p]=views[b.dataset.v];const r=1;setActive(b.dataset.v);
+  if(reduce){theta=t;phi=p;zoom=r;return;}
+  let dt=((t-theta)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+  anim={f:{t:theta,p:phi,r:zoom},to:{t:theta+dt,p,r},s:performance.now()};});
+const dimsBtn=document.getElementById('dims');
+dimsBtn.onclick=()=>{const on=!dimsBtn.classList.contains('on');dimsBtn.classList.toggle('on',on);dimGroup.visible=on;labelsEl.classList.toggle('hidden',!on);};
+
+// STL download, built from the same mesh
+document.getElementById('dl').onclick=()=>{
+  const f=DATA.f, n=f.length/3, buf=new ArrayBuffer(84+n*50), dv=new DataView(buf);
+  dv.setUint32(80,n,true);
+  for(let i=0;i<n;i++){const o=84+i*50;
+    const a=f[i*3]*3,b=f[i*3+1]*3,c=f[i*3+2]*3;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2],wx=v[c]-v[a],wy=v[c+1]-v[a+1],wz=v[c+2]-v[a+2];
+    let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const l=Math.hypot(nx,ny,nz)||1;
+    [nx/l,ny/l,nz/l,v[a],v[a+1],v[a+2],v[b],v[b+1],v[b+2],v[c],v[c+1],v[c+2]].forEach((x,j)=>dv.setFloat32(o+j*4,x,true));}
+  const url=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));
+  const l=document.createElement('a');l.href=url;l.download=DATA.stlName;l.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,true);camera.aspect=w/h;camera.updateProjectionMatrix();
+  const top=document.querySelector('header').getBoundingClientRect().bottom+8;
+  const bot=document.querySelector('.specs').getBoundingClientRect().top-8;
+  const availH=Math.max(120,bot-top), half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const vHalf=Math.atan(half*availH/h), hHalf=Math.atan(half*w/h);
+  fitDist=FIT_R/Math.sin(Math.min(vHalf,hHalf*.94));
+  shiftNdc=1-2*((top+bot)/2)/h;          // move the image center into the open area
+  camera.projectionMatrix.elements[9]=-shiftNdc;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+addEventListener('resize',resize);
+new ResizeObserver(resize).observe(document.querySelector('footer'));
+if(document.fonts)document.fonts.ready.then(resize);
+resize();
+canvas.addEventListener('dblclick',()=>document.querySelector('[data-v="iso"]').click());
+const tmp=new THREE.Vector3();
+function loop(now){
+  if(anim){const k=Math.min(1,(now-anim.s)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    theta=anim.f.t+(anim.to.t-anim.f.t)*e;phi=anim.f.p+(anim.to.p-anim.f.p)*e;zoom=anim.f.r+(anim.to.r-anim.f.r)*e;if(k===1)anim=null;}
+  place();renderer.render(scene,camera);
+  const w=innerWidth,h=innerHeight;
+  labels.forEach(L=>{tmp.copy(L.p).project(camera);L.el.style.left=(tmp.x*.5+.5)*w+'px';L.el.style.top=(-tmp.y*.5+.5)*h+'px';L.el.style.visibility=tmp.z<1?'visible':'hidden';});
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

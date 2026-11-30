@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Back, Section } from '../../mosquito-turret/ui';
-import { BASE, ORDER, LOCAL, AMAZON_CART } from '../data';
+import { BASE, ORDER, LOCAL } from '../data';
 import D from './detail.json';
 
 export const metadata = {
@@ -23,7 +23,7 @@ const PINS = [
 ];
 
 const STEPS = [
-  ['Test print', 'Print a 20 mm slice of the turret socket first. The tube should slide in with a little play. Adjust if needed before printing the rest.'],
+  ['Fit check', 'Print fit check plates A, B and C from the Build Guide first, try the real hardware, and put the winning sizes in with change order MOC-001 before any real part prints.'],
   ['Cut and drill the tube', 'Cut to 438 mm. Drill a 4.2 mm hole straight through, 20 mm from the bottom and 11 mm from the top, on the same faces as the socket and cap holes.'],
   ['Base', 'Screw the MG996R onto the two posts with its own screws, wire out the back slot. Bolt the lazy susan bottom plate to the deck with 4 M3 bolts into the captured nuts. Screw the base to the board.'],
   ['Turret', 'Bolt the turret plate to the lazy susan top plate (M3 from below, nuts in the pockets). Center the servo, set the horn in the plate pocket, push it onto the spline, and drive the horn screw through the center hole.'],
@@ -91,6 +91,9 @@ export default function BuildPage() {
           <a href={`${CAD}/sortclaw-c-detail-3d.html`} target="_blank" rel="noopener noreferrer" className="bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
             Every part in 3D
           </a>
+          <Link href={`${BASE}/build/guide`} className="bg-naw-green/15 border border-naw-green/40 text-naw-green px-3.5 py-2 rounded-lg text-sm font-semibold">
+            Build Guide: fit check first
+          </Link>
           <Link href={`${BASE}/designs`} className="bg-naw-cyan/15 border border-naw-cyan/40 text-naw-cyan px-3.5 py-2 rounded-lg text-sm font-semibold">
             Why this design
           </Link>
@@ -125,10 +128,7 @@ export default function BuildPage() {
         </Section>
 
         <Section title="Buy online: one Amazon cart" sub={`${ORDER.length} items, about ${money(online)}. Links and stock checked Nov 29 for delivery to 77009. Most arrive Dec 2; the lazy susan Dec 7; the driver board Dec 17. Each item has a backup source.`}>
-          <a href={AMAZON_CART} target="_blank" rel="noopener noreferrer" className="inline-block mb-3 bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
-            Put all {ORDER.length} in the Amazon cart
-          </a>
-          <div className="text-white/45 text-xs mb-3">The button only fills the cart. Nothing is bought until checkout.</div>
+          <div className="text-white/55 text-sm mb-3">All 27 are in the Amazon cart (added Nov 29). Amazon&apos;s add-all link no longer works, so ask Claude to refill the cart if it gets emptied.</div>
           <div className="space-y-2">
             {ORDER.map((p) => (
               <div key={p.name} className="bg-naw-card rounded-xl border border-white/10 px-4 py-3">

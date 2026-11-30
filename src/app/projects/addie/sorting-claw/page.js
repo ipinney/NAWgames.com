@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Back, Section } from '../mosquito-turret/ui';
-import { BASE, PRINT, DUE, PHASES, REQUIREMENTS, DESIGN, ORDER, LOCAL, CHECKS, AMAZON_CART } from './data';
+import { BASE, PRINT, DUE, PHASES, REQUIREMENTS, DESIGN, ORDER, LOCAL, CHECKS } from './data';
 
 export const metadata = {
   title: "The Sorting Claw: Addie's science fair project | NAW Games",
@@ -141,12 +141,9 @@ export default function SortingClawPage() {
 
         <Section title="Parts to order" sub={`About $${ORDER.reduce((a, p) => a + p.price * p.qty, 0).toFixed(0)} on one Amazon cart, plus the tube and plywood at Home Depot and about 360 g of PLA. Order by Dec 12.`}>
           <Link href={`${BASE}/build`} className="block mb-3 rounded-2xl border border-naw-green/40 bg-naw-green/10 p-4 hover:border-naw-green/70">
-            <div className="text-white font-bold">Build sheet</div>
-            <div className="text-white/60 text-sm">Every printed part, bolt and wire, the build order, and 53 fit checks.</div>
+            <div className="text-white font-bold">Build sheet and Build Guide</div>
+            <div className="text-white/60 text-sm">Every part, bolt and wire. The Build Guide has the fit check prints to do first, then the build in order.</div>
           </Link>
-          <a href={AMAZON_CART} target="_blank" rel="noopener noreferrer" className="inline-block mb-3 bg-naw-pink text-naw-dark hover:bg-naw-pink/90 px-3.5 py-2 rounded-lg text-sm font-semibold">
-            Put all {ORDER.length} Amazon items in the cart
-          </a>
           <div className="space-y-2">
             {ORDER.map((p) => (
               <div key={p.name} className="bg-naw-card rounded-2xl border border-white/10 p-4">

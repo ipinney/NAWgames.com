@@ -23,7 +23,9 @@ export const PHASES = [
   { title: 'Pick a design', when: 'Nov 29', status: 'done', text: 'Picked C, the Lift Tower: passed all 10 fit checks in 3D.', href: `${BASE}/designs` },
   { title: 'Red team and rework', when: 'Nov 29', status: 'done', text: 'Fixed the turn range, the lift, the sleeve, printing and power. Passes all 14 checks in 3D.', href: `${BASE}/designs` },
   { title: 'Detail every part', when: 'Nov 29', status: 'done', text: '13 printed parts drawn around the real hardware; V-notch claw pads, pickup nest; 53 fit checks pass.', href: `${BASE}/build` },
-  { title: 'Order parts and print', when: 'By Dec 12', status: 'next', text: 'Order from the build sheet, then print the 14 parts (about 360 g).', href: `${BASE}/build` },
+  { title: 'Order parts', when: 'Nov 29', status: 'now', text: 'All 27 Amazon items in the cart; tube and plywood at Home Depot.', href: `${BASE}/build` },
+  { title: 'Fit check prints, then MOC-001', when: 'Nov 30 to Dec 7', status: 'next', text: 'Three small plates of test pieces, tried with the real parts. The winning sizes go into every part in one change order.', href: `${BASE}/build/guide` },
+  { title: 'Print the parts', when: 'Dec 3 to 12', status: 'next', text: 'Batches 2 to 5 (about 360 g). The base and turret print last, after the lazy susan check.', href: `${BASE}/build/guide` },
   { title: 'Build and practice', when: 'Dec 13 to Jan 3', status: 'next', text: 'Build the base, the arm, the claw, the sensor, and the two bins. Practice runs over winter break.' },
   { title: 'Experiments', when: 'Jan 4 to Jan 15', status: 'next', text: 'Several sorting rounds, same setup every time, a photo of each. Due Jan 19.' },
   { title: 'Data and conclusion', when: 'Jan 16 to Jan 25', status: 'next', text: 'Count right and wrong for each item, make the bar graph, write the conclusion.' },
@@ -119,8 +121,6 @@ export const ORDER = [
   { name: 'Googly eyes, 3 in (4)', qty: 1, price: 8.99, store: 'Amazon', pn: 'B0177WIJ3I', url: AMZ('B0177WIJ3I'), arrives: 'Dec 2', note: 'Fun to watch.', backup: { store: 'Amazon, 3 in', price: 7.99, url: AMZ('B09SFY1F38') } },
 ];
 
-// Amazon "add all to cart" link. It only fills the cart; nothing is bought until checkout.
-export const AMAZON_CART = 'https://www.amazon.com/gp/aws/cart/add.html?' + ORDER.filter((p) => p.store === 'Amazon').map((p, i) => `ASIN.${i + 1}=${p.url.split('/dp/')[1]}&Quantity.${i + 1}=1`).join('&');
 
 // Home Depot (checked Nov 29: tube 3 in stock nearby, both free delivery tomorrow), then things on hand.
 export const LOCAL = [

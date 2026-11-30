@@ -1,0 +1,260 @@
+{
+ "pieces": {
+  "tube_ring_1": {
+   "size": [
+    31.8,
+    31.8,
+    10.8
+   ],
+   "g": 2.5,
+   "plate": "a"
+  },
+  "tube_ring_2": {
+   "size": [
+    32.0,
+    32.0,
+    10.8
+   ],
+   "g": 2.5,
+   "plate": "a"
+  },
+  "tube_ring_3": {
+   "size": [
+    32.3,
+    32.3,
+    10.8
+   ],
+   "g": 2.5,
+   "plate": "a"
+  },
+  "m3_plate": {
+   "size": [
+    72.0,
+    30.0,
+    4.8
+   ],
+   "g": 5.9,
+   "plate": "a"
+  },
+  "pilot_bar": {
+   "size": [
+    78.0,
+    12.0,
+    10.6
+   ],
+   "g": 6.8,
+   "plate": "a"
+  },
+  "switch_pad": {
+   "size": [
+    18.0,
+    10.0,
+    9.0
+   ],
+   "g": 1.2,
+   "plate": "a"
+  },
+  "mg90_plate": {
+   "size": [
+    24.0,
+    36.0,
+    4.0
+   ],
+   "g": 2.5,
+   "plate": "a"
+  },
+  "susan_template": {
+   "size": [
+    101.6,
+    101.6,
+    1.2
+   ],
+   "g": 7.1,
+   "plate": "b"
+  },
+  "mg996_frame": {
+   "size": [
+    64.0,
+    30.0,
+    4.0
+   ],
+   "g": 2.9,
+   "plate": "b"
+  },
+  "fork_1": {
+   "size": [
+    15.0,
+    14.0,
+    18.8
+   ],
+   "g": 1.2,
+   "plate": "c"
+  },
+  "fork_2": {
+   "size": [
+    15.0,
+    14.0,
+    18.8
+   ],
+   "g": 1.2,
+   "plate": "c"
+  },
+  "fork_3": {
+   "size": [
+    15.0,
+    14.0,
+    18.8
+   ],
+   "g": 1.1,
+   "plate": "c"
+  },
+  "spool_1": {
+   "size": [
+    16.0,
+    16.0,
+    9.8
+   ],
+   "g": 1.2,
+   "plate": "c"
+  },
+  "spool_2": {
+   "size": [
+    16.0,
+    16.0,
+    9.8
+   ],
+   "g": 1.2,
+   "plate": "c"
+  },
+  "spool_3": {
+   "size": [
+    16.0,
+    16.0,
+    9.8
+   ],
+   "g": 1.2,
+   "plate": "c"
+  },
+  "dowel_ring_1": {
+   "size": [
+    25.0,
+    25.0,
+    6.8
+   ],
+   "g": 0.9,
+   "plate": "c"
+  },
+  "dowel_ring_2": {
+   "size": [
+    25.0,
+    25.0,
+    6.8
+   ],
+   "g": 0.8,
+   "plate": "c"
+  },
+  "dowel_ring_3": {
+   "size": [
+    25.0,
+    25.0,
+    6.8
+   ],
+   "g": 0.8,
+   "plate": "c"
+  },
+  "gear_base": {
+   "size": [
+    54.0,
+    24.0,
+    4.0
+   ],
+   "g": 3.8,
+   "plate": "c"
+  },
+  "gear_a": {
+   "size": [
+    32.8,
+    32.8,
+    5.0
+   ],
+   "g": 2.5,
+   "plate": "c"
+  },
+  "gear_b": {
+   "size": [
+    32.9,
+    32.9,
+    5.0
+   ],
+   "g": 2.5,
+   "plate": "c"
+  }
+ },
+ "plates": {
+  "a": {
+   "title": "Fit check A: bolts and screws",
+   "pieces": [
+    "tube_ring_1",
+    "tube_ring_2",
+    "tube_ring_3",
+    "m3_plate",
+    "pilot_bar",
+    "switch_pad",
+    "mg90_plate"
+   ],
+   "size": [
+    186,
+    75,
+    11
+   ]
+  },
+  "b": {
+   "title": "Fit check B: hole patterns",
+   "pieces": [
+    "susan_template",
+    "mg996_frame"
+   ],
+   "size": [
+    175,
+    102,
+    4
+   ]
+  },
+  "c": {
+   "title": "Fit check C: things that turn",
+   "pieces": [
+    "fork_1",
+    "fork_2",
+    "fork_3",
+    "spool_1",
+    "spool_2",
+    "spool_3",
+    "dowel_ring_1",
+    "dowel_ring_2",
+    "dowel_ring_3",
+    "gear_base",
+    "gear_a",
+    "gear_b"
+   ],
+   "size": [
+    201,
+    66,
+    19
+   ]
+  }
+ },
+ "errors": [],
+ "current": {
+  "tube_play_per_side": 0.3,
+  "m4_hole": 4.6,
+  "m3_hole": 3.6,
+  "m3_nut_af": 5.8,
+  "m8_axle": 8.6,
+  "spool_dd_extra": 0.2,
+  "dowel_play": 0.6,
+  "m2_pilot": 1.8,
+  "mg996_pilot": 2.4,
+  "mg90_pilot": 1.8,
+  "horn_pilot": 1.6
+ }
+}

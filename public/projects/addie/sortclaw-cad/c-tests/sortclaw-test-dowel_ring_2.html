@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sorting Claw test piece: dowel ring 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1b2e;--grid:#1c3150;--line:#8fd3ea;--part:#f0b43c;--text:#dbe5f1;--dim:#7d93ad}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--text);font-family:"Barlow Semi Condensed",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none}
+.dl{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--line);border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl small{color:var(--dim);font-weight:500;margin-left:4px}
+.hidden .dl{display:none}
+header{position:fixed;top:14px;left:16px;right:16px;pointer-events:none}
+h1{font-size:26px;font-weight:700;letter-spacing:.01em;line-height:1.1}
+h1 span{color:var(--part)}
+header p{color:var(--dim);font-size:15px;margin-top:2px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--ink) 30%)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;font-weight:600;color:var(--text);background:#152a45;border:1px solid var(--grid);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+button.on{border-color:var(--line);color:var(--line)}
+button.go{background:var(--part);color:var(--ink);border-color:var(--part);margin-left:auto}
+dl.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 14px;margin:0 0 10px;font-size:15px}
+dl.specs div{border-left:2px solid var(--grid);padding-left:8px}
+dt{color:var(--dim);font-size:13px}
+dd{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-height:520px){dl.specs{grid-template-columns:repeat(4,auto)}#hint{display:none}h1{font-size:20px}header p{display:none}}
+#hint{color:var(--dim);font-size:13px;margin-top:8px}
+#hint a{color:var(--line)}
+</style></head><body>
+<canvas id="stage"></canvas>
+<div id="labels"></div>
+<header><h1>Sorting Claw <span>test piece: dowel ring 2</span></h1><p>Drag to rotate, pinch or scroll to zoom. All dimensions in mm.</p></header>
+<footer>
+<dl class="specs"></dl>
+<div class="row">
+<button data-v="iso" class="on">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="top">Top</button>
+<button id="dims" class="on">Dimensions</button>
+<button id="dl" class="go">Download STL</button>
+</div>
+<p id="hint"></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DATA = {"v":[-9.92,-7.61,0.0,-7.61,-9.92,0.0,-8.84,-8.84,0.0,-6.95,-6.95,0.0,-11.55,-4.78,0.0,-12.07,-3.24,0.0,-10.83,-6.25,0.0,-12.39,-1.63,0.0,-9.49,-2.54,0.0,-9.74,-1.28,0.0,-8.51,-4.91,0.0,-9.08,-3.76,0.0,-7.79,-5.98,0.0,-4.78,-11.55,0.0,-6.25,-10.83,0.0,-3.24,-12.07,0.0,-4.91,-8.51,0.0,-5.98,-7.79,0.0,-3.76,-9.08,0.0,-1.63,-12.39,0.0,-2.54,-9.49,0.0,-1.28,-9.74,0.0,-9.92,-7.61,6.0,-7.61,-9.92,6.0,-8.84,-8.84,6.0,-6.95,-6.95,6.0,-11.55,-4.78,6.0,-12.07,-3.24,6.0,-10.83,-6.25,6.0,-12.39,-1.63,6.0,-9.49,-2.54,6.0,-9.74,-1.28,6.0,-8.51,-4.91,6.0,-9.08,-3.76,6.0,-7.79,-5.98,6.0,-4.78,-11.55,6.0,-6.25,-10.83,6.0,-3.24,-12.07,6.0,-4.91,-8.51,6.0,-5.98,-7.79,6.0,-3.76,-9.08,6.0,-1.63,-12.39,6.0,-2.54,-9.49,6.0,-1.28,-9.74,6.0,-12.5,-0.0,0.0,-12.39,1.63,0.0,-9.82,0.0,0.0,-9.74,1.28,0.0,-9.49,2.54,0.0,-12.07,3.24,0.0,-11.55,4.78,0.0,-9.08,3.76,0.0,-8.51,4.91,0.0,-7.79,5.98,0.0,-10.83,6.25,0.0,-9.92,7.61,0.0,-8.84,8.84,0.0,-6.95,6.95,0.0,-7.61,9.92,0.0,-5.98,7.79,0.0,-4.91,8.51,0.0,-3.76,9.08,0.0,-6.25,10.83,0.0,-4.78,11.55,0.0,-3.24,12.07,0.0,-2.54,9.49,0.0,-1.63,12.39,0.0,-1.28,9.74,0.0,-12.5,-0.0,6.0,-12.39,1.63,6.0,-9.82,0.0,6.0,-9.74,1.28,6.0,-9.49,2.54,6.0,-12.07,3.24,6.0,-11.55,4.78,6.0,-9.08,3.76,6.0,-8.51,4.91,6.0,-7.79,5.98,6.0,-10.83,6.25,6.0,-9.92,7.61,6.0,-8.84,8.84,6.0,-6.95,6.95,6.0,-7.61,9.92,6.0,-5.98,7.79,6.0,-4.91,8.51,6.0,-3.76,9.08,6.0,-6.25,10.83,6.0,-4.78,11.55,6.0,-3.24,12.07,6.0,-2.54,9.49,6.0,-2.8,10.2,6.0,-1.6,10.2,6.0,-2.8,10.2,6.8,-1.6,10.2,6.8,-2.8,11.8,6.0,-1.6,11.8,6.0,-1.63,12.39,6.0,-2.8,11.8,6.8,-1.6,11.8,6.8,-1.28,9.74,6.0,-0.2,10.2,6.0,-0.2,10.2,6.8,-0.2,11.8,6.0,-0.2,11.8,6.8,0.0,-12.5,0.0,0.0,-9.82,0.0,1.28,-9.74,0.0,1.63,-12.39,0.0,2.54,-9.49,0.0,3.24,-12.07,0.0,4.78,-11.55,0.0,3.76,-9.08,0.0,4.91,-8.51,0.0,5.98,-7.79,0.0,6.25,-10.83,0.0,7.61,-9.92,0.0,6.95,-6.95,0.0,8.84,-8.84,0.0,9.92,-7.61,0.0,7.79,-5.98,0.0,8.51,-4.91,0.0,9.08,-3.76,0.0,10.83,-6.25,0.0,11.55,-4.78,0.0,12.07,-3.24,0.0,9.49,-2.54,0.0,9.74,-1.28,0.0,12.39,-1.63,0.0,0.0,-12.5,6.0,0.0,-9.82,6.0,1.28,-9.74,6.0,1.63,-12.39,6.0,2.54,-9.49,6.0,3.24,-12.07,6.0,4.78,-11.55,6.0,3.76,-9.08,6.0,4.91,-8.51,6.0,5.98,-7.79,6.0,6.25,-10.83,6.0,7.61,-9.92,6.0,6.95,-6.95,6.0,8.84,-8.84,6.0,9.92,-7.61,6.0,7.79,-5.98,6.0,8.51,-4.91,6.0,9.08,-3.76,6.0,10.83,-6.25,6.0,11.55,-4.78,6.0,12.07,-3.24,6.0,9.49,-2.54,6.0,9.74,-1.28,6.0,12.39,-1.63,6.0,0.0,9.82,0.0,1.28,9.74,0.0,-0.0,12.5,0.0,2.54,9.49,0.0,1.63,12.39,0.0,3.76,9.08,0.0,5.98,7.79,0.0,4.91,8.51,0.0,3.24,12.07,0.0,4.78,11.55,0.0,7.79,5.98,0.0,9.08,3.76,0.0,8.51,4.91,0.0,9.82,0.0,0.0,9.74,1.28,0.0,9.49,2.54,0.0,12.5,0.0,0.0,12.39,1.63,0.0,12.07,3.24,0.0,11.55,4.78,0.0,6.95,6.95,0.0,8.84,8.84,0.0,6.25,10.83,0.0,7.61,9.92,0.0,9.92,7.61,0.0,10.83,6.25,0.0,0.0,9.82,6.0,1.28,9.74,6.0,1.0,10.2,6.0,1.0,10.2,6.8,0.0,12.5,6.0,1.0,11.8,6.0,1.0,11.8,6.8,2.54,9.49,6.0,1.63,12.39,6.0,3.76,9.08,6.0,5.98,7.79,6.0,4.91,8.51,6.0,3.24,12.07,6.0,4.78,11.55,6.0,7.79,5.98,6.0,9.08,3.76,6.0,8.51,4.91,6.0,9.82,0.0,6.0,9.74,1.28,6.0,9.49,2.54,6.0,12.5,0.0,6.0,12.39,1.63,6.0,12.07,3.24,6.0,11.55,4.78,6.0,6.95,6.95,6.0,8.84,8.84,6.0,6.25,10.83,6.0,7.61,9.92,6.0,9.92,7.61,6.0,10.83,6.25,6.0],"f":[1,17,14,0,10,2,2,12,3,2,10,12,1,2,3,1,3,17,0,2,22,0,28,6,1,14,23,1,24,2,0,8,11,0,9,8,4,54,6,4,5,50,5,7,49,0,6,55,0,46,9,0,11,10,4,6,26,4,27,5,5,29,7,7,68,44,13,14,18,14,16,18,13,20,15,13,18,20,14,17,16,15,21,19,15,20,21,19,105,104,19,21,105,13,36,14,13,15,35,15,19,37,19,104,41,0,22,28,1,23,24,14,36,23,2,24,22,23,34,24,22,24,33,24,34,32,23,36,25,25,36,39,23,25,34,6,28,26,4,26,27,5,27,29,7,29,68,22,33,30,22,30,31,26,28,78,26,74,27,27,73,29,22,79,28,22,31,70,24,32,33,13,35,36,15,37,35,19,41,37,41,104,128,35,38,36,35,37,40,35,40,38,37,42,40,36,38,39,37,41,42,41,43,42,41,128,43,43,128,129,7,44,45,7,45,49,5,49,50,4,50,54,0,55,46,6,54,55,46,55,47,47,55,48,48,56,51,51,56,52,44,69,45,45,73,49,49,74,50,50,78,54,48,55,56,52,58,53,52,56,58,53,58,57,57,62,59,57,58,62,54,79,55,55,80,56,56,82,58,58,86,62,59,63,60,59,62,63,60,63,61,61,63,64,61,64,65,65,66,67,64,66,65,67,154,152,66,154,67,62,87,63,63,88,64,64,96,66,66,182,154,44,68,69,45,69,73,49,73,74,50,74,78,29,69,68,29,73,69,27,74,73,26,78,74,22,70,79,28,79,78,70,71,79,71,72,79,72,75,79,75,76,80,54,78,79,55,79,80,56,80,82,58,82,86,75,80,79,76,77,80,77,82,80,77,81,82,81,83,82,82,83,86,62,86,87,63,87,88,64,88,96,66,96,182,83,84,86,84,87,86,84,85,87,85,89,87,87,89,90,87,90,88,89,91,90,89,99,91,88,90,94,88,94,96,96,94,95,99,95,91,96,99,178,96,178,100,96,95,99,96,100,102,96,102,182,104,106,107,104,105,106,107,108,109,106,108,107,108,111,109,109,111,110,110,111,112,110,113,114,110,112,113,104,107,128,107,109,131,109,110,133,110,114,134,114,116,115,113,116,114,115,116,119,115,120,117,115,119,120,117,125,118,114,115,138,115,117,139,117,118,141,118,122,142,117,120,121,117,121,125,118,125,126,118,126,165,118,177,122,122,171,123,123,170,124,124,169,127,122,123,146,123,124,147,124,127,148,127,168,151,107,131,128,109,133,131,110,134,133,114,138,134,128,131,129,129,131,130,130,131,133,130,133,132,132,133,134,132,134,135,134,136,135,134,138,136,136,138,137,115,139,138,117,141,139,118,142,141,122,146,142,137,138,139,137,139,140,139,143,140,139,141,143,141,144,143,141,142,145,123,147,146,124,148,147,127,151,148,151,168,198,141,145,144,142,149,145,142,150,149,142,195,150,142,146,207,146,147,201,147,148,200,148,151,199,152,156,153,152,154,156,153,160,155,153,156,160,158,159,174,155,161,157,155,160,161,157,174,159,157,161,174,154,186,156,156,190,160,160,191,161,161,204,174,163,164,176,118,165,176,165,166,176,118,176,177,127,169,168,124,170,169,123,171,170,122,177,171,166,167,176,163,176,167,168,169,198,169,170,199,170,171,200,171,177,201,158,175,172,172,175,173,162,173,164,162,172,173,164,173,176,158,174,175,173,175,203,174,205,175,176,207,177,173,206,176,154,182,186,156,186,190,160,190,191,161,191,204,178,180,100,178,179,180,179,183,180,182,102,183,179,186,183,182,183,186,179,185,186,185,190,186,188,204,189,185,187,190,187,189,191,187,191,190,189,204,191,169,199,198,170,200,199,171,201,200,177,207,201,193,203,194,142,206,195,195,206,196,142,207,206,151,198,199,148,199,200,147,200,201,146,201,207,196,206,197,193,197,206,173,203,206,174,204,205,175,205,203,176,206,207,192,205,202,188,202,204,202,205,204,192,194,203,193,206,203,192,203,205,3,12,34,3,25,17,8,9,31,9,46,70,10,32,12,10,11,33,8,30,11,16,17,39,16,38,18,18,40,20,20,42,21,21,43,105,3,34,25,17,25,39,8,31,30,9,70,31,12,32,34,10,33,32,11,30,33,16,39,38,18,38,40,21,42,43,43,129,105,20,40,42,46,47,71,47,48,72,48,51,75,51,52,76,52,53,77,53,57,81,57,59,83,59,60,84,60,61,85,61,65,89,65,67,99,67,152,178,46,71,70,47,72,71,48,75,72,51,76,75,52,77,76,53,81,77,57,83,81,59,84,83,60,85,84,61,89,85,65,99,89,67,178,99,105,129,106,106,130,108,108,132,111,111,135,112,112,136,113,113,137,116,116,140,119,119,143,120,120,144,121,121,145,125,125,149,126,126,150,165,106,129,130,108,130,132,111,132,135,112,135,136,113,136,137,116,137,140,119,140,143,120,143,144,121,144,145,125,145,149,126,149,150,150,195,165,152,153,179,153,155,185,155,157,187,157,159,189,158,188,159,163,167,197,163,193,164,162,164,194,165,195,166,166,196,167,158,172,202,162,192,172,155,187,185,152,179,178,153,185,179,157,189,187,159,188,189,163,197,193,164,193,194,162,194,192,166,195,196,167,196,197,158,202,188,172,192,202,92,90,91,93,91,95,92,97,90,92,93,97,92,91,93,97,94,90,98,95,94,97,98,94,93,95,98,93,98,97,101,103,100,103,102,100,101,100,180,181,180,183,101,180,181,101,181,103,184,183,102,181,184,103,103,184,102,181,183,184],"bounds":[[-12.5,-12.5,0.0],[12.5,12.5,6.800000190734863]],"dims":[],"stlName":"sortclaw-test-dowel_ring_2.stl","fitPad":1.3};
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1b2e);
+const camera = new THREE.PerspectiveCamera(35,1,1,5000);
+
+// model (x,y,z) with y = depth from front lip, z = up  ->  three (x, z, -y)
+const v = DATA.v, pos = new Float32Array(v.length);
+for (let i=0;i<v.length;i+=3){pos[i]=v[i];pos[i+1]=v[i+2];pos[i+2]=-v[i+1];}
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+g.setIndex(DATA.f);
+const ng = g.toNonIndexed(); ng.computeVertexNormals();
+const part = new THREE.Mesh(ng, new THREE.MeshStandardMaterial({color:0xf0b43c, roughness:.55, metalness:.05}));
+scene.add(part);
+const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({color:0x5a3b06}));
+scene.add(edges);
+scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x1a2436, .75));
+const sun = new THREE.DirectionalLight(0xffffff,.85); sun.position.set(80,160,120); scene.add(sun);
+const fill = new THREE.DirectionalLight(0x8fd3ea,.25); fill.position.set(-120,40,-80); scene.add(fill);
+const BB=DATA.bounds; // model coords [[minx,miny,minz],[maxx,maxy,maxz]]
+const CX=(BB[0][0]+BB[1][0])/2, CY=(BB[0][1]+BB[1][1])/2, CZ=(BB[0][2]+BB[1][2])/2;
+const DIAG=Math.hypot(BB[1][0]-BB[0][0],BB[1][1]-BB[0][1],BB[1][2]-BB[0][2]);
+const grid = new THREE.GridHelper(Math.ceil(DIAG*2.5/10)*10,30,0x2a4a73,0x1c3150); grid.position.set(CX,BB[0][2]-.05,-CY); scene.add(grid);
+
+// dimension lines (DATA.dims, model coords)
+const dimMat = new THREE.LineBasicMaterial({color:0x8fd3ea});
+const dimGroup = new THREE.Group(); scene.add(dimGroup);
+const labelsEl = document.getElementById('labels');
+const labels = [];
+const V = (x,y,z)=>new THREE.Vector3(x,z,-y); // model coords -> three
+function dim(a,b,off,text,note){
+  const A=V(...a),B=V(...b),o=V(...off);
+  const A2=A.clone().add(o),B2=B.clone().add(o);
+  const ext=o.clone().setLength(3);
+  const pts=[A,A2.clone().add(ext),B,B2.clone().add(ext),A2,B2];
+  const dir=B2.clone().sub(A2).normalize(), t=Math.max(1.5,DIAG*.02);
+  const perp=o.clone().normalize().multiplyScalar(t);
+  const tk=[A2.clone().add(dir.clone().multiplyScalar(t)).add(perp),A2.clone().sub(dir.clone().multiplyScalar(t)).sub(perp),
+            B2.clone().add(dir.clone().multiplyScalar(t)).add(perp),B2.clone().sub(dir.clone().multiplyScalar(t)).sub(perp)];
+  dimGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([...pts,...tk]),dimMat));
+  const el=document.createElement('div'); el.className='dl';
+  el.textContent=text; if(note){const s=document.createElement('small');s.textContent=note;el.appendChild(s);}
+  labelsEl.appendChild(el);
+  labels.push({el,p:A2.clone().add(B2).multiplyScalar(.5)});
+}
+(DATA.dims||[]).forEach(d=>dim(d.a,d.b,d.off,d.text,d.note));
+
+// orbit controls
+const target=V(CX,CY,CZ);                    // orbit around the part's center
+const FIT_R=DIAG*.5*(DATA.fitPad||1.3);      // bounding sphere of part + dimension labels
+let theta=-.75, phi=1.0, zoom=1, fitDist=300, anim=null, shiftNdc=0;
+const views={iso:[-.75,1.0],front:[0,1.45],side:[Math.PI/2,1.45],top:[0,.02]};
+function place(){const radius=fitDist*zoom;camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);}
+const ptrs=new Map(); let pinch0=0, z0=1;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});anim=null;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=zoom;}});
+canvas.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);
+  if(ptrs.size===1){theta-=(e.clientX-p.x)*.008;phi=Math.min(Math.PI-.02,Math.max(.02,phi-(e.clientY-p.y)*.008));}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoom=Math.min(3,Math.max(.35,z0*pinch0/d));}
+  setActive(null);});
+['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,e=>ptrs.delete(e.pointerId)));
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(3,Math.max(.35,zoom*Math.exp(e.deltaY*.001)));},{passive:false});
+
+function setActive(k){document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const [t,p]=views[b.dataset.v];const r=1;setActive(b.dataset.v);
+  if(reduce){theta=t;phi=p;zoom=r;return;}
+  let dt=((t-theta)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+  anim={f:{t:theta,p:phi,r:zoom},to:{t:theta+dt,p,r},s:performance.now()};});
+const dimsBtn=document.getElementById('dims');
+dimsBtn.onclick=()=>{const on=!dimsBtn.classList.contains('on');dimsBtn.classList.toggle('on',on);dimGroup.visible=on;labelsEl.classList.toggle('hidden',!on);};
+
+// STL download, built from the same mesh
+document.getElementById('dl').onclick=()=>{
+  const f=DATA.f, n=f.length/3, buf=new ArrayBuffer(84+n*50), dv=new DataView(buf);
+  dv.setUint32(80,n,true);
+  for(let i=0;i<n;i++){const o=84+i*50;
+    const a=f[i*3]*3,b=f[i*3+1]*3,c=f[i*3+2]*3;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2],wx=v[c]-v[a],wy=v[c+1]-v[a+1],wz=v[c+2]-v[a+2];
+    let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const l=Math.hypot(nx,ny,nz)||1;
+    [nx/l,ny/l,nz/l,v[a],v[a+1],v[a+2],v[b],v[b+1],v[b+2],v[c],v[c+1],v[c+2]].forEach((x,j)=>dv.setFloat32(o+j*4,x,true));}
+  const url=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));
+  const l=document.createElement('a');l.href=url;l.download=DATA.stlName;l.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,true);camera.aspect=w/h;camera.updateProjectionMatrix();
+  const top=document.querySelector('header').getBoundingClientRect().bottom+8;
+  const bot=document.querySelector('.specs').getBoundingClientRect().top-8;
+  const availH=Math.max(120,bot-top), half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const vHalf=Math.atan(half*availH/h), hHalf=Math.atan(half*w/h);
+  fitDist=FIT_R/Math.sin(Math.min(vHalf,hHalf*.94));
+  shiftNdc=1-2*((top+bot)/2)/h;          // move the image center into the open area
+  camera.projectionMatrix.elements[9]=-shiftNdc;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+addEventListener('resize',resize);
+new ResizeObserver(resize).observe(document.querySelector('footer'));
+if(document.fonts)document.fonts.ready.then(resize);
+resize();
+canvas.addEventListener('dblclick',()=>document.querySelector('[data-v="iso"]').click());
+const tmp=new THREE.Vector3();
+function loop(now){
+  if(anim){const k=Math.min(1,(now-anim.s)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    theta=anim.f.t+(anim.to.t-anim.f.t)*e;phi=anim.f.p+(anim.to.p-anim.f.p)*e;zoom=anim.f.r+(anim.to.r-anim.f.r)*e;if(k===1)anim=null;}
+  place();renderer.render(scene,camera);
+  const w=innerWidth,h=innerHeight;
+  labels.forEach(L=>{tmp.copy(L.p).project(camera);L.el.style.left=(tmp.x*.5+.5)*w+'px';L.el.style.top=(-tmp.y*.5+.5)*h+'px';L.el.style.visibility=tmp.z<1?'visible':'hidden';});
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

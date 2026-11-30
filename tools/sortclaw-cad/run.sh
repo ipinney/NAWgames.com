@@ -29,3 +29,11 @@ cp out/sortclaw-c-detail-3d.html out/sortclaw-c-detail.json $PUB/
 cp out/c-parts/*.stl out/c-parts/*.html $PUB/c-parts/
 cp out/sortclaw-c-detail.json ../../src/app/projects/addie/sorting-claw/build/detail.json
 echo published detail
+# Batch 1 fit check plates: ladders of hole sizes, sliced for the Adventurer 5M
+/opt/cad-venv/bin/python make_c_tests.py out
+python3 slice_tests.py out
+/opt/cad-venv/bin/python shots_tests.py out
+mkdir -p $PUB/c-tests
+cp out/c-tests/sortclaw-* out/c-tests/fitcheck-*.jpg out/c-tests/slice-summary.json $PUB/c-tests/
+cp out/sortclaw-c-tests.json ../../src/app/projects/addie/sorting-claw/build/tests.json
+echo published tests

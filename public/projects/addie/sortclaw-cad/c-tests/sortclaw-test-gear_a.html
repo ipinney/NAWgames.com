@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Sorting Claw test piece: gear a</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d1b2e;--grid:#1c3150;--line:#8fd3ea;--part:#f0b43c;--text:#dbe5f1;--dim:#7d93ad}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--ink);color:var(--text);font-family:"Barlow Semi Condensed",system-ui,sans-serif;overflow:hidden}
+#stage{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100dvh;display:block;touch-action:none}
+#labels{position:fixed;inset:0;pointer-events:none}
+.dl{position:absolute;transform:translate(-50%,-50%);background:var(--ink);color:var(--line);border:1px solid var(--line);border-radius:3px;padding:1px 6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dl small{color:var(--dim);font-weight:500;margin-left:4px}
+.hidden .dl{display:none}
+header{position:fixed;top:14px;left:16px;right:16px;pointer-events:none}
+h1{font-size:26px;font-weight:700;letter-spacing:.01em;line-height:1.1}
+h1 span{color:var(--part)}
+header p{color:var(--dim);font-size:15px;margin-top:2px}
+footer{position:fixed;left:0;right:0;bottom:0;padding:12px 14px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--ink) 30%)}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;font-size:15px;font-weight:600;color:var(--text);background:#152a45;border:1px solid var(--grid);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--line);outline-offset:2px}
+button.on{border-color:var(--line);color:var(--line)}
+button.go{background:var(--part);color:var(--ink);border-color:var(--part);margin-left:auto}
+dl.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:4px 14px;margin:0 0 10px;font-size:15px}
+dl.specs div{border-left:2px solid var(--grid);padding-left:8px}
+dt{color:var(--dim);font-size:13px}
+dd{font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-height:520px){dl.specs{grid-template-columns:repeat(4,auto)}#hint{display:none}h1{font-size:20px}header p{display:none}}
+#hint{color:var(--dim);font-size:13px;margin-top:8px}
+#hint a{color:var(--line)}
+</style></head><body>
+<canvas id="stage"></canvas>
+<div id="labels"></div>
+<header><h1>Sorting Claw <span>test piece: gear a</span></h1><p>Drag to rotate, pinch or scroll to zoom. All dimensions in mm.</p></header>
+<footer>
+<dl class="specs"></dl>
+<div class="row">
+<button data-v="iso" class="on">3D</button><button data-v="front">Front</button><button data-v="side">Side</button><button data-v="top">Top</button>
+<button id="dims" class="on">Dimensions</button>
+<button id="dl" class="go">Download STL</button>
+</div>
+<p id="hint"></p>
+</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const DATA = {"v":[-14.25,-8.31,0.0,-8.31,-14.25,0.0,-12.31,-10.99,0.0,-10.99,-12.31,0.0,-10.17,-8.3,0.0,-8.3,-10.17,0.0,-15.1,-6.65,0.0,-16.12,-3.5,0.0,-16.42,-1.66,0.0,-12.48,-4.06,0.0,-12.69,-3.34,0.0,-13.1,-0.74,0.0,-10.62,-7.71,0.0,-11.04,-7.1,0.0,-12.23,-4.75,0.0,-6.65,-15.1,0.0,-7.71,-10.62,0.0,-7.1,-11.04,0.0,-4.75,-12.23,0.0,-3.5,-16.12,0.0,-4.06,-12.48,0.0,-3.34,-12.69,0.0,-1.66,-16.42,0.0,-0.74,-13.1,0.0,-1.46,-1.06,0.0,-1.06,-1.46,0.0,-1.71,-0.56,0.0,-0.56,-1.71,0.0,-14.25,-8.31,5.0,-8.31,-14.25,5.0,-12.31,-10.99,5.0,-10.99,-12.31,5.0,-10.17,-8.3,5.0,-8.3,-10.17,5.0,-15.1,-6.65,5.0,-16.12,-3.5,5.0,-16.42,-1.66,5.0,-12.48,-4.06,5.0,-12.69,-3.34,5.0,-13.1,-0.74,5.0,-10.62,-7.71,5.0,-11.04,-7.1,5.0,-12.23,-4.75,5.0,-6.65,-15.1,5.0,-7.71,-10.62,5.0,-7.1,-11.04,5.0,-4.75,-12.23,5.0,-3.5,-16.12,5.0,-4.06,-12.48,5.0,-3.34,-12.69,5.0,-1.66,-16.42,5.0,-0.74,-13.1,5.0,-1.46,-1.06,5.0,-1.06,-1.46,5.0,-1.71,-0.56,5.0,-0.56,-1.71,5.0,-16.42,1.66,0.0,-16.12,3.5,0.0,-13.12,0.0,0.0,-13.1,0.74,0.0,-12.69,3.34,0.0,-12.48,4.06,0.0,-15.1,6.65,0.0,-12.23,4.75,0.0,-11.04,7.1,0.0,-10.62,7.71,0.0,-14.25,8.31,0.0,-12.31,10.99,0.0,-10.99,12.31,0.0,-10.17,8.3,0.0,-8.3,10.17,0.0,-8.31,14.25,0.0,-1.8,0.0,0.0,-1.71,0.56,0.0,-1.46,1.06,0.0,-1.06,1.46,0.0,-0.56,1.71,0.0,-7.71,10.62,0.0,-7.1,11.04,0.0,-4.75,12.23,0.0,-6.65,15.1,0.0,-4.06,12.48,0.0,-3.34,12.69,0.0,-3.5,16.12,0.0,-0.74,13.1,0.0,-1.66,16.42,0.0,-16.42,1.66,5.0,-16.12,3.5,5.0,-13.12,0.0,5.0,-13.1,0.74,5.0,-12.69,3.34,5.0,-12.48,4.06,5.0,-15.1,6.65,5.0,-12.23,4.75,5.0,-11.04,7.1,5.0,-10.62,7.71,5.0,-14.25,8.31,5.0,-12.31,10.99,5.0,-10.99,12.31,5.0,-10.17,8.3,5.0,-8.3,10.17,5.0,-8.31,14.25,5.0,-1.8,0.0,5.0,-1.71,0.56,5.0,-1.46,1.06,5.0,-1.06,1.46,5.0,-0.56,1.71,5.0,-7.71,10.62,5.0,-7.1,11.04,5.0,-4.75,12.23,5.0,-6.65,15.1,5.0,-4.06,12.48,5.0,-3.34,12.69,5.0,-3.5,16.12,5.0,-0.74,13.1,5.0,-1.66,16.42,5.0,1.66,-16.42,0.0,0.0,-13.12,0.0,0.74,-13.1,0.0,3.5,-16.12,0.0,3.34,-12.69,0.0,4.06,-12.48,0.0,6.65,-15.1,0.0,4.75,-12.23,0.0,7.1,-11.04,0.0,7.71,-10.62,0.0,0.0,-1.8,0.0,0.56,-1.71,0.0,1.06,-1.46,0.0,1.46,-1.06,0.0,1.71,-0.56,0.0,8.31,-14.25,0.0,8.3,-10.17,0.0,10.17,-8.3,0.0,10.99,-12.31,0.0,12.31,-10.99,0.0,14.25,-8.31,0.0,10.62,-7.71,0.0,11.04,-7.1,0.0,12.23,-4.75,0.0,15.1,-6.65,0.0,12.48,-4.06,0.0,12.69,-3.34,0.0,13.1,-0.74,0.0,16.12,-3.5,0.0,16.42,-1.66,0.0,1.66,-16.42,5.0,0.0,-13.12,5.0,0.74,-13.1,5.0,3.5,-16.12,5.0,3.34,-12.69,5.0,4.06,-12.48,5.0,6.65,-15.1,5.0,4.75,-12.23,5.0,7.1,-11.04,5.0,7.71,-10.62,5.0,0.0,-1.8,5.0,0.56,-1.71,5.0,1.06,-1.46,5.0,1.46,-1.06,5.0,1.71,-0.56,5.0,8.31,-14.25,5.0,8.3,-10.17,5.0,10.17,-8.3,5.0,10.99,-12.31,5.0,12.31,-10.99,5.0,14.25,-8.31,5.0,10.62,-7.71,5.0,11.04,-7.1,5.0,12.23,-4.75,5.0,15.1,-6.65,5.0,12.48,-4.06,5.0,12.69,-3.34,5.0,13.1,-0.74,5.0,16.12,-3.5,5.0,16.42,-1.66,5.0,0.0,1.8,0.0,0.56,1.71,0.0,1.8,0.0,0.0,1.71,0.56,0.0,1.06,1.46,0.0,1.46,1.06,0.0,0.0,13.12,0.0,0.74,13.1,0.0,1.66,16.42,0.0,3.34,12.69,0.0,4.06,12.48,0.0,3.5,16.12,0.0,4.75,12.23,0.0,7.1,11.04,0.0,7.71,10.62,0.0,6.65,15.1,0.0,12.23,4.75,0.0,11.04,7.1,0.0,10.62,7.71,0.0,13.12,0.0,0.0,13.1,0.74,0.0,12.69,3.34,0.0,12.48,4.06,0.0,16.42,1.66,0.0,16.12,3.5,0.0,15.1,6.65,0.0,8.3,10.17,0.0,10.17,8.3,0.0,10.99,12.31,0.0,12.31,10.99,0.0,8.31,14.25,0.0,14.25,8.31,0.0,0.0,1.8,5.0,0.56,1.71,5.0,1.8,0.0,5.0,1.71,0.56,5.0,1.06,1.46,5.0,1.46,1.06,5.0,0.0,13.12,5.0,0.74,13.1,5.0,1.66,16.42,5.0,3.34,12.69,5.0,4.06,12.48,5.0,3.5,16.12,5.0,4.75,12.23,5.0,7.1,11.04,5.0,7.71,10.62,5.0,6.65,15.1,5.0,12.23,4.75,5.0,11.04,7.1,5.0,10.62,7.71,5.0,13.12,0.0,5.0,13.1,0.74,5.0,12.69,3.34,5.0,12.48,4.06,5.0,16.42,1.66,5.0,16.12,3.5,5.0,15.1,6.65,5.0,8.3,10.17,5.0,10.17,8.3,5.0,10.99,12.31,5.0,12.31,10.99,5.0,8.31,14.25,5.0,14.25,8.31,5.0],"f":[2,4,3,3,4,5,2,3,30,2,32,4,3,5,31,0,6,14,0,14,13,7,8,10,8,11,10,0,34,6,0,13,28,6,42,14,9,14,37,7,36,8,7,10,35,9,38,10,8,39,11,11,88,58,12,41,13,4,40,12,1,18,15,1,17,18,19,21,22,21,23,22,17,126,18,1,15,29,15,18,43,18,20,46,1,45,17,5,16,33,16,17,44,19,22,47,19,49,21,20,21,48,22,23,50,23,117,51,5,25,16,16,27,17,4,12,185,12,13,185,4,185,5,5,24,25,16,25,27,17,27,126,18,126,127,18,127,128,18,128,129,18,202,20,5,26,24,5,72,26,5,73,72,5,74,73,3,31,30,2,30,32,5,33,31,30,31,32,31,33,32,0,28,34,6,34,42,14,42,37,7,35,36,8,36,39,10,38,35,9,37,38,11,39,88,13,41,28,4,32,40,12,40,41,28,42,34,28,41,42,35,38,36,36,38,39,15,43,29,1,29,45,18,46,43,20,48,46,16,44,33,17,45,44,19,47,49,22,50,47,21,49,48,23,51,50,51,117,147,29,43,46,29,46,45,45,46,55,47,50,49,49,50,51,33,44,53,44,45,53,32,217,40,40,217,41,32,33,217,33,53,52,45,55,53,46,156,55,46,157,156,46,158,157,46,159,158,46,48,234,33,52,54,33,54,102,33,102,103,33,103,104,56,57,60,56,60,59,62,66,63,63,66,64,58,59,77,11,58,78,9,84,14,9,10,84,10,11,79,59,60,70,61,63,64,60,61,69,61,64,65,61,65,69,60,69,70,59,70,77,58,77,78,11,78,79,56,59,86,56,87,57,58,89,59,57,90,60,60,91,61,62,96,66,62,63,92,61,93,63,64,66,94,64,95,65,65,99,69,67,68,70,67,70,69,67,69,97,67,98,68,68,100,70,13,14,84,10,79,81,10,81,82,10,82,84,5,188,74,13,84,182,13,182,183,13,183,185,5,185,186,71,79,78,71,80,79,82,83,85,82,85,84,70,107,77,77,108,78,71,78,101,71,110,80,79,80,109,79,111,81,81,112,82,82,113,83,83,115,85,84,85,114,84,214,182,56,86,87,57,87,90,59,89,86,58,88,89,60,90,91,62,92,96,61,91,93,63,93,92,66,96,94,64,94,95,65,95,99,86,90,87,86,89,90,92,93,96,93,94,96,88,107,89,39,108,88,37,42,114,37,114,38,38,109,39,89,100,90,91,94,93,90,99,91,91,95,94,91,99,95,90,100,99,89,107,100,88,108,107,39,109,108,69,99,97,67,97,98,68,98,100,97,100,98,97,99,100,41,114,42,38,111,109,38,112,111,38,114,112,33,104,220,41,214,114,41,215,214,41,217,215,33,218,217,70,100,107,77,107,108,78,108,101,71,101,110,80,110,109,79,109,111,81,111,112,82,112,113,83,113,115,84,114,214,85,115,114,101,108,109,101,109,110,112,115,113,112,114,115,116,118,120,116,120,119,122,123,131,123,124,131,117,118,147,116,148,118,116,119,146,119,120,149,120,121,150,121,123,151,122,153,123,122,131,152,124,161,131,124,125,154,125,132,155,20,202,21,21,202,23,23,202,117,117,202,118,18,129,202,118,202,120,120,202,121,121,202,123,123,202,124,124,202,125,125,202,132,132,133,135,132,135,134,132,134,162,134,135,164,133,165,135,132,202,133,133,202,137,137,202,138,138,202,139,136,138,139,136,139,140,142,143,145,142,145,144,133,137,163,137,138,167,136,168,138,139,141,169,139,170,140,136,140,166,141,142,171,142,144,172,143,195,173,144,145,174,143,175,145,116,146,148,118,148,147,119,149,146,120,150,149,121,151,150,123,153,151,122,152,153,131,161,152,124,154,161,125,155,154,132,162,155,146,150,148,146,149,150,152,161,153,153,161,154,48,49,234,49,51,234,51,147,234,147,148,234,46,234,159,148,150,234,150,151,234,151,153,234,153,154,234,154,155,234,155,162,234,134,164,162,135,165,164,133,163,165,162,165,163,162,164,165,137,167,163,138,168,167,136,166,168,139,169,170,141,171,169,140,170,166,142,172,171,173,195,227,143,173,175,144,174,172,145,175,174,162,163,234,163,167,234,167,168,234,168,169,234,166,169,168,166,170,169,172,175,173,172,174,175,202,129,130,202,130,178,202,178,179,202,179,181,5,186,188,188,75,74,188,76,75,188,176,76,189,177,176,190,180,177,202,181,180,189,190,177,190,202,180,188,189,176,183,184,185,184,187,185,188,206,189,188,191,206,182,215,183,183,216,184,185,218,186,185,187,217,184,219,187,189,222,190,190,234,202,189,206,221,186,220,188,188,223,191,191,238,206,139,202,141,141,202,142,142,202,143,143,202,195,195,202,196,192,202,203,197,202,198,196,202,197,192,198,202,192,203,194,192,194,193,196,197,199,197,200,199,192,193,207,192,207,201,194,203,226,193,194,225,195,196,227,196,199,228,197,198,229,197,232,200,199,200,231,192,230,198,192,201,224,193,239,207,201,207,233,202,204,203,203,204,205,202,236,204,203,205,235,204,237,205,234,160,159,234,210,160,234,211,210,234,213,211,33,220,218,220,104,105,220,105,106,220,106,208,220,208,209,221,209,212,234,212,213,221,212,222,222,212,234,182,214,215,183,215,216,185,217,218,184,216,219,187,219,217,189,221,222,190,222,234,186,218,220,188,220,223,206,238,221,191,223,238,215,217,216,216,217,219,220,209,221,220,221,238,220,238,223,194,226,225,203,235,226,193,225,239,196,228,227,198,230,229,197,229,232,199,231,228,200,232,231,192,224,230,201,233,224,207,239,233,169,171,234,171,172,234,172,173,234,173,227,234,227,228,234,224,235,234,229,230,234,228,229,234,224,234,230,224,226,235,224,225,226,228,231,229,229,231,232,224,239,225,224,233,239,202,234,236,205,237,235,204,236,237,234,235,236,235,237,236,25,24,52,24,26,54,26,72,102,27,25,53,126,27,55,52,53,25,54,52,24,26,102,54,53,55,27,55,156,126,72,73,103,73,74,104,74,75,105,75,76,106,76,176,208,72,103,102,73,104,103,74,105,104,75,106,105,76,208,106,126,156,127,128,127,157,129,128,158,130,129,159,130,160,178,127,156,157,128,157,158,129,158,159,130,159,160,178,160,210,176,177,209,177,180,212,178,210,179,181,179,211,180,181,213,209,208,176,212,209,177,179,210,211,211,213,181,213,212,180],"bounds":[[-16.416690826416016,-16.416690826416016,0.0],[16.416690826416016,16.416690826416016,5.0]],"dims":[],"stlName":"sortclaw-test-gear_a.stl","fitPad":1.3};
+const canvas = document.getElementById('stage');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0d1b2e);
+const camera = new THREE.PerspectiveCamera(35,1,1,5000);
+
+// model (x,y,z) with y = depth from front lip, z = up  ->  three (x, z, -y)
+const v = DATA.v, pos = new Float32Array(v.length);
+for (let i=0;i<v.length;i+=3){pos[i]=v[i];pos[i+1]=v[i+2];pos[i+2]=-v[i+1];}
+const g = new THREE.BufferGeometry();
+g.setAttribute('position', new THREE.BufferAttribute(pos,3));
+g.setIndex(DATA.f);
+const ng = g.toNonIndexed(); ng.computeVertexNormals();
+const part = new THREE.Mesh(ng, new THREE.MeshStandardMaterial({color:0xf0b43c, roughness:.55, metalness:.05}));
+scene.add(part);
+const edges = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({color:0x5a3b06}));
+scene.add(edges);
+scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x1a2436, .75));
+const sun = new THREE.DirectionalLight(0xffffff,.85); sun.position.set(80,160,120); scene.add(sun);
+const fill = new THREE.DirectionalLight(0x8fd3ea,.25); fill.position.set(-120,40,-80); scene.add(fill);
+const BB=DATA.bounds; // model coords [[minx,miny,minz],[maxx,maxy,maxz]]
+const CX=(BB[0][0]+BB[1][0])/2, CY=(BB[0][1]+BB[1][1])/2, CZ=(BB[0][2]+BB[1][2])/2;
+const DIAG=Math.hypot(BB[1][0]-BB[0][0],BB[1][1]-BB[0][1],BB[1][2]-BB[0][2]);
+const grid = new THREE.GridHelper(Math.ceil(DIAG*2.5/10)*10,30,0x2a4a73,0x1c3150); grid.position.set(CX,BB[0][2]-.05,-CY); scene.add(grid);
+
+// dimension lines (DATA.dims, model coords)
+const dimMat = new THREE.LineBasicMaterial({color:0x8fd3ea});
+const dimGroup = new THREE.Group(); scene.add(dimGroup);
+const labelsEl = document.getElementById('labels');
+const labels = [];
+const V = (x,y,z)=>new THREE.Vector3(x,z,-y); // model coords -> three
+function dim(a,b,off,text,note){
+  const A=V(...a),B=V(...b),o=V(...off);
+  const A2=A.clone().add(o),B2=B.clone().add(o);
+  const ext=o.clone().setLength(3);
+  const pts=[A,A2.clone().add(ext),B,B2.clone().add(ext),A2,B2];
+  const dir=B2.clone().sub(A2).normalize(), t=Math.max(1.5,DIAG*.02);
+  const perp=o.clone().normalize().multiplyScalar(t);
+  const tk=[A2.clone().add(dir.clone().multiplyScalar(t)).add(perp),A2.clone().sub(dir.clone().multiplyScalar(t)).sub(perp),
+            B2.clone().add(dir.clone().multiplyScalar(t)).add(perp),B2.clone().sub(dir.clone().multiplyScalar(t)).sub(perp)];
+  dimGroup.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([...pts,...tk]),dimMat));
+  const el=document.createElement('div'); el.className='dl';
+  el.textContent=text; if(note){const s=document.createElement('small');s.textContent=note;el.appendChild(s);}
+  labelsEl.appendChild(el);
+  labels.push({el,p:A2.clone().add(B2).multiplyScalar(.5)});
+}
+(DATA.dims||[]).forEach(d=>dim(d.a,d.b,d.off,d.text,d.note));
+
+// orbit controls
+const target=V(CX,CY,CZ);                    // orbit around the part's center
+const FIT_R=DIAG*.5*(DATA.fitPad||1.3);      // bounding sphere of part + dimension labels
+let theta=-.75, phi=1.0, zoom=1, fitDist=300, anim=null, shiftNdc=0;
+const views={iso:[-.75,1.0],front:[0,1.45],side:[Math.PI/2,1.45],top:[0,.02]};
+function place(){const radius=fitDist*zoom;camera.position.set(target.x+radius*Math.sin(phi)*Math.sin(theta),target.y+radius*Math.cos(phi),target.z+radius*Math.sin(phi)*Math.cos(theta));camera.lookAt(target);}
+const ptrs=new Map(); let pinch0=0, z0=1;
+canvas.addEventListener('pointerdown',e=>{canvas.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});anim=null;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch0=Math.hypot(a.x-b.x,a.y-b.y);z0=zoom;}});
+canvas.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const p=ptrs.get(e.pointerId);
+  if(ptrs.size===1){theta-=(e.clientX-p.x)*.008;phi=Math.min(Math.PI-.02,Math.max(.02,phi-(e.clientY-p.y)*.008));}
+  p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);zoom=Math.min(3,Math.max(.35,z0*pinch0/d));}
+  setActive(null);});
+['pointerup','pointercancel'].forEach(t=>canvas.addEventListener(t,e=>ptrs.delete(e.pointerId)));
+canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(3,Math.max(.35,zoom*Math.exp(e.deltaY*.001)));},{passive:false});
+
+function setActive(k){document.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b.dataset.v===k));}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const [t,p]=views[b.dataset.v];const r=1;setActive(b.dataset.v);
+  if(reduce){theta=t;phi=p;zoom=r;return;}
+  let dt=((t-theta)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;
+  anim={f:{t:theta,p:phi,r:zoom},to:{t:theta+dt,p,r},s:performance.now()};});
+const dimsBtn=document.getElementById('dims');
+dimsBtn.onclick=()=>{const on=!dimsBtn.classList.contains('on');dimsBtn.classList.toggle('on',on);dimGroup.visible=on;labelsEl.classList.toggle('hidden',!on);};
+
+// STL download, built from the same mesh
+document.getElementById('dl').onclick=()=>{
+  const f=DATA.f, n=f.length/3, buf=new ArrayBuffer(84+n*50), dv=new DataView(buf);
+  dv.setUint32(80,n,true);
+  for(let i=0;i<n;i++){const o=84+i*50;
+    const a=f[i*3]*3,b=f[i*3+1]*3,c=f[i*3+2]*3;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2],wx=v[c]-v[a],wy=v[c+1]-v[a+1],wz=v[c+2]-v[a+2];
+    let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const l=Math.hypot(nx,ny,nz)||1;
+    [nx/l,ny/l,nz/l,v[a],v[a+1],v[a+2],v[b],v[b+1],v[b+2],v[c],v[c+1],v[c+2]].forEach((x,j)=>dv.setFloat32(o+j*4,x,true));}
+  const url=URL.createObjectURL(new Blob([buf],{type:'model/stl'}));
+  const l=document.createElement('a');l.href=url;l.download=DATA.stlName;l.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+
+function resize(){
+  const w=innerWidth,h=innerHeight;
+  renderer.setSize(w,h,true);camera.aspect=w/h;camera.updateProjectionMatrix();
+  const top=document.querySelector('header').getBoundingClientRect().bottom+8;
+  const bot=document.querySelector('.specs').getBoundingClientRect().top-8;
+  const availH=Math.max(120,bot-top), half=Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const vHalf=Math.atan(half*availH/h), hHalf=Math.atan(half*w/h);
+  fitDist=FIT_R/Math.sin(Math.min(vHalf,hHalf*.94));
+  shiftNdc=1-2*((top+bot)/2)/h;          // move the image center into the open area
+  camera.projectionMatrix.elements[9]=-shiftNdc;
+  camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+}
+addEventListener('resize',resize);
+new ResizeObserver(resize).observe(document.querySelector('footer'));
+if(document.fonts)document.fonts.ready.then(resize);
+resize();
+canvas.addEventListener('dblclick',()=>document.querySelector('[data-v="iso"]').click());
+const tmp=new THREE.Vector3();
+function loop(now){
+  if(anim){const k=Math.min(1,(now-anim.s)/600),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    theta=anim.f.t+(anim.to.t-anim.f.t)*e;phi=anim.f.p+(anim.to.p-anim.f.p)*e;zoom=anim.f.r+(anim.to.r-anim.f.r)*e;if(k===1)anim=null;}
+  place();renderer.render(scene,camera);
+  const w=innerWidth,h=innerHeight;
+  labels.forEach(L=>{tmp.copy(L.p).project(camera);L.el.style.left=(tmp.x*.5+.5)*w+'px';L.el.style.top=(-tmp.y*.5+.5)*h+'px';L.el.style.visibility=tmp.z<1?'visible':'hidden';});
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>
