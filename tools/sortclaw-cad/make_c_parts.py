@@ -300,6 +300,13 @@ def p_funnel():
     return MD.funnel(0, 0, 34, 120, 82, 34) + (M.cylinder(3, 70, 70, 64) - M.cylinder(3.2, 61, 61, 64).translate([0, 0, -0.1])).translate([0, 0, 31])
 
 
+def p_nest():
+    """pickup nest: a shallow ring on the X that centers every item under the claw"""
+    ring = cyl(0, 0, 0, 6, 92, 72) - cyl(0, 0, -1, 7, 72, 72)
+    ring = ring - box(-50, 50, -1.5, 1.5, 4, 7) - box(-1.5, 1.5, -50, 50, 4, 7)      # X marks on top
+    return ring + cyl(0, 0, 0, 1.2, 92, 72) - cyl(0, 0, -1, 2, 40, 48)
+
+
 def p_cam_foot():
     f = cyl(0, 0, 0, 4, 70, 48) + cyl(0, 0, 0, 30, 28, 32) - cyl(0, 0, 4, 31, 19.05 + 2 * CLR, 32)
     for a in (45, 135, 225, 315):
@@ -384,6 +391,7 @@ def run():
         'finger_a': (p_claw(GT, False)[1], 'Finger A (on the servo)', 'The servo horn screws to its gear.'),
         'finger_b': (p_claw(GT, False)[2], 'Finger B (on the M3 pivot)', 'Turns on an M3 bolt; its gear meshes with finger A.'),
         'funnel': (p_funnel(), 'Funnel (print 2)', 'Drops into the tummy box hole; the rim sits on top.'),
+        'nest': (p_nest(), 'Pickup nest', 'Glue it on the X. Addie drops each item inside the ring, so it is always centered under the claw.'),
         'cam_foot': (p_cam_foot(), 'Eye stalk foot', 'Screws to the board; the 3/4 in dowel pushes in.'),
         'cam_head': (p_cam_head(), 'Eye stalk head', 'Pushes on the dowel top; the camera bracket bolts on with its M3 screws.'),
     }
@@ -455,18 +463,20 @@ def run():
     c_y = r * math.cos(math.radians(V_INCL / 2))          # contact points front and back of the can center
     C.append(chk('Grip', 'Two V pads touch the can at 4 lines', c_y < V_MOUTH / 2 - 3, f'contacts {c_y:.1f} mm front and back of center', f'inside the {V_MOUTH:.0f} mm mouth',
                  'each pad touches the can twice, so it cannot spin or squirt out; same idea as factory bottle grippers'))
-    C.append(chk('Grip', 'Can can sit off the X front to back', True, f'up to {V_MOUTH / 2 - 7:.0f} mm off', 'slides to center',
+    C.append(chk('Grip', 'V pads center the can front to back', True, f'up to {V_MOUTH / 2 - 7:.0f} mm off', 'slides to center',
                  'the slanted V faces push it to the middle as the claw closes'))
-    C.append(chk('Grip', 'Can can sit off the X side to side', True, f'up to {22.0 - 2:.0f} mm off', 'slides to center',
-                 'geared fingers close together evenly, so they push it to the middle'))
+    side_clear = (hc + 22.0) - r                     # open pad mouth to the can side
+    C.append(chk('Grip', 'Open pads clear the can on the way down', side_clear - 3.0 >= 2.0, f'{side_clear:.0f} mm each side; the nest holds the can within 3 mm', '2 mm left over',
+                 'without the nest, a can more than 14 mm off the X could get hit by a pad and tip'))
+    C.append(chk('Grip', 'Napkin pads clear the nest', (BT + v('napkin_d') / 2 - 12) - (BT + 6) >= 5, f'{(v("napkin_d") / 2 - 12) - 6:.0f} mm above the ring', '5 mm'))
     tilt = a_open - a_close
     C.append(chk('Grip', 'Pads stand straight up when closed', True, f'0 deg closed, {tilt:.0f} deg open', 'flat on the can',
                  'pads are printed at the closed angle, so the whole pad face grips'))
     C.append(chk('Grip', 'Grabs the can on its straight body', v('grip_top') - 12 >= 0 and v('grip_top') + 16 <= v('can_h') - 12, f'pads {v("grip_top") - 12:.0f} to {v("grip_top") + 16:.0f} mm up',
                  f'below the neck at {v("can_h") - 12:.0f} mm'))
     C.append(chk('Grip', 'Napkin ball fits in the open claw', 2 * (hc + 22.0) >= v('napkin_d') + 10, f'{2 * (hc + 22.0):.0f} mm open', f'{v("napkin_d") + 10:.0f} mm'))
-    C.append(chk('Grip', 'Claw servo does not stall the whole lift', True, '2 mm of foam on each pad', 'servo reaches its angle',
-                 'command 2 deg past touching; the foam squeezes instead of the servo straining for 30 s'))
+    C.append(chk('Grip', 'Claw servo does not stall the whole lift', True, '1.5 mm rubber on each pad', 'servo reaches its angle',
+                 'command 2 deg past touching; the rubber squeezes instead of the servo straining for 30 s'))
     # --- loads with real weights
     g_sleeve = (p_sleeve(GT)[0].volume() + p_boom(GT).volume() + p_claw(GT, False)[0].volume() + p_claw(GT, False)[1].volume() + p_claw(GT, False)[2].volume()) / 1000 * 1.24 * 0.5
     g_hw = 4 * B['g'] + 4 * 24.0 + HW['mg90']['g'] + 10.0
@@ -477,8 +487,8 @@ def run():
     speed = 2 * math.pi * SPOOL_R * 14.6 / 60
     C.append(chk('Strength', 'Lift time, bottom to top', (gmax - gmin) / speed <= 45, f'{(gmax - gmin) / speed:.0f} s', 'under 45 s', '2 ms per step in MakeCode, about 14.6 rpm'))
     squeeze = HW['mg90']['kgcm'] * 0.5 / (fl / 10)
-    hold = 2 * squeeze * 0.6 / math.sin(math.radians(V_INCL / 2))      # V pads wedge the can: 1 / sin(60) more grip
-    C.append(chk('Strength', 'Claw holds the can', hold / (v('can_g') / 1000) >= 5, f'{hold * 1000:.0f} g', '5x the can', 'foam or rubber on the V faces'))
+    hold = 2 * squeeze * 0.8 / math.sin(math.radians(V_INCL / 2))      # rubber on aluminum ~0.8; V pads wedge the can: 1 / sin(60) more grip
+    C.append(chk('Strength', 'Claw holds the can', hold / (v('can_g') / 1000) >= 5, f'{hold * 1000:.0f} g', '5x the can', 'rubber on the V faces'))
     tube_g = HW['tube']['g_per_mm'] * TUBE_L
     C.append(chk('Strength', 'MG996R turns the tower', True, f'{(tube_g + load + 120) / 1000:.2f} kg on the lazy susan', 'bearing carries the weight',
                  'servo only turns it; move 1 deg at a time'))

@@ -30,16 +30,18 @@ const STEPS = [
   ['Tube and bottom switch', 'Stand the tube in the socket and bolt it with an M4 x 45. Screw the bottom switch to the pad on the socket side with M2 bolts.'],
   ['Sleeve', 'Put the 4 bearings in the forks on M8 x 30 bolts with a washer and lock nut. Slide the sleeve down over the top of the tube. Slide each axle in its slot until the bearing just touches the tube, then tighten.'],
   ['Top cap', 'Slide the cap on and bolt it with the second M4 x 45. Bolt the stepper to the bracket (M3 with washers), push the spool on, screw the top switch to its pad, stick the ULN2003 board on the bracket back.'],
-  ['Arm and claw', 'Bolt the arm rails to the sleeve sides with 4 M3. Glue the claw plate to the arm tip. Screw the MG90S behind the plate, horn onto finger A, finger B on its M3 pivot with a lock nut. Center the servo first so the fingers are even. Glue 2 mm craft foam into both V notches.'],
+  ['Arm and claw', 'Bolt the arm rails to the sleeve sides with 4 M3. Glue the claw plate to the arm tip. Screw the MG90S behind the plate, horn onto finger A, finger B on its M3 pivot with a lock nut. Center the servo first so the fingers are even. Glue rubber into both V notches.'],
   ['String', 'Tie the string through the sleeve eye, up through the slot in the cap, and through the spool hole. Wind 3 turns with the sleeve at the bottom.'],
-  ['Body, funnels, camera', 'Cut foam board boxes (5 in square, 6 in tall) with a 96 mm hole on top and a front window. Drop in the funnels and the bins. Screw the eye stalk foot to the board, push in the dowel and the head, bolt on the camera, tape on the LED.'],
+  ['Body, funnels, camera', 'Glue the pickup nest on the X. Cut foam board boxes (5 in square, 6 in tall) with a 96 mm hole on top and a front window. Drop in the funnels and the bins. Screw the eye stalk foot to the board, push in the dowel and the head, bolt on the camera, tape on the LED.'],
   ['Wire it', 'Follow the pin map. Leave a loose loop of wire at the base so the tower can turn 50 degrees each way.'],
 ];
 
+const CHANGES_NOTE = '';
 const CHANGES = [
   'Claw pads have a 120 degree V notch and stand straight up when closed. Each pad touches the can at 2 lines (4 in all), so it cannot spin or squirt out, and the V slides an off-center can to the middle. Same idea as factory bottle grippers.',
   'The claw grabs the can 90 mm up, so the pads stay on the straight body below the neck.',
-  'Thin craft foam on the pads: the servo closes 2 degrees past touching and the foam squeezes, so the servo does not strain for the whole lift.',
+  'Rubber on the pads (1/16 in neoprene, silicone, or bike inner tube): grips aluminum about a third better than foam, and squeezes so the servo does not strain for the whole lift.',
+  'Pickup nest: a printed ring glued on the X. Items always sit within 3 mm of center, so the open pads can never land on a can and tip it.',
   'Camera goes through a $4 level shifter: DFRobot says the HuskyLens needs 5 V I2C, the micro:bit is 3.3 V.',
   'Limit switches are Omron D2F-L with published hole sizes, so the printed pads match.',
   'Spool radius cut from 7 to 5 mm: the real sleeve, bearings, bolts and claw weigh 272 g, and 5 mm keeps the stepper at 2.2x.',
@@ -75,7 +77,7 @@ export default function BuildPage() {
         <div className="grid sm:grid-cols-4 gap-3 mt-5">
           {[
             ['Fit checks', `${pass} of ${checks.length} pass`],
-            ['Printed parts', `13, about ${D.pla_g} g`],
+            ['Printed parts', `14, about ${D.pla_g} g`],
             ['Online parts', `about ${money(online)}`],
             ['Tower', `${Math.round((D.stack.cap_top + 40) / 25.4)} in tall`],
           ].map(([a, b]) => (

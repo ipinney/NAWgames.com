@@ -82,6 +82,14 @@
   },
   {
    "group": "Printing",
+   "name": "Pickup nest fits the 220 mm printer",
+   "ok": true,
+   "value": "92 mm longest",
+   "need": "under 215 mm",
+   "note": ""
+  },
+  {
+   "group": "Printing",
    "name": "Eye stalk foot fits the 220 mm printer",
    "ok": true,
    "value": "70 mm longest",
@@ -266,7 +274,7 @@
   },
   {
    "group": "Grip",
-   "name": "Can can sit off the X front to back",
+   "name": "V pads center the can front to back",
    "ok": true,
    "value": "up to 15 mm off",
    "need": "slides to center",
@@ -274,11 +282,19 @@
   },
   {
    "group": "Grip",
-   "name": "Can can sit off the X side to side",
+   "name": "Open pads clear the can on the way down",
    "ok": true,
-   "value": "up to 20 mm off",
-   "need": "slides to center",
-   "note": "geared fingers close together evenly, so they push it to the middle"
+   "value": "14 mm each side; the nest holds the can within 3 mm",
+   "need": "2 mm left over",
+   "note": "without the nest, a can more than 14 mm off the X could get hit by a pad and tip"
+  },
+  {
+   "group": "Grip",
+   "name": "Napkin pads clear the nest",
+   "ok": true,
+   "value": "12 mm above the ring",
+   "need": "5 mm",
+   "note": ""
   },
   {
    "group": "Grip",
@@ -308,9 +324,9 @@
    "group": "Grip",
    "name": "Claw servo does not stall the whole lift",
    "ok": true,
-   "value": "2 mm of foam on each pad",
+   "value": "1.5 mm rubber on each pad",
    "need": "servo reaches its angle",
-   "note": "command 2 deg past touching; the foam squeezes instead of the servo straining for 30 s"
+   "note": "command 2 deg past touching; the rubber squeezes instead of the servo straining for 30 s"
   },
   {
    "group": "Strength",
@@ -332,9 +348,9 @@
    "group": "Strength",
    "name": "Claw holds the can",
    "ok": true,
-   "value": "159 g",
+   "value": "212 g",
    "need": "5x the can",
-   "note": "foam or rubber on the V faces"
+   "note": "rubber on the V faces"
   },
   {
    "group": "Strength",
@@ -520,6 +536,17 @@
    "qty": 2,
    "watertight": true
   },
+  "nest": {
+   "title": "Pickup nest",
+   "size": [
+    92,
+    92,
+    6
+   ],
+   "g": 12,
+   "qty": 1,
+   "watertight": true
+  },
   "cam_foot": {
    "title": "Eye stalk foot",
    "size": [
@@ -543,7 +570,7 @@
    "watertight": true
   }
  },
- "pla_g": 346,
+ "pla_g": 358,
  "tube_cut_mm": 438.0,
  "grip_range": [
   8,
