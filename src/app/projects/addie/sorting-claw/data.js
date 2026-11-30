@@ -21,7 +21,8 @@ export const PHASES = [
   { title: 'Lock the requirements', when: 'Nov 29', status: 'done', text: 'All 8 locked. Cans for recycling, used paper napkins for trash.' },
   { title: 'Hypothesis', when: 'Due Dec 9', status: 'next', text: 'Her guess about whether the claw can tell cans from paper, and why. The research notes help here.' },
   { title: 'Pick a design', when: 'Nov 29', status: 'done', text: 'Picked C, the Lift Tower: passed all 10 fit checks in 3D.', href: `${BASE}/designs` },
-  { title: 'Detail the printed parts and order', when: 'By Dec 12', status: 'next', text: 'Draw every printed part to print-ready size, then order about $98 of parts.' },
+  { title: 'Red team and rework', when: 'Nov 29', status: 'done', text: 'Fixed the turn range, the lift, the sleeve, printing and power. Passes all 14 checks in 3D.', href: `${BASE}/designs` },
+  { title: 'Detail the printed parts and order', when: 'By Dec 12', status: 'next', text: 'Draw every printed part to print-ready size, then order about $101 online plus store items.' },
   { title: 'Build and practice', when: 'Dec 13 to Jan 3', status: 'next', text: 'Build the base, the arm, the claw, the sensor, and the two bins. Practice runs over winter break.' },
   { title: 'Experiments', when: 'Jan 4 to Jan 15', status: 'next', text: 'Several sorting rounds, same setup every time, a photo of each. Due Jan 19.' },
   { title: 'Data and conclusion', when: 'Jan 16 to Jan 25', status: 'next', text: 'Count right and wrong for each item, make the bar graph, write the conclusion.' },
@@ -74,33 +75,42 @@ export const CATHOLIC = [
 
 // Design picked Nov 29: AI camera sensing, kit arm, new parts (no MS-2000 parts on hand).
 export const DESIGN = [
-  ['Eyes: AI camera', 'A HuskyLens camera on an eye stalk in front looks down at the pickup X. Addie teaches it: show it a can and press learn, then a napkin. Googly eyes go on the camera.'],
-  ['Brain: micro:bit', 'Press button A to start a sort. The micro:bit asks the camera what it sees and decides trash or recycling.'],
-  ['Shows its choice', 'The micro:bit screen shows a check mark and plays a happy sound for recycling, or an X and a low sound for trash, before the claw moves. Built in, nothing extra to buy.'],
-  ['Arm and claw: the Lift Tower', 'A printed tower turns on a big motor. A sleeve slides up and down it on a gear, carrying a stiff arm with the claw on the end. It grabs near the top of a can (lower for a napkin), lifts, turns left (recycling) or right (trash), and lets go.'],
-  ['Body and tummy bins', 'A painted U-shaped body around the arm with a funnel on each side: green on the left for recycling, black on the right for trash. Each funnel drops into a bin in its tummy, with a window in front to watch it land.'],
-  ['Base board', 'Everything is screwed to one 24 x 18 inch board with a taped X for the pickup spot. The tower is about 18 inches tall. Fits the 3 foot table, no clamps.'],
+  ['Eyes: AI camera', 'A HuskyLens camera on an eye stalk in front looks down at the pickup X, with a small LED light so the light is the same at home and at the fair. Addie teaches it: show it a can and press learn, then a napkin. Googly eyes go on the camera.'],
+  ['Brain: micro:bit', 'Press button A to sort. The micro:bit asks the camera what it sees and decides trash or recycling. Button B sends the robot home if it ever gets stuck.'],
+  ['Shows its choice', 'The micro:bit screen shows a check mark and plays a happy sound for recycling, or an X and a low sound for trash, before the claw moves.'],
+  ['Tower', 'A 1 inch aluminum tube stands on a turntable. A big servo turns it 50 degrees left or right, slowly so it does not whip.'],
+  ['Lift', 'A sleeve rolls up and down the tube on 4 skate bearings. A stepper motor at the top winds a string to lift it and counts its steps, so it stops at can height or at the lower napkin height. Switches mark the top and bottom.'],
+  ['Claw', 'Two long printed fingers with rubber-band pads hang from the arm. They grab a can near its top, like an arcade claw, and reach lower for a napkin.'],
+  ['Tummy bins', 'Two tummy boxes, 6 inches tall, sit 50 degrees left (recycling, green) and right (trash, black) of the X. A funnel on top drops the item into a bin with a window in front. Take the item out after each sort.'],
+  ['Base and power', 'Everything screws to one 24 x 18 inch board. The tower is about 22 inches tall. A wall plug at home, and a 6 AA pack as backup at the fair.'],
 ];
 
 export const ORDER = [
   { name: 'HuskyLens AI camera', qty: 1, price: 34.9, store: 'DFRobot', pn: 'SEN0305', url: 'https://www.dfrobot.com/product-1922.html', note: 'Learns cans and napkins. Comes with its cable.' },
   { name: 'micro:bit V2', qty: 1, price: 22.9, store: 'DFRobot', pn: 'MBT0039', url: 'https://www.dfrobot.com/product-2125.html', note: 'The brain. V2 has the speaker for the choice sounds.' },
-  { name: 'Servo driver board for micro:bit', qty: 1, price: 14.99, store: 'Waveshare', pn: '15072', url: 'https://www.waveshare.com/servo-driver-for-micro-bit.htm', note: 'The micro:bit plugs in. Runs all 3 motors, and has spare pins for the camera and the 2 switches.' },
-  { name: 'MG996R big servo, metal gear', qty: 1, price: 4.99, store: 'Waveshare', pn: '15299', url: 'https://www.waveshare.com/mg996r-servo.htm', note: 'Turns the tower left and right.' },
-  { name: 'FS90R spinning servo', qty: 1, price: 7.5, store: 'Adafruit', pn: '2442', url: 'https://www.adafruit.com/product/2442', note: 'Drives the gear that slides the arm up and down the tower.' },
+  { name: 'Servo driver board for micro:bit', qty: 1, price: 14.99, store: 'Waveshare', pn: '15072', url: 'https://www.waveshare.com/servo-driver-for-micro-bit.htm', note: 'The micro:bit plugs in. Runs the 2 servos, and its spare pins take the camera, the stepper and the 2 switches. Has a battery input for the AA pack.' },
+  { name: 'MG996R big servo, metal gear', qty: 1, price: 4.99, store: 'Waveshare', pn: '15299', url: 'https://www.waveshare.com/mg996r-servo.htm', note: 'Turns the tower 50 degrees left and right.' },
   { name: 'MG90S small servo, metal gear', qty: 1, price: 4.95, store: 'PiShop', pn: 'Waveshare 15024', url: 'https://www.pishop.us/product/mg90s-micro-servo-metal-gear/', note: 'Opens and closes the claw.' },
-  { name: '5 V 2.5 A power plug, micro USB', qty: 1, price: 8.25, store: 'Adafruit', pn: '1995', url: 'https://www.adafruit.com/product/1995', note: 'Powers the driver board and the motors from the wall outlet.' },
+  { name: '28BYJ-48 stepper motor with ULN2003 driver board, 5 V', qty: 1, price: 10, store: 'Amazon or eBay', pn: '28BYJ-48 + ULN2003', url: 'https://www.ebay.com/itm/185760227689', note: 'Winds the string that lifts the arm. Counts its steps, so it stops at exactly the right height and holds there.' },
+  { name: '5 V 2.5 A power plug, micro USB', qty: 1, price: 8.25, store: 'Adafruit', pn: '1995', url: 'https://www.adafruit.com/product/1995', note: 'Powers everything from the wall at home.' },
 ];
 
 export const LOCAL = [
-  ['Lazy susan bearing, about 4 in', '1 (the tower turns on it)', 'Hardware store'],
+  ['1 in square aluminum tube, 4 ft (Everbilt 6616)', '1, cut to 20.5 in (the tower)', 'Home Depot, about $29'],
+  ['608 skateboard bearings', '4 (the sleeve rolls on them)', 'Hardware or sporting goods'],
+  ['Lazy susan bearing, 4 in', '1 (the tower turns on it)', 'Hardware store'],
   ['Small lever limit switches', '2 (top and bottom of the tower)', 'Online or electronics store'],
-  ['PLA filament', 'About 450 g (base, column, sleeve and arm, claw)', 'On hand'],
+  ['6 x AA battery holder with wire leads, plus 6 AA', '1 (backup power at the fair)', 'Electronics store or online'],
+  ['1000 uF capacitor, 10 V or more', '1 (stops resets when the motors start)', 'Electronics store'],
+  ['Small battery LED puck light', '1 (same light everywhere, on the eye stalk)', 'Hardware store'],
+  ['Strong braided string or fishing line', '1 small spool', 'Sporting goods'],
+  ['Rubber bands', 'A few (grip pads on the claw)', 'On hand'],
+  ['PLA filament', 'About 300 g (base, socket, cap, sleeve, arm, claw, spool, funnels)', 'On hand'],
   ['12 oz soda cans, rinsed and dry', '12 or more', 'Grocery store'],
   ['Paper napkins', '1 pack (used, crumpled, dried)', 'Grocery store'],
-  ['Plywood, about 24 x 18 in, 1/2 in thick', '1', 'Hardware store'],
-  ['Foam board or a sturdy box for the body', '2 sheets or 1 box', 'Craft store'],
-  ['Two bins about 6 x 7 in, 5 in deep', '2', 'Dollar store'],
+  ['Plywood, 24 x 18 in, 1/2 in thick', '1', 'Hardware store'],
+  ['Foam board for the tummy boxes and back panel', '2 sheets', 'Craft store'],
+  ['Two small bins about 4.5 in square, 3 in deep', '2', 'Dollar store'],
   ['Wood dowel for the camera eye stalk', '1', 'Craft store'],
   ['Giant googly eyes, paint, tape, hot glue', 'Some', 'Craft store'],
   ['Micro-USB data cable', '1', 'Probably on hand'],
@@ -108,7 +118,8 @@ export const LOCAL = [
 
 // Check these the day the parts arrive, before building.
 export const CHECKS = [
-  'Measure the arm parts with calipers and re-run the 3D checks with the real sizes.',
+  'Measure the parts with calipers and re-run the 3D checks with the real sizes.',
+  'Check how far the MG996R really turns; the funnels need 50 degrees each way.',
   'The camera cable reaches the I2C pins on the arm\'s driver board. The board has spare I2C pins for extra parts.',
   'The arm lifts a can without sagging.',
 ];

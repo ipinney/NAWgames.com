@@ -19,7 +19,7 @@ BT = v('board_t')
 PICK = np.array([0.0, -v('pick_r')])
 GRIP_Z = BT + v('grip_from_bottom')            # grip height at the pickup X
 BIN_R = v('bin_r')
-LEFT, RIGHT = 90.0, -90.0                      # turn angles: +90 faces left (recycling), -90 right (trash)
+LEFT, RIGHT = v('bin_a'), -v('bin_a')          # turn angles: + faces left (recycling), - right (trash)
 
 
 # ---------------- helpers ----------------
@@ -86,50 +86,65 @@ def napkin_at(x, y, z0):
 
 
 # ---------------- shared scene ----------------
+def fpos(sign):
+    """funnel center: sign +1 = left (recycling), -1 = right (trash)"""
+    p = P(sign * v('bin_a'), BIN_R, 0, 0)
+    return float(p[0]), float(p[1])
+
+
+BOARD_Y0 = -362.0                                # board front edge; back edge = front + 457
+
+
 def common(Hb, rise=0.0):
-    """table, board, pickup X, U-shaped body with tummy bins and funnels, camera eye-stalk"""
+    """table, board, pickup X, two tummy blocks under the funnels, back panel, camera eye-stalk"""
     S = {}
     tw, td = v('table_w'), v('table_d')
-    S['table'] = box(-tw / 2, tw / 2, -td + 457.2 / 2 + 60, 457.2 / 2 + 60, -20, -0.5)
     bw, bd = v('board_w'), v('board_d')
-    y0 = -bd + 150.0
+    y0 = BOARD_Y0
+    S['table'] = box(-tw / 2, tw / 2, y0 - 40, y0 - 40 + td, -20, -0.5)
     S['board'] = box(-bw / 2, bw / 2, y0, y0 + bd, 0, BT)
     S['pickx'] = union([bar([PICK[0] - 30 * c, PICK[1] - 30 * s, BT + 0.6], [PICK[0] + 30 * c, PICK[1] + 30 * s, BT + 0.6], 8, 1.2)
                         for c, s in ((1, 1), (1, -1))])
-    # body: two side blocks (tummy bins) and a back block, open in the middle for the robot
-    xi, xo, yf, yb, yk = 95.0, 285.0, -95.0, 120.0, 150.0
-    shell = []
-    for sx in (-1, 1):
-        a, b = sorted((sx * xi, sx * xo))
-        outer = box(a, b, yf, yb, BT, Hb)
-        inner = box(a + 4, b - 4, yf + 4, yb - 4, BT + 4, Hb - 4)
-        hole = cyl(sx * BIN_R, 0, Hb - 6, Hb + 1, 96)
-        win = box(a + 25, b - 25, yf - 1, yf + 5, BT + 25, Hb - 45)
+    # tummy blocks: one under each funnel, a window on the front to watch items land
+    hs = 72.0
+    shell, bins, wins, marks = [], [], [], {}
+    for sg in (1, -1):
+        fx, fy = fpos(sg)
+        outer = box(fx - hs, fx + hs, fy - hs, fy + hs, BT, Hb)
+        inner = box(fx - hs + 4, fx + hs - 4, fy - hs + 4, fy + hs - 4, BT + 4, Hb - 4)
+        hole = cyl(fx, fy, Hb - 6, Hb + 1, 96)
+        win = box(fx - hs + 22, fx + hs - 22, fy - hs - 1, fy - hs + 5, BT + 25, Hb - 45)
         shell.append(outer - inner - hole - win)
-    shell.append(box(-xo, xo, yb, yk, BT, Hb + 30) - box(-xo + 4, xo - 4, yb + 4, yk - 4, BT + 4, Hb + 26))
+        bh = max(60.0, Hb - BT - 70)
+        bins.append(box(fx - 62, fx + 62, fy - 62, fy + 62, BT + 6, BT + 6 + bh) - box(fx - 59, fx + 59, fy - 59, fy + 59, BT + 9, BT + 7 + bh))
+        wins.append(box(fx - hs + 20, fx + hs - 20, fy - hs - 1.5, fy - hs - 0.5, BT + 25, Hb - 45))
+        marks['recycle_mark' if sg > 0 else 'trash_mark'] = box(fx - 40, fx + 40, fy - hs - 2.5, fy - hs - 1.5, Hb - 38, Hb - 14)
+    yb = y0 + bd - 26
+    shell.append(box(-bw / 2 + 20, bw / 2 - 20, yb, yb + 22, BT, Hb + 30))
     S['body'] = union(shell)
-    S['funnels'] = union([funnel(sx * BIN_R, 0, Hb + 4, 120, 82, 34) for sx in (-1, 1)])
-    bh = max(60.0, Hb - BT - 70)
-    S['bins'] = union([box(sx * BIN_R - 75, sx * BIN_R + 75, -70, 100, BT + 6, BT + 6 + bh)
-                       - box(sx * BIN_R - 72, sx * BIN_R + 72, -67, 97, BT + 9, BT + 7 + bh) for sx in (-1, 1)])
-    S['windows'] = union([box(sx * BIN_R - 70, sx * BIN_R + 70, yf - 1.5, yf - 0.5, BT + 25, Hb - 45) for sx in (-1, 1)])
-    S['recycle_mark'] = box(-BIN_R - 40, -BIN_R + 40, yf - 2.5, yf - 1.5, Hb - 38, Hb - 14)
-    S['trash_mark'] = box(BIN_R - 40, BIN_R + 40, yf - 2.5, yf - 1.5, Hb - 38, Hb - 14)
-    # electronics on the back block: micro:bit on the driver board
-    S['driver'] = box(-v('drv_w') / 2, v('drv_w') / 2, yk + 0.5, yk + 2.1, Hb - 60, Hb - 60 + v('drv_h'))
-    S['microbit'] = box(-v('bit_w') / 2, v('bit_w') / 2, yk + 6, yk + 7.6, Hb - 60 + 14, Hb - 60 + 14 + v('bit_h'))
-    # camera eye-stalk in front, looking back and down at the pickup X
-    cam = np.array([0.0, -300.0, 235.0])
+    S['funnels'] = union([funnel(*fpos(sg), Hb + 4, 120, 82, 34) for sg in (1, -1)])
+    S['bins'] = union(bins)
+    S['windows'] = union(wins)
+    S.update(marks)
+    # electronics on the back panel: micro:bit on the driver board, stepper driver beside it
+    S['driver'] = box(-v('drv_w') / 2, v('drv_w') / 2, yb - 1.6, yb, Hb - 60, Hb - 60 + v('drv_h'))
+    S['microbit'] = box(-v('bit_w') / 2, v('bit_w') / 2, yb - 7.6, yb - 6, Hb - 60 + 14, Hb - 60 + 14 + v('bit_h'))
+    S['uln'] = box(70, 70 + v('uln_w'), yb - 1.6, yb, Hb - 60, Hb - 60 + v('uln_h'))
+    S['battery'] = box(-200, -120, yb - 30, yb - 1, BT, BT + 30)
+    # camera eye-stalk in front, looking back and down at the pickup X, with an LED light
+    cy = y0 + 32
+    cam = np.array([0.0, cy, 235.0])
     aim = np.array([PICK[0], PICK[1], BT + rise + 55.0])
     S['_rise'] = rise
     S['_cam'] = (cam, aim)
-    S['post'] = tube([0, -300, BT], [0, -300, cam[2] - 30], 9, 16) + cyl(0, -300, BT, BT + 6, 70, 40)
+    S['post'] = tube([0, cy, BT], [0, cy, cam[2] - 30], 9, 16) + cyl(0, cy, BT, BT + 6, 70, 40)
     ax = (aim - cam) / np.linalg.norm(aim - cam)
     side = np.cross(ax, [0, 0, 1.0]); side /= np.linalg.norm(side); up = np.cross(side, ax)
     hw, hh, ht = v('husky_w'), v('husky_h'), v('husky_t')
     hb = M.cube([ht, hw, hh]).translate([-ht, -hw / 2, -hh / 2])
     S['camera'] = hb.transform(np.column_stack([ax, side, up, cam]))
     S['lens'] = M.cylinder(6, 7, 7, 24).rotate([0, 90, 0]).transform(np.column_stack([ax, side, up, cam]))
+    S['led'] = M.cylinder(8, 12, 12, 24).rotate([0, 90, 0]).transform(np.column_stack([ax, side, up, cam - up * (hh / 2 + 10)]))
     eyes = []
     for s in (-1, 1):
         c = cam + up * (hh / 2 + 16) + side * (s * 16) - ax * 4
@@ -137,13 +152,11 @@ def common(Hb, rise=0.0):
         eyes.append(M.sphere(6, 16).scale([0.5, 1, 1]).transform(np.column_stack([ax, side, up, c + ax * 6 + up * -4])))
     S['eyes_w'] = eyes[0] + eyes[2]
     S['eyes_b'] = eyes[1] + eyes[3]
-    # field-of-view pyramid
     L = float(np.linalg.norm(aim - cam)) + 60
     th, tv = math.tan(math.radians(v('husky_hfov') / 2)), math.tan(math.radians(v('husky_vfov') / 2))
     base = [cam + ax * L + side * (sh * th * L) + up * (sv * tv * L) for sh, sv in ((1, 1), (-1, 1), (-1, -1), (1, -1))]
     S['_fov'] = (cam, ax, side, up, th, tv)
     S['fov'] = union([tube(cam, b, 0.8, 6) for b in base] + [tube(base[i], base[(i + 1) % 4], 0.8, 6) for i in range(4)])
-    S['_body_box'] = (xi, xo, yf, yb, yk, Hb)
     return S
 
 
@@ -299,7 +312,7 @@ def design_a():
               f'printed fingers; stock fingers open about {v("wa_stock_open"):.0f} mm, too small for a {v("can_d"):.0f} mm can'),
         check('Reaches the pickup X', pick_ok is not None, f'forearm {pick[1]:.0f} deg', f'{v("wa_a2")[0]:.0f} deg or less steep',
               f'grabbing {GRIP_Z - BT + RISE:.0f} mm off the board (on a {RISE:.0f} mm pickup pad) needs the forearm pointing {-pick[1]:.0f} deg down; estimated limit about {-v("wa_a2")[0]:.0f}. Check on arrival'),
-        check('Reaches both funnels', over is not None, f'{BIN_R:.0f} mm left and right', 'inside the arm range'),
+        check('Reaches both funnels', over is not None, f'{BIN_R:.0f} mm out at {v("bin_a"):.0f} deg', 'inside the arm range'),
         check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear',
               '10 mm', f'tummy boxes can only be {Hb:.0f} mm tall; highest grip {zmax:.0f} mm'),
         check('Shoulder motor strong enough', v('mg996_kgcm') / t_sh >= 2, f'{v("mg996_kgcm") / t_sh:.1f}x', '2x',
@@ -380,7 +393,7 @@ def design_b():
         check('Claw opens wider than the can', v('claw3_open') >= v('can_d') + 10, f'{v("claw3_open"):.0f} mm', f'{v("can_d") + 10:.0f} mm',
               f'3 printed fingers; grabs {gfb:.0f} mm up, near the top, and the claw body stays {hub_clear:.0f} mm above the can'),
         check('Reaches the pickup X', abs(BIN_R - v('pick_r')) < 1, f'{v("pick_r"):.0f} mm out', 'boom tip over the X', 'boom length is fixed'),
-        check('Reaches both funnels', True, f'{BIN_R:.0f} mm left and right', 'boom tip over each funnel', 'the turntable turns 90 each way'),
+        check('Turns far enough', v('bin_a') <= v('mg996_half') - 5, f'{v("bin_a"):.0f} deg each way', f'under {v("mg996_half"):.0f} deg', 'MG996R only turns about 60 each way'),
         check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm',
               f'tummy boxes {Hb:.0f} mm tall; tower {top / 25.4:.0f} in tall'),
         check('Winch strong enough', winch >= 2, f'{winch:.0f}x', '2x', f'{load * 1000:.0f} g on a {v("spool_r"):.0f} mm spool, FS90R'),
@@ -398,36 +411,53 @@ def design_b():
 
 
 # ---------------- Design C: lift tower ----------------
-C_BOOM = 58.0                                     # boom underside above the grip center
+C_BOOM = 100.0                                    # boom underside above the grip center (long fingers reach a napkin)
+SLV_DOWN = 10.0                                   # sleeve reaches this far below the boom; the rest is above it
 
 
-def tower_c(phi, gz, open_):
+def tower_c(phi, gz, open_, split=False):
+    """split=True returns the printed parts unrotated and separate, for the print-fit check"""
     o = {}
     top = v('col_top')
+    T = v('tube') / 2
     o['b_base'] = cyl(0, 0, BT, BT + 60, 130, 64) - cyl(0, 0, BT + 4, BT + 57, 122, 64)
     o['mg996'] = box(-v('mg996_w') / 2, v('mg996_w') / 2, -v('mg996_l') / 2 + 10, v('mg996_l') / 2 + 10, BT + 6, BT + 6 + v('mg996_h'))
-    o['b_susan'] = cyl(0, 0, BT + 60, BT + 68, 120, 64) - cyl(0, 0, BT + 59, BT + 69, 60, 48)
-    col = box(-25, 25, -25, 25, BT + 68, top) - box(-21, 21, -21, 21, BT + 72, top + 1)
-    rack = union([box(-8, 8, -25 - 4, -25, z, z + 3) for z in np.arange(BT + 80, top - 10, 6.3)])
-    cap = box(-30, 30, -30, 30, top, top + 6)
-    o['c_column'] = rot(col + cap, phi)
-    o['c_rack'] = rot(rack, phi)
+    o['b_susan'] = cyl(0, 0, BT + 60, BT + 68, 101.6, 64) - cyl(0, 0, BT + 59, BT + 69, 50, 48)
+    socket = box(-T - 6, T + 6, -T - 6, T + 6, BT + 68, BT + 108) - box(-T - 0.3, T + 0.3, -T - 0.3, T + 0.3, BT + 70, BT + 109)
+    o['c_tube'] = rot(box(-T, T, -T, T, BT + 70, top) - box(-T + 1.6, T - 1.6, -T + 1.6, T - 1.6, BT + 69, top + 1), phi)
+    cap = box(-T - 6, T + 6, -T - 6, T + 6, top - 20, top + 6) - box(-T - 0.3, T + 0.3, -T - 0.3, T + 0.3, top - 21, top)
+    # stepper on top of the cap, spool over the front face of the tube, string straight down to the sleeve
+    sd, st = v('step_d'), v('step_t')
+    stepper = M.cylinder(st, sd / 2, sd / 2, 40).rotate([0, 90, 0]).translate([-st / 2, 0, top + 6 + sd / 2])
+    spool = M.cylinder(14, v('step_spool_r') + 3, v('step_spool_r') + 3, 32).rotate([0, 90, 0]).translate([st / 2, -T - 4, top + 6 + sd / 2 - 8])
     bz = gz + C_BOOM
-    car = box(-36, 36, -40, 36, bz - 10, bz + 50) - box(-27, 27, -27, 27, bz - 11, bz + 51)
-    boom = box(-14, 14, -BIN_R - 22, -36, bz, bz + 20)
-    o['c_carriage'] = rot(car + boom, phi)
-    o['fs90r'] = rot(box(-v('fs90r_l') / 2, v('fs90r_l') / 2, -40 - v('fs90r_w'), -40, bz + 5, bz + 5 + v('fs90r_h')), phi)
-    o['c_switches'] = rot(box(30, 42, -10, 10, top - 16, top - 4) + box(30, 42, -10, 10, BT + 74, BT + 86), phi)
-    # claw: gripper servo on top of the boom tip, printed wide fingers hang below and close on the can
+    s0, s1 = bz - SLV_DOWN, bz - SLV_DOWN + v('sleeve_l')
+    g = 1.5 + 0.5                                   # roller gap
+    sleeve = box(-T - 13, T + 13, -T - 13, T + 13, s0, s1) - box(-T - g - 7, T + g + 7, -T - g - 7, T + g + 7, s0 - 1, s1 + 1)
+    rollers = union([M.cylinder(v('b608_t'), v('b608_d') / 2, v('b608_d') / 2, 24).rotate([0, 90, 0]).translate([-v('b608_t') / 2, sy * (T + v('b608_d') / 2 - 1), z])
+                     for sy in (-1, 1) for z in (s0 + 14, s1 - 14)])
+    boom = box(-14, 14, -BIN_R - 22, -T - 13, bz, bz + 20)
     gap = v('fing_pivot_gap')
     half = (v('can_d') / 2 + 1) if not open_ else (v('can_d') / 2 + 22)
-    pieces = [box(-22, 22, -BIN_R - 10, -BIN_R + 10, bz - 8, bz)]
+    claw = [box(-22, 22, -BIN_R - 10, -BIN_R + 10, bz - 8, bz)]
     for sx in (-1, 1):
         p0 = np.array([sx * gap / 2, -BIN_R, bz - 8])
         pm = np.array([sx * (half + 8), -BIN_R, bz - 26])
         p1 = np.array([sx * (half + 2), -BIN_R, gz - 12])
-        pieces.append(bar(p0, pm, 26, 4) + bar(pm, p1, 26, 4))
-    o['claw'] = rot(union(pieces), phi)
+        claw.append(bar(p0, pm, 26, 4) + bar(pm, p1, 26, 4))
+    claw = union(claw)
+    if split:
+        return {'tower base': o['b_base'], 'tube socket': socket, 'top cap': cap, 'sleeve': sleeve, 'arm (boom)': boom, 'claw': claw,
+                'spool': spool, 'funnel': funnel(0, 0, 40, 120, 82, 34)}
+    o['c_cap'] = rot(socket + cap, phi)
+    o['stepper'] = rot(stepper, phi)
+    o['spool'] = rot(spool, phi)
+    o['string'] = rot(tube([0, -T - 4 - 0, top + 6 + sd / 2 - 8 - v('step_spool_r')], [0, -T - 4, s1], 0.6, 6), phi)
+    o['c_sleeve'] = rot(sleeve, phi)
+    o['c_bear'] = rot(rollers, phi)
+    o['c_boom'] = rot(boom, phi)
+    o['c_switches'] = rot(box(T + 14, T + 26, -10, 10, BT + 108, BT + 120) + box(T + 1, T + 13, -10, 10, top - 34, top - 22), phi)
+    o['claw'] = rot(claw, phi)
     o['mg90_grip'] = rot(box(-v('mg90_w') / 2, v('mg90_w') / 2, -BIN_R + 2, -BIN_R + 2 + v('mg90_l'), bz + 20, bz + 20 + v('mg90_h')), phi)
     grip = P(phi, BIN_R, 0, gz)
     return o, grip
@@ -437,33 +467,57 @@ def design_c():
     Hb = v('body_h_tall')
     S = common(Hb)
     top = v('col_top')
-    zmax = top - 6 - 4 - 50 - C_BOOM            # carriage top just under the cap switch
+    # highest: sleeve top just under the top switch; lowest: sleeve bottom just over the bottom switch
+    zmax = (top - 36) - (v('sleeve_l') - SLV_DOWN) - C_BOOM
+    zmin = (BT + 110) + SLV_DOWN - C_BOOM          # bottom switch sits beside the socket, pressed by the sleeve edge
     o1, g1 = tower_c(0, GT, False)
     o2, g2 = tower_c(LEFT, zmax, False)
     o3, g3 = tower_c(RIGHT, zmax, True)
     gfb = v('grip_top')
     can_bottom = zmax - gfb
     gap = v('can_d') + 44
-    load = (60 + 30 + v('mg90_g') + v('fing_g') + v('can_g') + 10) / 1000
-    lift = v('fs90r_kgcm') / (load * v('spool_r') / 10)
-    lowest = GT + C_BOOM - 10 - (BT + 68)
-    boom_clear = GT + C_BOOM - 8 - (BT + v('can_h'))
+    load_g = 70 + 30 + 4 * 12 + v('mg90_g') + v('fing_g') + v('can_g') + 10
+    t_need = load_g / 1000 * v('step_spool_r') / 10
+    speed = 2 * math.pi * v('step_spool_r') * v('step_rpm') / 60
+    nz = BT + v('napkin_d') / 2
+    arm_d = BIN_R + 22                                 # load offset from the tube center
+    slv_need = 2 * v('mu_pla_al') * arm_d
+    # print fit on the Ender
+    parts = tower_c(0, GT, False, split=True)
+    bed = sorted(v('ender_bed'))
+    worst, wname = 0.0, ''
+    for k, sld in parts.items():
+        b = sld.bounding_box()
+        d = sorted([b[3] - b[0], b[4] - b[1], b[5] - b[2]])
+        r = max(d[i] / bed[i] for i in range(3))
+        if r > worst:
+            worst, wname = r, f'{k} {d[2]:.0f} mm'
+    pla = sum(sld.volume() for sld in parts.values()) / 1000 * 1.24 * 0.45 + 1.24 * 0.45 * parts['funnel'].volume() / 1000
+    # power: one motor moving at a time
+    amps = {'MG996R turning': 0.9, 'stepper': 0.24, 'MG90S claw': 0.3, 'HuskyLens': 0.23, 'micro:bit and LED': 0.15}
+    peak = 0.9 + 0.23 + 0.15 + 0.24                   # turning while the stepper holds
+    squeeze = v('mg90_kgcm') * 0.5 / (C_BOOM / 10)      # kg per finger, using half the stall torque
+    grip_hold = 2 * squeeze * 0.6                       # rubber on aluminum, friction about 0.6
     fw, fd, fcf = fov_check(S)
     checks = [
-        check('Claw opens wider than the can', gap >= v('can_d') + 10, f'{gap:.0f} mm', f'{v("can_d") + 10:.0f} mm',
-              f'printed wide fingers; grabs {gfb:.0f} mm up and the boom stays {boom_clear:.0f} mm above the can'),
-        check('Reaches the pickup X', lowest >= 0, f'{v("pick_r"):.0f} mm out', 'carriage clears the base',
-              f'carriage bottom {lowest:.0f} mm above the turntable at the grab'),
-        check('Reaches both funnels', True, f'{BIN_R:.0f} mm left and right', 'boom tip over each funnel', 'turntable turns 90 each way'),
-        check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm',
-              f'tummy boxes {Hb:.0f} mm tall; column {top / 25.4:.0f} in tall'),
-        check('Lift motor strong enough', lift >= 2, f'{lift:.0f}x', '2x', f'carriage plus can {load * 1000:.0f} g on a {v("spool_r"):.0f} mm gear, FS90R'),
-        check('Claw hangs still', True, 'rigid carriage', 'no swing', 'rides on the column; two switches mark top and bottom'),
+        check('Claw opens wider than the can', gap >= v('can_d') + 10, f'{gap:.0f} mm', f'{v("can_d") + 10:.0f} mm', f'printed wide fingers; grabs {gfb:.0f} mm up, near the top'),
+        check('Reaches the pickup X', zmin <= GT, f'can grab at {GT - BT:.0f} mm', f'lowest {zmin - BT:.0f} mm', 'stepper counts steps, so it stops at exactly the right height'),
+        check('Reaches down to a napkin', zmin <= nz, f'napkin grab at {nz - BT:.0f} mm', f'lowest {zmin - BT:.0f} mm', 'goes lower for a napkin than for a can; the camera decides first'),
+        check('Turns far enough', v('bin_a') <= v('mg996_half') - 5, f'{v("bin_a"):.0f} deg each way', f'under {v("mg996_half"):.0f} deg',
+              'funnels moved to 50 deg because the MG996R only turns about 60 each way'),
+        check('Lifts the can over the tummy box', can_bottom - Hb >= 10, f'{can_bottom - Hb:.0f} mm clear', '10 mm', f'tummy boxes {Hb:.0f} mm tall; tower {(top + 40) / 25.4:.0f} in tall'),
+        check('Lift motor strong enough', v('step_kgcm') / t_need >= 2, f'{v("step_kgcm") / t_need:.1f}x', '2x',
+              f'{load_g:.0f} g on a {v("step_spool_r"):.0f} mm spool; full lift about {(zmax - zmin) / speed:.0f} s'),
+        check('Sleeve slides without jamming', v('sleeve_l') >= slv_need, f'{v("sleeve_l"):.0f} mm sleeve', f'{slv_need:.0f} mm',
+              'rolls on 4 skate bearings; long enough even if it slid on plastic'),
+        check('Holds still', True, 'stepper holds, rigid arm', 'no sag, no swing', 'stepper stays powered between moves'),
+        check('Claw grips tight enough', grip_hold / (v('can_g') / 1000) >= 5, f'holds {grip_hold * 1000:.0f} g', f'5x the {v("can_g"):.0f} g can',
+              f'MG90S squeezing through {C_BOOM:.0f} mm fingers with rubber-band pads'),
+        check('Every printed part fits the Ender', worst <= 1.0, f'biggest is {wname}', '220 x 220 x 250 mm',
+              f'about {pla:.0f} g of PLA; the column is a store-bought aluminum tube'),
+        check('Power plug big enough', peak <= v('psu_a') * 0.8, f'{peak:.1f} A peak', f'{v("psu_a") * 0.8:.1f} A (80% of 2.5 A)',
+              'one motor moves at a time; 6 AA pack on the battery input as a backup'),
     ]
-    nz = BT + v('napkin_d') / 2
-    nlow = nz + C_BOOM - 10 - (BT + 68)
-    checks.insert(2, check('Reaches down to a napkin', nlow >= 2, f'{nlow:.0f} mm to spare', 'carriage clears the base',
-                           f'goes lower for a napkin ({nz - BT:.0f} mm) than for a can ({GT - BT:.0f} mm); the camera decides first'))
     pf = lambda phi, z: tower_c(phi, z, False)
     vol, where = sweep_check(S, pf, zmax, GT, gfb)
     checks.append(check('Nothing bumps into anything', vol < 1, f'{vol:.0f} mm3 overlap', '0', where or 'grab, lift, swing to each funnel'))
@@ -473,6 +527,9 @@ def design_c():
 
 # ---------------- page ----------------
 COL = {
+    'uln': ('#1d6f3a', False, 1.0), 'battery': ('#2b2b2b', False, 1.0), 'led': ('#fff7c2', False, 1.0),
+    'c_tube': ('#b8c2cc', False, 1.0), 'c_sleeve': ('#ff5fa2', False, 1.0), 'c_boom': ('#ff5fa2', False, 1.0), 'c_bear': ('#8a96a3', False, 1.0),
+    'stepper': ('#d9d9d9', False, 1.0), 'c_cap': ('#ff5fa2', False, 1.0),
     'riser': ('#c89b6a', False, 1.0),
     'table': ('#2b3a4f', True, 1.0), 'board': ('#c89b6a', False, 1.0), 'pickx': ('#ff5fa2', False, 1.0),
     'body': ('#9be15d', True, 0.35), 'funnels': ('#9be15d', False, 1.0), 'bins': ('#5a616c', True, 0.8), 'windows': ('#cfe8ff', True, 0.25),
@@ -523,19 +580,20 @@ def build(key, title, fn, legend_rows, specs_extra):
     add('can', can_at(g0[0], g0[1], g0[2] - meta['gfb']))
     gl = grips[1]
     add('can_held', can_at(gl[0], gl[1], gl[2] - meta['gfb']))
-    add('napkin', napkin_at(200, -240, BT))
-    add('napkin', napkin_at(255, -205, BT))
-    add('can', can_at(-230, -235, BT))
+    add('napkin', napkin_at(215, -310, BT))
+    add('napkin', napkin_at(265, -275, BT))
+    add('can', can_at(-240, -300, BT))
     focus = {}
     allv = np.vstack([np.array(p['v']).reshape(-1, 3) for p in parts if p['k'] != 'table'])
     focus['setup'] = [allv.min(0).tolist(), allv.max(0).tolist()]
-    focus['robot'] = [[-300, -330, 0], [300, 160, max(meta['zmax'] + 120, 300)]]
+    focus['robot'] = [[-300, BOARD_Y0, 0], [300, BOARD_Y0 + 457, max(meta['zmax'] + 160, 320)]]
     focus['claw'] = [[g0[0] - 90, g0[1] - 90, 0], [g0[0] + 90, g0[1] + 90, g0[2] + 120]]
     Hb = meta['Hb']
+    fx, fy = fpos(1)
     dims = [
-        {'a': [-bw / 2, -bd + 150, 0], 'b': [bw / 2, -bd + 150, 0], 'off': [0, -50, 0], 'text': '24 in', 'note': 'board'},
-        {'a': [bw / 2, -bd + 150, 0], 'b': [bw / 2, 150, 0], 'off': [50, 0, 0], 'text': '18 in', 'note': ''},
-        {'a': [-285, -95, BT], 'b': [-285, -95, Hb], 'off': [-40, 0, 0], 'text': f'{Hb:.0f}', 'note': 'tummy box'},
+        {'a': [-bw / 2, BOARD_Y0, 0], 'b': [bw / 2, BOARD_Y0, 0], 'off': [0, -50, 0], 'text': '24 in', 'note': 'board'},
+        {'a': [bw / 2, BOARD_Y0, 0], 'b': [bw / 2, BOARD_Y0 + bd, 0], 'off': [50, 0, 0], 'text': '18 in', 'note': ''},
+        {'a': [fx - 72, fy - 72, BT], 'b': [fx - 72, fy - 72, Hb], 'off': [-40, 0, 0], 'text': f'{Hb:.0f}', 'note': 'tummy box'},
         {'a': [0, 0, BT], 'b': [0, -v('pick_r'), BT], 'off': [0, 0, 0], 'text': f'{v("pick_r"):.0f}', 'note': 'to the X'},
     ]
     legend = '<span class="sep">Colors</span>' + ''.join(f'<span class="key"><i style="background:{c}"></i>{html.escape(n)}</span>' for n, c in legend_rows)

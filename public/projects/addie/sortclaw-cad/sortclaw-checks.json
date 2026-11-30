@@ -14,9 +14,9 @@
     {
      "name": "Reaches the pickup X",
      "ok": true,
-     "value": "forearm -34 deg",
+     "value": "forearm -38 deg",
      "need": "-55 deg or less steep",
-     "note": "grabbing 80 mm off the board (on a 30 mm pickup pad) needs the forearm pointing 34 deg down; estimated limit about 55. Check on arrival"
+     "note": "grabbing 80 mm off the board (on a 30 mm pickup pad) needs the forearm pointing 38 deg down; estimated limit about 55. Check on arrival"
     },
     {
      "name": "Reaches down to a napkin",
@@ -28,23 +28,23 @@
     {
      "name": "Reaches both funnels",
      "ok": true,
-     "value": "150 mm left and right",
+     "value": "170 mm out at 50 deg",
      "need": "inside the arm range",
      "note": ""
     },
     {
      "name": "Camera sees the whole can",
      "ok": true,
-     "value": "95% of the view used",
+     "value": "91% of the view used",
      "need": "under 100%",
-     "note": "222 mm from the X; a can fills about 69% of the picture height"
+     "note": "228 mm from the X; a can fills about 67% of the picture height"
     },
     {
      "name": "Lifts the can over the tummy box",
      "ok": true,
      "value": "18 mm clear",
      "need": "10 mm",
-     "note": "tummy boxes can only be 160 mm tall; highest grip 228 mm"
+     "note": "tummy boxes can only be 165 mm tall; highest grip 233 mm"
     },
     {
      "name": "Shoulder motor strong enough",
@@ -75,10 +75,10 @@
      "note": "leaves 12 in behind for the trifold board"
     }
    ],
-   "Hb": 160,
-   "lift": 136,
-   "zmax": 228,
-   "kb": 198
+   "Hb": 165,
+   "lift": 141,
+   "zmax": 233,
+   "kb": 209
   },
   {
    "key": "b",
@@ -94,7 +94,7 @@
     {
      "name": "Reaches the pickup X",
      "ok": true,
-     "value": "150 mm out",
+     "value": "170 mm out",
      "need": "boom tip over the X",
      "note": "boom length is fixed"
     },
@@ -106,18 +106,18 @@
      "note": "goes lower for a napkin (30 mm) than for a can (95 mm); the camera decides first"
     },
     {
-     "name": "Reaches both funnels",
+     "name": "Turns far enough",
      "ok": true,
-     "value": "150 mm left and right",
-     "need": "boom tip over each funnel",
-     "note": "the turntable turns 90 each way"
+     "value": "50 deg each way",
+     "need": "under 60 deg",
+     "note": "MG996R only turns about 60 each way"
     },
     {
      "name": "Camera sees the whole can",
      "ok": true,
-     "value": "85% of the view used",
+     "value": "82% of the view used",
      "need": "under 100%",
-     "note": "222 mm from the X; a can fills about 69% of the picture height"
+     "note": "228 mm from the X; a can fills about 67% of the picture height"
     },
     {
      "name": "Lifts the can over the tummy box",
@@ -158,7 +158,7 @@
    "Hb": 190.0,
    "lift": 208,
    "zmax": 315,
-   "kb": 331
+   "kb": 344
   },
   {
    "key": "c",
@@ -169,56 +169,84 @@
      "ok": true,
      "value": "110 mm",
      "need": "76 mm",
-     "note": "printed wide fingers; grabs 95 mm up and the boom stays 23 mm above the can"
+     "note": "printed wide fingers; grabs 95 mm up, near the top"
     },
     {
      "name": "Reaches the pickup X",
      "ok": true,
-     "value": "150 mm out",
-     "need": "carriage clears the base",
-     "note": "carriage bottom 75 mm above the turntable at the grab"
+     "value": "can grab at 95 mm",
+     "need": "lowest 20 mm",
+     "note": "stepper counts steps, so it stops at exactly the right height"
     },
     {
      "name": "Reaches down to a napkin",
      "ok": true,
-     "value": "10 mm to spare",
-     "need": "carriage clears the base",
-     "note": "goes lower for a napkin (30 mm) than for a can (95 mm); the camera decides first"
+     "value": "napkin grab at 30 mm",
+     "need": "lowest 20 mm",
+     "note": "goes lower for a napkin than for a can; the camera decides first"
     },
     {
-     "name": "Reaches both funnels",
+     "name": "Turns far enough",
      "ok": true,
-     "value": "150 mm left and right",
-     "need": "boom tip over each funnel",
-     "note": "turntable turns 90 each way"
+     "value": "50 deg each way",
+     "need": "under 60 deg",
+     "note": "funnels moved to 50 deg because the MG996R only turns about 60 each way"
     },
     {
      "name": "Camera sees the whole can",
      "ok": true,
-     "value": "85% of the view used",
+     "value": "82% of the view used",
      "need": "under 100%",
-     "note": "222 mm from the X; a can fills about 69% of the picture height"
+     "note": "228 mm from the X; a can fills about 67% of the picture height"
     },
     {
      "name": "Lifts the can over the tummy box",
      "ok": true,
-     "value": "37 mm clear",
+     "value": "29 mm clear",
      "need": "10 mm",
-     "note": "tummy boxes 200 mm tall; column 18 in tall"
+     "note": "tummy boxes 150 mm tall; tower 22 in tall"
     },
     {
      "name": "Lift motor strong enough",
      "ok": true,
-     "value": "9x",
+     "value": "2.1x",
      "need": "2x",
-     "note": "carriage plus can 146 g on a 10 mm gear, FS90R"
+     "note": "204 g on a 7 mm spool; full lift about 22 s"
     },
     {
-     "name": "Claw hangs still",
+     "name": "Sleeve slides without jamming",
      "ok": true,
-     "value": "rigid carriage",
-     "need": "no swing",
-     "note": "rides on the column; two switches mark top and bottom"
+     "value": "120 mm sleeve",
+     "need": "115 mm",
+     "note": "rolls on 4 skate bearings; long enough even if it slid on plastic"
+    },
+    {
+     "name": "Holds still",
+     "ok": true,
+     "value": "stepper holds, rigid arm",
+     "need": "no sag, no swing",
+     "note": "stepper stays powered between moves"
+    },
+    {
+     "name": "Claw grips tight enough",
+     "ok": true,
+     "value": "holds 108 g",
+     "need": "5x the 15 g can",
+     "note": "MG90S squeezing through 100 mm fingers with rubber-band pads"
+    },
+    {
+     "name": "Every printed part fits the Ender",
+     "ok": true,
+     "value": "biggest is arm (boom) 166 mm",
+     "need": "220 x 220 x 250 mm",
+     "note": "about 282 g of PLA; the column is a store-bought aluminum tube"
+    },
+    {
+     "name": "Power plug big enough",
+     "ok": true,
+     "value": "1.5 A peak",
+     "need": "2.0 A (80% of 2.5 A)",
+     "note": "one motor moves at a time; 6 AA pack on the battery input as a backup"
     },
     {
      "name": "Nothing bumps into anything",
@@ -235,10 +263,10 @@
      "note": "leaves 12 in behind for the trifold board"
     }
    ],
-   "Hb": 200.0,
-   "lift": 225,
-   "zmax": 332,
-   "kb": 318
+   "Hb": 150.0,
+   "lift": 167,
+   "zmax": 274,
+   "kb": 345
   }
  ],
  "dims": {
@@ -298,14 +326,24 @@
    "note": "1/2 in plywood"
   },
   "pick_r": {
-   "mm": 150.0,
+   "mm": 170.0,
    "basis": "pick",
-   "note": "pickup X is 150 mm in front of the robot center"
+   "note": "pickup X is 170 mm in front of the robot center"
   },
   "bin_r": {
-   "mm": 150.0,
+   "mm": 170.0,
    "basis": "pick",
-   "note": "funnels 150 mm left and right of the robot center"
+   "note": "funnels 170 mm out from the robot center"
+  },
+  "bin_a": {
+   "mm": 50.0,
+   "basis": "pick",
+   "note": "funnels 50 deg left and right of the pickup X (MG996R only turns about 60 each way)"
+  },
+  "mg996_half": {
+   "mm": 60.0,
+   "basis": "ds",
+   "note": "TowerPro MG996R datasheet: about 120 deg total, 60 each way"
   },
   "husky_w": {
    "mm": 52.0,
@@ -567,14 +605,93 @@
    "note": "winch / pinion radius"
   },
   "col_top": {
-   "mm": 450.0,
+   "mm": 520.0,
    "basis": "pick",
-   "note": "lift column top"
+   "note": "top of the aluminum tube column above the table"
+  },
+  "tube": {
+   "mm": 25.4,
+   "basis": "ds",
+   "note": "1 in square aluminum tube, Everbilt 1/20 in wall (Home Depot 6616, 4 ft)"
+  },
+  "sleeve_l": {
+   "mm": 120.0,
+   "basis": "pick",
+   "note": "sliding sleeve length, rolls on 4 skate bearings"
+  },
+  "b608_d": {
+   "mm": 22.0,
+   "basis": "ds",
+   "note": "608 skate bearing outer diameter"
+  },
+  "b608_t": {
+   "mm": 7.0,
+   "basis": "ds",
+   "note": ""
+  },
+  "mu_pla_al": {
+   "mm": 0.3,
+   "basis": "est",
+   "note": "PLA sliding on aluminum, for the jam check"
+  },
+  "step_d": {
+   "mm": 28.0,
+   "basis": "ds",
+   "note": "28BYJ-48 body"
+  },
+  "step_t": {
+   "mm": 19.0,
+   "basis": "ds",
+   "note": ""
+  },
+  "step_ears": {
+   "mm": 42.0,
+   "basis": "ds",
+   "note": "mounting ears"
+  },
+  "step_kgcm": {
+   "mm": 0.3,
+   "basis": "ds",
+   "note": "28BYJ-48 pull-in torque at 5 V (300 gf-cm)"
+  },
+  "step_rpm": {
+   "mm": 15.0,
+   "basis": "est",
+   "note": "reliable speed at 5 V"
+  },
+  "step_spool_r": {
+   "mm": 7.0,
+   "basis": "pick",
+   "note": "string spool radius"
+  },
+  "uln_w": {
+   "mm": 35.0,
+   "basis": "ds",
+   "note": "ULN2003 driver board"
+  },
+  "uln_h": {
+   "mm": 32.0,
+   "basis": "ds",
+   "note": ""
+  },
+  "ender_bed": {
+   "mm": [
+    220.0,
+    220.0,
+    250.0
+   ],
+   "basis": "ds",
+   "note": "Ender 3 build volume"
+  },
+  "psu_a": {
+   "mm": 2.5,
+   "basis": "ds",
+   "note": "Adafruit 1995 power plug"
   },
   "body_h_tall": {
-   "mm": 200.0,
+   "mm": 150.0,
    "basis": "pick",
-   "note": "tummy bin box height for C"
+   "note": "tummy bin box height for C (one item at a time, emptied after each sort)"
   },
   "body_h_b": {
    "mm": 190.0,

@@ -32,12 +32,12 @@ const INFO = {
   },
   c: {
     name: 'C: Lift Tower',
-    how: 'A printed tower turns on a big motor. A sleeve rides up and down the tower on a gear, carrying a stiff arm with the claw on the end.',
+    how: 'An aluminum tube turns on a turntable. A sleeve rolls up and down it on skate bearings, lifted by a stepper motor on a string, carrying a stiff arm with long claw fingers.',
     moves: 'Turn, slide down, squeeze, slide up, turn, let go. Every move is straight and simple.',
-    buy: [['Servo driver board for micro:bit', 14.99], ['MG996R big motor (turns the tower)', 4.99], ['FS90R spinning motor (the lift gear)', 7.5], ['MG90S small motor (the claw)', 5], ['5 V 3 A power plug', 8], ['2 small limit switches', 2], ['HuskyLens AI camera', 34.9], ['micro:bit V2', 22.9]],
-    print: 'About 450 g: base, column with gear teeth, sleeve and arm, claw',
-    good: ['Passes every check', 'Stiff, does not swing, so 60 sorts in a row are most likely to go smoothly', 'Tall tummy boxes; easy moves for Addie to program'],
-    bad: ['Most printing and design work', 'The tallest robot, about 18 inches'],
+    buy: [['Servo driver board for micro:bit', 14.99], ['MG996R big servo (turns the tower)', 4.99], ['28BYJ-48 stepper and driver (the lift)', 10], ['MG90S small servo (the claw)', 4.95], ['5 V 2.5 A power plug', 8.25], ['HuskyLens AI camera', 34.9], ['micro:bit V2', 22.9]],
+    print: 'About 300 g: base, tube socket, top cap, sleeve, arm, claw, spool, funnels. The tower is a store-bought aluminum tube',
+    good: ['Passes every check after the red team rework', 'Stepper stops at exact heights and holds; nothing swings', 'Every printed part fits the Ender'],
+    bad: ['The tallest robot, about 22 inches', 'A full lift takes about 20 seconds', 'Tummy bins are short: take each item out after it is sorted'],
   },
 };
 
@@ -65,7 +65,8 @@ export default function DesignsPage() {
           <div className="text-naw-cyan text-xs font-semibold">What the CAD found</div>
           <p>The arm kit&apos;s stock claw opens only about 45 mm and a soda can is 66 mm wide, so every design gets printed wide fingers.</p>
           <p>A top-down claw cannot reach halfway down a standing can without its body hitting the can top, so B and C grab the can near the top, like an arcade claw, and go lower for a napkin. The camera decides what it is first, so the claw knows how low to go.</p>
-          <p>To carry a can over a tall tummy box, B and C need towers about 18 inches tall. The kit arm in A can only lift high enough for boxes about 6 inches tall.</p>
+          <p>The MG996R motor that turns the tower only goes about 60 degrees each way, so the funnels sit 50 degrees left and right of the X, not straight out to the sides.</p>
+          <p>Red team fixes for C (Nov 29): the tower is a 1 inch aluminum tube (the Ender cannot print 20 inches tall), a stepper motor on a string does the lifting so heights are exact, the sleeve is 120 mm long on skate bearings so it cannot jam, and there is a battery backup.</p>
         </div>
 
         <Section title="Compare">
