@@ -21,6 +21,8 @@
   .levels { display: grid; grid-template-columns: repeat(5, 58px); gap: 8px; margin: 14px 0 6px; }
   .lv { width: 58px; height: 56px; border-radius: 14px; border: none; font-family: inherit; font-weight: 800; font-size: 22px; color: #fff; background: linear-gradient(180deg, #5c6bc0, #303f9f); box-shadow: 0 4px 0 #1a237e; cursor: pointer; position: relative; padding-top: 4px; }
   .lv small { display: block; font-size: 11px; letter-spacing: -1px; margin-top: 2px; color: #ffd54f; }
+  .world { grid-column: 1 / -1; font-weight: 800; font-size: 15px; color: #ffd54f; margin-top: 8px; letter-spacing: 1px; }
+  .lv.new { background: linear-gradient(180deg, #ab47bc, #6a1b9a); box-shadow: 0 4px 0 #38006b; }
   .lv.locked { background: #2a2f4a; box-shadow: 0 4px 0 #161a2e; color: #6b7090; cursor: default; }
   .lv:active:not(.locked) { transform: translateY(3px); box-shadow: 0 1px 0 #1a237e; }
   .demo { width: 210px; height: 120px; margin: 4px auto 0; }
@@ -103,7 +105,10 @@ const BALL_SPEED = 380;
 const MAX_BALLS = 1400;
 const MAX_PARTICLES = 700;
 
-const EMPTY = 0, BRICK = 1, STEEL = 2, CAGE = 3, ORB = 4, HERO = 6;
+const EMPTY = 0, BRICK = 1, STEEL = 2, CAGE = 3, ORB = 4, HERO = 6, TNT = 7, TOUGH = 8, LOCK = 9, GATE = 10, PORTAL = 11;
+const ART = { '#': BRICK, 'T': TNT, 'X': TOUGH, 'S': STEEL, '_': EMPTY };
+const PORTAL_COLS = ['#40c4ff', '#ff9100', '#69f0ae', '#ff4081'];
+const NEW_WORLD_AT = 25;
 
 // ---------- themes ----------
 const THEMES = [
@@ -117,6 +122,11 @@ const THEMES = [
   { name: 'Neon',    bg: '#05020f', brick: ['#d03ad8', '#e04ee8', '#b52ebd'], edge: '#5d1466', steel: '#7ff6ff', ball: '#e0ffff', part: ['#18ffff', '#ff4dff', '#ffffff'] },
   { name: 'Jungle',  bg: '#031410', brick: ['#1f8f74', '#26a385', '#187a63'], edge: '#0b4537', steel: '#b5cfa8', ball: '#f1ffd6', part: ['#69f0ae', '#c6ff00', '#ffffff'] },
   { name: 'Sunset',  bg: '#1a0812', brick: ['#e0704a', '#ec8358', '#c95d3b'], edge: '#7a2c24', steel: '#f2c6b4', ball: '#fff3e0', part: ['#ffab91', '#ff80ab', '#ffe57f'] },
+  { name: 'Space',   bg: '#02030c', brick: ['#3f4a8a', '#4a56a0', '#353f78'], edge: '#1a2050', steel: '#aab4e8', ball: '#fffde0', part: ['#8c9eff', '#ffffff', '#ffe57f'] },
+  { name: 'Toxic',   bg: '#040d04', brick: ['#6aa81e', '#7cbf26', '#5a9018'], edge: '#2c4d08', steel: '#b9c2b0', ball: '#f4ffd0', part: ['#c6ff00', '#76ff03', '#ffffff'] },
+  { name: 'Gold',    bg: '#120c02', brick: ['#d4a017', '#e3b22b', '#bd8c0e'], edge: '#6b4a00', steel: '#e6dcc0', ball: '#ffffff', part: ['#ffe082', '#fff8e1', '#ffc107'] },
+  { name: 'Storm',   bg: '#05080f', brick: ['#4f6478', '#5b7289', '#435668'], edge: '#1f2b38', steel: '#cfd8dc', ball: '#fff59d', part: ['#fff176', '#80d8ff', '#ffffff'] },
+  { name: 'Royal',   bg: '#0d0416', brick: ['#8e3fc0', '#a04fd2', '#7a33a8'], edge: '#3f1560', steel: '#d6c7ea', ball: '#fff8e1', part: ['#ffd54f', '#ea80fc', '#ffffff'] },
 ];
 
 // ---------- levels ----------
@@ -250,12 +260,154 @@ const LEVELS = [
     gaps: [[9, 45, 6, 'h'], [45, 45, 6, 'h'], [20, 15, 6, 'h'], [34, 15, 6, 'h']],
     orbs: [[6, 56, 'burst'], [52, 56, 'burst'], [10, 30, 'split'], [46, 30, 'split'], [20, 32, 'split'], [38, 32, 'split'], [29, 19, 'bomb'], [8, 8, 'split'], [50, 8, 'split'], [4, 22, 'split'], [54, 22, 'split']],
     heroAt: [27, 3] },
+
+  // ===== NEW WORLD (26-40): TNT, portals, lasers, keys, blink gates, ice, picture levels, a boss =====
+  // extra keys: tnt/tough/steel/carve: [[c,r,w,h]] rects. locks: like gaps but a door only the key orb opens.
+  // gates: [c,r,len,dir,period,phase] blinking force fields. portals: [c1,r1,c2,r2] linked pair.
+  // fill:false = empty sky instead of bricks. art: pixel pictures (# brick, T tnt, X ice, S steel, _ empty).
+  // paint(set): free-form drawing. tip: banner hint.
+  { name: 'TNT Town', hero: '🐿️', theme: 0, tip: 'Red blocks go BOOM!', entrance: [25, 34],
+    chambers: [[18, 50, 24, 19]],
+    gaps: [[22, 49, 16, 'h']],
+    tnt: [[6, 40, 48, 2], [6, 10, 2, 30], [52, 10, 2, 30], [6, 8, 48, 2], [29, 10, 2, 8], [29, 28, 2, 12]],
+    orbs: [[14, 30, 'split'], [44, 30, 'split'], [14, 18, 'burst'], [44, 18, 'burst'], [29, 4, 'bomb'], [3, 58, 'split'], [55, 58, 'split']],
+    heroAt: [28, 21] },
+  { name: 'Double Double', hero: '🐇', theme: 1, tip: '×2 orbs double EVERY ball!', entrance: [27, 32],
+    chambers: [[27, 10, 6, 59]],
+    gaps: [[27, 9, 6, 'h'], [26, 12, 6, 'v'], [33, 12, 6, 'v']],
+    orbs: [[29, 60, 'double'], [29, 50, 'double'], [29, 40, 'double'], [29, 30, 'double'], [29, 22, 'double'], [12, 20, 'burst'], [46, 20, 'burst'], [12, 44, 'split'], [46, 44, 'split'], [29, 4, 'bomb'], [8, 60, 'split'], [50, 60, 'split']],
+    heroAt: [6, 5] },
+  { name: 'Upside Down', hero: '🦇', theme: 9, tip: 'Jump in the portal!', entrance: [27, 32], starter: false,
+    chambers: [[22, 58, 16, 11], [18, 4, 24, 10]],
+    gaps: [[20, 14, 20, 'h'], [17, 6, 6, 'v'], [42, 6, 6, 'v']],
+    portals: [[29, 62, 29, 8]],
+    orbs: [[29, 20, 'split'], [14, 26, 'burst'], [44, 26, 'burst'], [29, 34, 'double'], [8, 44, 'split'], [50, 44, 'split'], [29, 48, 'bomb'], [6, 10, 'split'], [52, 10, 'split'], [6, 62, 'burst'], [52, 62, 'burst'], [24, 7, 'split']],
+    heroAt: [28, 40] },
+  { name: 'Laser Lab', hero: '🐭', theme: 7, tip: '⚡ zaps a whole row and column!', entrance: [26, 33],
+    chambers: [[22, 56, 16, 13]],
+    gaps: [[24, 55, 12, 'h']],
+    tough: [[4, 30, 52, 2], [4, 14, 52, 2]],
+    orbs: [[29, 46, 'zap'], [10, 38, 'zap'], [48, 38, 'zap'], [20, 22, 'zap'], [38, 22, 'zap'], [8, 6, 'zap'], [50, 6, 'zap'], [29, 36, 'split'], [29, 8, 'burst'], [4, 50, 'split'], [54, 50, 'split']],
+    heroAt: [28, 18] },
+  { name: 'Lock & Key', hero: '🐶', theme: 2, tip: 'Find the 🔑 to open the vault!', entrance: [26, 33],
+    chambers: [[12, 54, 36, 15], [14, 12, 32, 26]],
+    gaps: [[14, 53, 8, 'h'], [38, 53, 8, 'h']],
+    locks: [[26, 38, 8, 'h']],
+    tnt: [[16, 14, 28, 4]],
+    orbs: [[4, 30, 'key'], [29, 46, 'split'], [52, 30, 'burst'], [20, 30, 'burst'], [38, 30, 'double'], [29, 24, 'burst'], [6, 6, 'split'], [52, 6, 'split'], [52, 48, 'split'], [5, 48, 'bomb']],
+    heroAt: [28, 30] },
+  { name: 'Space Invader', hero: '👾', theme: 10, tip: 'Smash the invader!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    art: [{ x: 8, y: 12, s: 4, rows: [
+      '..#.....#..',
+      '...#...#...',
+      '..#######..',
+      '.##_###_##.',
+      '###########',
+      '#.#######.#',
+      '#.#.....#.#',
+      '...##.##...'] }],
+    tough: [[8, 52, 8, 4], [26, 52, 8, 4], [44, 52, 8, 4]],
+    orbs: [[21, 25, 'burst'], [37, 25, 'burst'], [29, 30, 'bomb'], [14, 5, 'double'], [44, 5, 'split'], [4, 30, 'split'], [54, 30, 'split'], [29, 46, 'split']],
+    heroAt: [28, 2] },
+  { name: 'Blink Gates', hero: '🦎', theme: 11, tip: 'Yellow gates blink on and off!', entrance: [27, 32],
+    chambers: [[26, 24, 8, 45], [8, 44, 18, 8], [34, 30, 18, 8]],
+    gates: [[26, 58, 8, 'h', 3, 0], [25, 44, 8, 'v', 4, 0], [34, 30, 8, 'v', 4, 2], [26, 40, 8, 'h', 3, 1.5]],
+    gaps: [[10, 43, 8, 'h'], [10, 52, 8, 'h'], [42, 29, 8, 'h'], [42, 38, 8, 'h'], [27, 23, 6, 'h']],
+    orbs: [[14, 47, 'burst'], [44, 33, 'burst'], [29, 34, 'double'], [8, 20, 'split'], [50, 16, 'split'], [14, 60, 'split'], [46, 56, 'zap'], [10, 6, 'bomb'], [48, 6, 'split'], [50, 48, 'split'], [6, 34, 'split']],
+    heroAt: [28, 10] },
+  { name: 'Fuse Spiral', hero: '🐍', theme: 6, tip: 'Light the fuse!', entrance: [27, 32],
+    chambers: [[22, 60, 16, 9]],
+    gaps: [[24, 59, 12, 'h']],
+    tnt: [[29, 54, 2, 5], [6, 6, 48, 2], [52, 6, 2, 50], [14, 54, 40, 2], [14, 16, 2, 40], [14, 16, 30, 2], [42, 16, 2, 30], [24, 44, 20, 2], [24, 26, 2, 20], [24, 26, 10, 2]],
+    orbs: [[8, 30, 'split'], [20, 36, 'burst'], [36, 38, 'split'], [48, 30, 'burst'], [29, 10, 'double'], [4, 62, 'split'], [54, 62, 'split'], [29, 21, 'bomb']],
+    heroAt: [30, 32] },
+  { name: 'Frozen Treasure', hero: '🦭', theme: 5, tip: 'Ice blocks take 2 hits!', entrance: [25, 34],
+    chambers: [[18, 56, 24, 13]],
+    gaps: [[22, 55, 16, 'h']],
+    tough: [[5, 6, 8, 8], [19, 6, 8, 8], [33, 6, 8, 8], [47, 6, 8, 8], [5, 22, 8, 8], [19, 22, 8, 8], [33, 22, 8, 8], [47, 22, 8, 8], [5, 38, 8, 8], [47, 38, 8, 8], [24, 38, 12, 10]],
+    orbs: [[8, 9, 'burst'], [22, 9, 'double'], [36, 9, 'zap'], [50, 9, 'burst'], [8, 25, 'split'], [22, 25, 'bomb'], [36, 25, 'bomb'], [50, 25, 'split'], [8, 41, 'zap'], [50, 41, 'double'], [29, 51, 'split']],
+    heroAt: [28, 41] },
+  { name: 'Wormholes', hero: '👽', theme: 4, tip: 'Each portal leads to a new room!', entrance: [10, 17],
+    chambers: [[8, 62, 12, 7]],
+    gaps: [[9, 61, 10, 'h']],
+    steel: [[29, 1, 2, 68], [1, 34, 58, 2]],
+    portals: [[4, 38, 4, 30], [25, 4, 33, 4], [54, 30, 54, 38]],
+    orbs: [[14, 48, 'burst'], [22, 42, 'split'], [14, 20, 'burst'], [8, 8, 'split'], [20, 12, 'double'], [44, 20, 'burst'], [38, 12, 'split'], [50, 8, 'split'], [44, 44, 'burst'], [36, 60, 'split'], [52, 62, 'bomb'], [22, 26, 'split']],
+    heroAt: [40, 52] },
+  { name: 'Big Heart', hero: '🐰', theme: 1, tip: 'Break the giant heart!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    art: [{ x: 4, y: 8, s: 4, rows: [
+      '..###...###..',
+      '.#####.#####.',
+      '#############',
+      '#############',
+      '#############',
+      '.###########.',
+      '..#########..',
+      '...#######...',
+      '....#####....',
+      '.....###.....',
+      '......#......'] }],
+    tnt: [[12, 16, 4, 4], [44, 16, 4, 4], [28, 40, 4, 4]],
+    orbs: [[29, 34, 'double'], [16, 26, 'burst'], [42, 26, 'burst'], [29, 47, 'split'], [8, 58, 'split'], [50, 58, 'split'], [29, 4, 'zap']],
+    heroAt: [28, 22] },
+  { name: 'Pachinko', hero: '🐷', theme: 9, tip: 'Ping! Pong! Bounce off the pegs!', entrance: [22, 37],
+    chambers: [[4, 62, 52, 7]],
+    gaps: [[6, 61, 48, 'h']],
+    paint(set) { for (let j = 0; j < 9; j++) for (let c = (j % 2 ? 8 : 5); c < 56; c += 6) { set(c, 8 + j * 6, STEEL); set(c + 1, 8 + j * 6, STEEL); } },
+    orbs: [[10, 10, 'split'], [48, 10, 'split'], [29, 16, 'double'], [18, 28, 'burst'], [40, 28, 'burst'], [29, 40, 'bomb'], [8, 46, 'split'], [50, 46, 'zap'], [29, 52, 'burst']],
+    heroAt: [28, 2] },
+  { name: 'Bullseye', hero: '🦚', theme: 8, tip: 'Find the way into the rings!', entrance: [27, 32],
+    chambers: [[20, 62, 20, 7]],
+    gaps: [[22, 61, 16, 'h']],
+    paint(set) {
+      for (let r = 1; r < 61; r++) for (let c = 1; c < 59; c++) {
+        const dx = c - 29.5, dy = r - 31.5, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+        if (d >= 25 && d < 27) { if (Math.abs(a - Math.PI / 2) > 0.42) set(c, r, STEEL); }
+        else if (d >= 17 && d < 19) { if (Math.abs(a + Math.PI / 2) > 0.55) set(c, r, STEEL); }
+        else if (d >= 10 && d < 12) set(c, r, TNT);
+      }
+    },
+    orbs: [[29, 52, 'split'], [8, 31, 'burst'], [50, 31, 'burst'], [29, 9, 'double'], [29, 45, 'split'], [15, 31, 'split'], [43, 31, 'split'], [4, 4, 'zap'], [54, 4, 'bomb'], [3, 56, 'split'], [55, 56, 'split']],
+    heroAt: [28, 30] },
+  { name: 'Robot Factory', hero: '🐱', theme: 13, tip: 'Gates, portals and TNT!', entrance: [6, 13],
+    chambers: [[4, 58, 52, 11], [4, 38, 52, 8], [4, 18, 52, 8]],
+    gates: [[44, 57, 8, 'h', 3, 0], [8, 37, 8, 'h', 3, 1.5]],
+    portals: [[50, 41, 8, 21]],
+    gaps: [[14, 57, 6, 'h'], [26, 46, 8, 'h'], [26, 26, 8, 'h'], [20, 17, 8, 'h'], [36, 17, 8, 'h']],
+    tnt: [[20, 40, 4, 4], [36, 40, 4, 4], [20, 20, 4, 4], [28, 20, 4, 4], [36, 20, 4, 4]],
+    tough: [[4, 10, 52, 2]],
+    orbs: [[29, 50, 'burst'], [10, 52, 'split'], [48, 52, 'split'], [29, 30, 'double'], [14, 31, 'zap'], [44, 31, 'split'], [10, 5, 'bomb'], [48, 5, 'burst'], [29, 13, 'split'], [29, 41, 'split']],
+    heroAt: [28, 3] },
+  { name: 'King Blockhead', hero: '🦕', theme: 14, tip: 'BOSS! Blow up his TNT teeth!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    art: [{ x: 6, y: 9, s: 3, rows: [
+      '..XXXXXXXXXXXX..',
+      '.X############X.',
+      'X#SSSS####SSSS#X',
+      'X#____####____#X',
+      'X#____####____#X',
+      'X##############X',
+      'X######XX######X',
+      'X######XX######X',
+      'X##############X',
+      'X#STTTTTTTTTTS#X',
+      'X#STTTTTTTTTTS#X',
+      'X##SSSSSSSSSS##X',
+      '.X############X.',
+      '..XXXXXXXXXXXX..'] }],
+    orbs: [[17, 20, 'double'], [41, 20, 'double'], [3, 4, 'split'], [55, 4, 'split'], [2, 30, 'burst'], [56, 30, 'burst'], [2, 56, 'zap'], [14, 58, 'split'], [44, 58, 'split']],
+    heroAt: [28, 2] },
 ];
 
 const ORB_STYLE = {
   split: { col: '#5fd36a', ring: '#c8ffcf', icon: '+4' },
   burst: { col: '#29c6e0', ring: '#d6fbff', icon: '✸' },
   bomb:  { col: '#ff5c8a', ring: '#ffd0de', icon: '💥' },
+  zap:    { col: '#ffd600', ring: '#fffbd0', icon: '⚡' },
+  double: { col: '#ff9100', ring: '#ffe6bf', icon: '×2' },
+  key:    { col: '#ffc400', ring: '#ffffff', icon: '🔑' },
 };
 const CAPSULES = [
   { id: 'x2',   label: '×2',  col: '#ffd54f', w: 30 },
@@ -313,7 +465,7 @@ function noise(dur, vol, filterFreq) {
   src.connect(f); f.connect(g); g.connect(master);
   src.start(t);
 }
-let lastTick = 0, tickStep = 0, tickHeat = 0;
+let lastTick = 0, tickStep = 0, tickHeat = 0, lastBoom = 0, lastTough = 0;
 const SFX = {
   brick() {
     if (!audioCtx) return;
@@ -340,6 +492,11 @@ const SFX = {
     mel.forEach((s, i) => tone(262 * Math.pow(2, s / 12), 0.22, 'triangle', 0.12, null, i * 0.11));
   },
   star(i) { tone(880 * Math.pow(2, i * 4 / 12), 0.3, 'sine', 0.2); },
+  tnt() { const now = performance.now(); if (now - lastBoom < 70) return; lastBoom = now; tone(90 + Math.random() * 50, 0.28, 'sawtooth', 0.22, 30); noise(0.25, 0.3, 1100); },
+  warp() { tone(900, 0.14, 'sine', 0.12, 280); },
+  zap() { tone(1500, 0.3, 'sawtooth', 0.16, 160); noise(0.22, 0.2, 6000); },
+  tough() { const now = performance.now(); if (now - lastTough < 45) return; lastTough = now; tone(1200 + Math.random() * 300, 0.05, 'triangle', 0.07); },
+  unlock() { [0, 5, 7, 12, 17].forEach((s, i) => tone(440 * Math.pow(2, s / 12), 0.2, 'square', 0.1, null, i * 0.07)); noise(0.3, 0.15, 2500); },
 };
 
 // ============================================================
@@ -402,6 +559,12 @@ const MILESTONES = [25, 100, 250, 500, 1000];
 let banner = null;         // {text, t}
 
 const idx = (c, r) => r * COLS + c;
+let lit = null;            // Uint8Array: TNT cells already burning
+let tntQueue = [];         // {c,r,t} fuses counting down
+let gates = [];            // {cells,period,phase,on}
+let portals = [];          // {c,r,x,y,mate,col,spin,flash}
+let beams = [];            // {x,y,life} laser cross flashes
+let fireOn = false;
 
 // ============================================================
 //  LEVEL BUILD
@@ -412,10 +575,17 @@ function buildLevel(n) {
   grid = new Uint8Array(COLS * ROWS);
   shade = new Uint8Array(COLS * ROWS);
   orbAt = new Int16Array(COLS * ROWS).fill(-1);
+  lit = new Uint8Array(COLS * ROWS);
+  tntQueue = []; gates = []; portals = []; beams = [];
+  const inside = (x, y) => x > 0 && x < COLS - 1 && y > 0 && y < ROWS - 1;
+  const set = (c, r, t) => { if (inside(c, r)) grid[idx(c, r)] = t; };
+  const rect = (list, t) => { if (list) for (const [c, r, w, h] of list) for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++) set(x, y, t); };
+  const line = (c, r, len, dir, fn) => { for (let k = 0; k < len; k++) { const x = dir === 'h' ? c + k : c, y = dir === 'h' ? r : r + k; if (inside(x, y)) fn(x, y, k); } };
   const chamber = new Uint8Array(COLS * ROWS);
   for (const [c, r, w, h] of L.chambers)
     for (let y = r; y < r + h; y++) for (let x = c; x < c + w; x++)
-      if (x > 0 && x < COLS - 1 && y > 0 && y < ROWS - 1) chamber[idx(x, y)] = 1;
+      if (inside(x, y)) chamber[idx(x, y)] = 1;
+  const base = L.fill === false ? EMPTY : BRICK;
 
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
     const i = idx(c, r);
@@ -427,14 +597,31 @@ function buildLevel(n) {
       const x = c + dx, y = r + dy;
       if (x >= 0 && x < COLS && y >= 0 && y < ROWS && chamber[idx(x, y)]) { near = true; break; }
     }
-    grid[i] = near ? STEEL : BRICK;
+    grid[i] = near ? STEEL : base;
   }
   for (let c = L.entrance[0]; c <= L.entrance[1]; c++) grid[idx(c, ROWS - 1)] = EMPTY;
-  for (const [c, r, len, dir] of L.gaps)
-    for (let k = 0; k < len; k++) {
-      const x = dir === 'h' ? c + k : c, y = dir === 'h' ? r : r + k;
-      if (k % 2 === 0 && x > 0 && x < COLS - 1 && y > 0 && y < ROWS - 1) grid[idx(x, y)] = BRICK;
-    }
+
+  // pixel-art pictures, extra blocks, free-form painting
+  if (L.art) for (const A of L.art) {
+    const sc = A.s || 1;
+    A.rows.forEach((row, ry) => {
+      for (let rx = 0; rx < row.length; rx++) {
+        const t = ART[row[rx]];
+        if (t === undefined) continue;
+        for (let dy = 0; dy < sc; dy++) for (let dx = 0; dx < sc; dx++) set(A.x + rx * sc + dx, A.y + ry * sc + dy, t);
+      }
+    });
+  }
+  rect(L.steel, STEEL); rect(L.carve, EMPTY); rect(L.tough, TOUGH); rect(L.tnt, TNT);
+  if (L.paint) L.paint(set);
+
+  for (const [c, r, len, dir] of L.gaps) line(c, r, len, dir, (x, y, k) => { if (k % 2 === 0) grid[idx(x, y)] = BRICK; });
+  if (L.locks) for (const [c, r, len, dir] of L.locks) line(c, r, len, dir, (x, y) => { grid[idx(x, y)] = LOCK; });
+  if (L.gates) for (const [c, r, len, dir, period, phase] of L.gates) {
+    const cells = [];
+    line(c, r, len, dir, (x, y) => { grid[idx(x, y)] = EMPTY; cells.push(idx(x, y)); });
+    gates.push({ cells, period, phase: phase || 0, on: false });
+  }
 
   orbs = [];
   for (const [c, r, type] of L.orbs) {
@@ -443,7 +630,7 @@ function buildLevel(n) {
     for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { grid[idx(c + dx, r + dy)] = ORB; orbAt[idx(c + dx, r + dy)] = oi; }
   }
   // starter orb floating inside the first chamber: the first reward comes fast
-  {
+  if (L.chambers.length && L.starter !== false) {
     const [c0, r0, w0] = L.chambers[0];
     const sc = c0 + Math.floor(w0 / 2) - 1, sr = r0 + (w0 <= 6 ? 6 : 3);
     let ok = true;
@@ -454,6 +641,21 @@ function buildLevel(n) {
       for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) { grid[idx(sc + dx, sr + dy)] = ORB; orbAt[idx(sc + dx, sr + dy)] = oi; }
     }
   }
+  // portals: 2x2 swirl with a clear ring around it so balls always pop out into open space
+  if (L.portals) L.portals.forEach(([c1, r1, c2, r2], pi) => {
+    const col = PORTAL_COLS[pi % PORTAL_COLS.length];
+    [[c1, r1], [c2, r2]].forEach(([c, r], k) => {
+      const me = portals.length;
+      portals.push({ c, r, x: (c + 1) * CELL, y: (r + 1) * CELL, mate: k === 0 ? me + 1 : me - 1, col, spin: Math.random() * 6, flash: 0 });
+      for (let dy = -1; dy <= 2; dy++) for (let dx = -1; dx <= 2; dx++) {
+        const x = c + dx, y = r + dy;
+        if (!inside(x, y)) continue;
+        const i = idx(x, y);
+        if (dx >= 0 && dx <= 1 && dy >= 0 && dy <= 1) { grid[i] = PORTAL; orbAt[i] = me; }
+        else if (grid[i] !== ORB) grid[i] = EMPTY;
+      }
+    });
+  });
   const [hc, hr] = L.heroAt;
   hero = { c: hc, r: hr, x: (hc + 2) * CELL, y: (hr + 2) * CELL, emoji: L.hero, freed: false, flyT: 0 };
   for (let dy = -1; dy <= 4; dy++) for (let dx = -1; dx <= 4; dx++) {
@@ -462,9 +664,18 @@ function buildLevel(n) {
     grid[idx(x, y)] = (dx >= 0 && dx <= 3 && dy >= 0 && dy <= 3) ? HERO : CAGE;
   }
   totalBricks = 0; cageLeft = 0;
-  for (let i = 0; i < grid.length; i++) { if (grid[i] === BRICK || grid[i] === CAGE) totalBricks++; if (grid[i] === CAGE) cageLeft++; }
+  for (let i = 0; i < grid.length; i++) { const t = grid[i]; if (t === BRICK || t === CAGE || t === TOUGH || t === TNT) totalBricks++; if (t === CAGE) cageLeft++; }
   bricksLeft = totalBricks;
+  tickGates(0);
   redrawBricks();
+}
+function tickGates(t) {
+  for (const g of gates) {
+    const on = ((t + g.phase) % g.period) < g.period * 0.5;
+    if (on === g.on) continue;
+    g.on = on;
+    for (const i of g.cells) if (grid[i] === EMPTY || grid[i] === GATE) { grid[i] = on ? GATE : EMPTY; drawCell(i % COLS, (i / COLS) | 0); }
+  }
 }
 
 function cellRect(c, r) {
@@ -489,12 +700,27 @@ function drawCell(c, r) {
     bctx.fillStyle = (c + r) % 2 ? '#ffca28' : '#ffb300'; bctx.fillRect(x + g, y + g, w - g, h - g);
   } else if (t === HERO) {
     bctx.fillStyle = '#1b1240'; bctx.fillRect(x, y, w, h);
+  } else if (t === TNT) {
+    bctx.fillStyle = '#6a0010'; bctx.fillRect(x, y, w, h);
+    bctx.fillStyle = '#ff1f4b'; bctx.fillRect(x + g, y + g, w - g, h - g);
+    bctx.fillStyle = '#ffe14d'; bctx.fillRect(x + Math.round(w * 0.36), y + Math.round(h * 0.36), Math.max(1, Math.round(w * 0.34)), Math.max(1, Math.round(h * 0.34)));
+  } else if (t === TOUGH) {
+    bctx.fillStyle = '#f4fcff'; bctx.fillRect(x, y, w, h);
+    bctx.fillStyle = theme.edge; bctx.fillRect(x + g * 2, y + g * 2, w - g * 4, h - g * 4);
+    bctx.fillStyle = 'rgba(255,255,255,0.55)'; bctx.fillRect(x + g * 2, y + g * 2, w - g * 4, g);
+  } else if (t === LOCK) {
+    bctx.fillStyle = '#3e0a0a'; bctx.fillRect(x, y, w, h);
+    bctx.fillStyle = '#c62828'; bctx.fillRect(x + g, y + g, w - g * 2, h - g * 2);
+    bctx.fillStyle = '#ffd54f'; bctx.fillRect(x + Math.round(w * 0.36), y + Math.round(h * 0.3), Math.max(1, Math.round(w * 0.3)), Math.max(1, Math.round(h * 0.45)));
+  } else if (t === GATE) {
+    bctx.fillStyle = 'rgba(255,234,0,0.55)'; bctx.fillRect(x, y, w, h);
+    bctx.fillStyle = '#fffde7'; bctx.fillRect(x + Math.round(w * 0.3), y + Math.round(h * 0.3), Math.round(w * 0.4), Math.round(h * 0.4));
   }
 }
 function redrawBricks() {
   bctx.setTransform(1, 0, 0, 1, 0, 0);
   bctx.clearRect(0, 0, brickCanvas.width, brickCanvas.height);
-  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[idx(c, r)] !== EMPTY && grid[idx(c, r)] !== ORB) drawCell(c, r);
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (grid[idx(c, r)] !== EMPTY && grid[idx(c, r)] !== ORB && grid[idx(c, r)] !== PORTAL) drawCell(c, r);
 }
 
 // ============================================================
@@ -511,7 +737,7 @@ function startLevel(n) {
   addStuckBall();
   state = 'play';
   showScreen(null);
-  banner = { text: 'Level ' + (n + 1) + ': ' + LEVELS[n].name, sub: 'Free ' + LEVELS[n].hero + ' !', t: 2.4 };
+  banner = { text: 'Level ' + (n + 1) + ': ' + LEVELS[n].name, sub: LEVELS[n].tip || ('Free ' + LEVELS[n].hero + ' !'), t: LEVELS[n].tip ? 3.2 : 2.4 };
   document.getElementById('pauseBtn').style.display = 'block';
   document.getElementById('muteBtn').style.display = 'block';
 }
@@ -542,7 +768,8 @@ function spawnBall(x, y, ang) {
 // ---------- cell hits ----------
 function breakCell(c, r, quiet) {
   const i = idx(c, r), t = grid[i];
-  if (t !== BRICK && t !== CAGE) return;
+  if (t === TNT) { lightTnt(c, r, 0.09 + Math.random() * 0.07); return; }
+  if (t !== BRICK && t !== CAGE && t !== TOUGH) return;
   grid[i] = EMPTY;
   const [x, y, w, h] = cellRect(c, r);
   bctx.clearRect(x, y, w, h);
@@ -550,7 +777,7 @@ function breakCell(c, r, quiet) {
   const px = c * CELL + 4, py = r * CELL + 4;
   if (particles.length < MAX_PARTICLES) {
     const n = particles.length > 400 ? 1 : 3;
-    const colr = t === CAGE ? '#ffd54f' : theme.brick[shade[i]];
+    const colr = t === CAGE ? '#ffd54f' : t === TOUGH ? '#f4fcff' : theme.brick[shade[i]];
     for (let k = 0; k < n; k++) particles.push({ x: px, y: py, vx: (Math.random() - 0.5) * 160, vy: (Math.random() - 0.7) * 160, life: 0.5 + Math.random() * 0.3, max: 0.8, col: k === 0 ? colr : theme.part[(Math.random() * 3) | 0], s: 2 + Math.random() * 2 });
   }
   if (!quiet) SFX.brick();
@@ -588,6 +815,33 @@ function popOrb(oi) {
     let n = 0; for (let k = 0; k < 14; k++) if (spawnBall(o.x, o.y, (k / 14) * Math.PI * 2 + 0.17)) n++;
     float(o.x, o.y - 8, '+' + n + ' BURST!', '#d6fbff');
     SFX.orb(); shake(7, 0.22);
+  } else if (o.type === 'zap') {
+    for (let k = 0; k < 2; k++) {
+      for (let c = 1; c < COLS - 1; c++) breakCell(c, o.r + k, true);
+      for (let r = 1; r < ROWS - 1; r++) breakCell(o.c + k, r, true);
+    }
+    beams.push({ x: o.x, y: o.y, life: 0.4 });
+    for (let k = 0; k < 4; k++) spawnBall(o.x, o.y);
+    float(o.x, o.y - 8, 'ZAP!', '#fffbd0', 22);
+    SFX.zap(); shake(9, 0.3); flashT = 0.08;
+  } else if (o.type === 'double') {
+    let n = 0; const cur = balls.length;
+    for (let k = 0; k < cur; k++) {
+      const b = balls[k]; if (b.stuck) continue;
+      if (spawnBall(b.x, b.y, Math.atan2(b.vy, b.vx) + (Math.random() < 0.5 ? 0.45 : -0.45))) n++; else break;
+    }
+    float(o.x, o.y - 8, 'DOUBLE! +' + n, '#ffe6bf', 20);
+    SFX.orb(); SFX.multiply(); shake(6, 0.2);
+  } else if (o.type === 'key') {
+    for (let i = 0; i < grid.length; i++) if (grid[i] === LOCK) {
+      grid[i] = EMPTY;
+      const c = i % COLS, r = (i / COLS) | 0, [x, y, w, h] = cellRect(c, r);
+      bctx.clearRect(x, y, w, h);
+      burstParticles(c * CELL + 4, r * CELL + 4, 5, ['#ffd54f', '#ff8a65', '#ffffff'], 220);
+    }
+    for (let k = 0; k < 4; k++) spawnBall(o.x, o.y);
+    banner = { text: '🔑 UNLOCKED!', sub: 'The door is open!', t: 2.0 };
+    SFX.unlock(); shake(8, 0.3);
   } else {
     const R = 7;
     for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
@@ -638,6 +892,54 @@ function applyCapsule(cp) {
   burstParticles(cp.x, cp.y, 14, [cp.def.col, '#ffffff'], 200);
 }
 
+// ---------- TNT, portals, ball-vs-cell ----------
+function lightTnt(c, r, delay) {
+  const i = idx(c, r);
+  if (lit[i] || grid[i] !== TNT) return;
+  lit[i] = 1; tntQueue.push({ c, r, t: delay });
+}
+function explodeTnt(c, r, direct) {
+  const i = idx(c, r);
+  if (grid[i] !== TNT) return;
+  grid[i] = EMPTY; lit[i] = 1;
+  const [x, y, w, h] = cellRect(c, r);
+  bctx.clearRect(x, y, w, h);
+  bricksLeft--; broken++; score += 30;
+  const R = 3;
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+    if (dx * dx + dy * dy > R * R + 1) continue;
+    const cc = c + dx, rr = r + dy;
+    if (cc > 0 && cc < COLS - 1 && rr > 0 && rr < ROWS - 1) breakCell(cc, rr, true);
+  }
+  const px = c * CELL + 4, py = r * CELL + 4;
+  if (Math.random() < (direct ? 0.3 : 0.05)) spawnBall(px, py);
+  if (rings.length < 30) rings.push({ x: px, y: py, r: 3, max: 30, col: '#ffab40', life: 0.35 });
+  burstParticles(px, py, 6, ['#ff5252', '#ffab40', '#fff176'], 240);
+  SFX.tnt(); shake(5, 0.15);
+}
+function warp(b, pi) {
+  const p = portals[pi], m = portals[p.mate];
+  const sp = Math.hypot(b.vx, b.vy) || 1;
+  b.x = m.x + b.vx / sp * 14; b.y = m.y + b.vy / sp * 14;
+  p.flash = 1; m.flash = 1;
+  if (balls.length < 30) SFX.warp();
+}
+// returns 0 = fly through, 1 = bounce (hard), 2 = teleported, 3 = bounce + wobble
+function hitCell(b, ci) {
+  const t = grid[ci];
+  if (t === ORB) { popOrb(orbAt[ci]); return 0; }
+  if (t === BRICK || t === CAGE) { breakCell(ci % COLS, (ci / COLS) | 0); return fireOn ? 0 : 3; }
+  if (t === PORTAL) { warp(b, orbAt[ci]); return 2; }
+  if (t === TNT) { explodeTnt(ci % COLS, (ci / COLS) | 0, true); return fireOn ? 0 : 3; }
+  if (t === TOUGH) {
+    if (fireOn) { breakCell(ci % COLS, (ci / COLS) | 0); return 0; }
+    grid[ci] = BRICK; drawCell(ci % COLS, (ci / COLS) | 0); SFX.tough();
+    if (particles.length < 300) particles.push({ x: (ci % COLS) * CELL + 4, y: ((ci / COLS) | 0) * CELL + 4, vx: (Math.random() - 0.5) * 120, vy: -Math.random() * 120, life: 0.4, max: 0.5, col: '#f4fcff', s: 2.5 });
+    return 3;
+  }
+  return 1;
+}
+
 // ---------- effects ----------
 function burstParticles(x, y, n, cols, spd) {
   for (let k = 0; k < n && particles.length < MAX_PARTICLES; k++) {
@@ -674,6 +976,9 @@ function update(dt) {
 
   // balls
   const fire = fireT > 0;
+  fireOn = fire;
+  if (gates.length) tickGates(levelTime);
+  for (let i = tntQueue.length - 1; i >= 0; i--) { const q = tntQueue[i]; q.t -= dt; if (q.t <= 0) { tntQueue.splice(i, 1); explodeTnt(q.c, q.r); } }
   const pl = paddleX - paddleW / 2, pr = paddleX + paddleW / 2;
   let wrote = 0;
   let steelSound = false;
@@ -691,13 +996,10 @@ function update(dt) {
       if (ex < 0 || ex >= LW) { b.vx = -b.vx; nx = b.x; }
       else if (b.y < FIELD_H) {
         const ci = solidAt(ex, b.y);
-        if (ci >= 0) {
-          const t = grid[ci];
-          if (t === ORB) popOrb(orbAt[ci]);
-          else if (t !== EMPTY) {
-            if (t === BRICK || t === CAGE) { breakCell(ci % COLS, (ci / COLS) | 0); if (!fire) { b.vx = -b.vx; nx = b.x; jitter(b); } }
-            else { b.vx = -b.vx; nx = b.x; steelSound = true; }
-          }
+        if (ci >= 0 && grid[ci] !== EMPTY) {
+          const h = hitCell(b, ci);
+          if (h === 2) nx = b.x;
+          else if (h) { b.vx = -b.vx; nx = b.x; if (h === 3) jitter(b); else steelSound = true; }
         }
       }
       b.x = nx;
@@ -707,13 +1009,10 @@ function update(dt) {
       if (ey < 0) { b.vy = Math.abs(b.vy); ny = b.y; }
       else if (ey < FIELD_H) {
         const ci = solidAt(b.x, ey);
-        if (ci >= 0) {
-          const t = grid[ci];
-          if (t === ORB) popOrb(orbAt[ci]);
-          else if (t !== EMPTY) {
-            if (t === BRICK || t === CAGE) { breakCell(ci % COLS, (ci / COLS) | 0); if (!fire) { b.vy = -b.vy; ny = b.y; jitter(b); } }
-            else { b.vy = -b.vy; ny = b.y; steelSound = true; if (Math.random() < 0.15) b.vx += (Math.random() - 0.5) * 40; }
-          }
+        if (ci >= 0 && grid[ci] !== EMPTY) {
+          const h = hitCell(b, ci);
+          if (h === 2) ny = b.y;
+          else if (h) { b.vy = -b.vy; ny = b.y; if (h === 3) jitter(b); else { steelSound = true; if (Math.random() < 0.15) b.vx += (Math.random() - 0.5) * 40; } }
         }
       }
       // paddle
@@ -785,11 +1084,11 @@ function doSweep(dt) {
   let n = 0;
   while (sweepAcc >= 1 && sweepRow >= 0) {
     sweepAcc -= 1;
-    for (let c = 0; c < COLS; c++) { const t = grid[idx(c, sweepRow)]; if (t === BRICK || t === CAGE) { breakCell(c, sweepRow, true); n++; } }
+    for (let c = 0; c < COLS; c++) { const t = grid[idx(c, sweepRow)]; if (t === BRICK || t === CAGE || t === TOUGH) { breakCell(c, sweepRow, true); n++; } else if (t === TNT) { explodeTnt(c, sweepRow); n++; } }
     sweepRow--;
   }
   if (n) SFX.brick();
-  if (sweepRow < 0 && particles.length < 60) finishLevel();
+  if (sweepRow < 0 && particles.length < 60 && !tntQueue.length) finishLevel();
 }
 function finishLevel() {
   if (state === 'clear') return;
@@ -823,6 +1122,8 @@ function updateFx(dt) {
   for (let i = floaters.length - 1; i >= 0; i--) { const f = floaters[i]; f.life -= dt; f.y -= 40 * dt; if (f.life <= 0) floaters.splice(i, 1); }
   for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.life -= dt; r.r += (r.max - r.r) * Math.min(1, dt * 9); if (r.life <= 0) rings.splice(i, 1); }
   for (const o of orbs) o.pulse += dt * 4;
+  for (let i = beams.length - 1; i >= 0; i--) { beams[i].life -= dt; if (beams[i].life <= 0) beams.splice(i, 1); }
+  for (const p of portals) p.flash = Math.max(0, p.flash - dt * 4);
   if (hero && hero.flyT > 0) hero.flyT += dt;
   if (banner) { banner.t -= dt; if (banner.t <= 0) banner = null; }
   shakeT = Math.max(0, shakeT - dt); if (shakeT <= 0) shakeMag = 0;
@@ -861,6 +1162,17 @@ function render() {
     ctx.fillText(st.icon, o.x, o.y + 0.5);
   }
 
+  // portals
+  for (const p of portals) {
+    const t = performance.now() / 280 + p.spin;
+    ctx.globalAlpha = 0.25 + p.flash * 0.4; ctx.fillStyle = p.col;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 13 + p.flash * 5, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#0a0018'; ctx.beginPath(); ctx.arc(p.x, p.y, 8, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = p.col; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, 8.5, t, t + 4.4); ctx.stroke();
+    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(p.x, p.y, 4.5, -t * 1.6, -t * 1.6 + 3.4); ctx.stroke();
+  }
+
   // hero
   if (hero) {
     let hx = hero.x, hy = hero.y, hs = 26;
@@ -875,6 +1187,16 @@ function render() {
     ctx.font = hs + 'px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(hero.emoji, hx, hy + 1);
   }
+
+  // laser beams
+  for (const bm of beams) {
+    const a = Math.min(1, bm.life / 0.4);
+    ctx.globalAlpha = a * 0.6; ctx.fillStyle = '#ffd600';
+    ctx.fillRect(0, bm.y - 9, LW, 18); ctx.fillRect(bm.x - 9, 0, 18, FIELD_H);
+    ctx.globalAlpha = a; ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, bm.y - 3, LW, 6); ctx.fillRect(bm.x - 3, 0, 6, FIELD_H);
+  }
+  ctx.globalAlpha = 1;
 
   // rings
   for (const r of rings) {
@@ -1124,9 +1446,10 @@ function buildLevelGrid() {
   let unlocked = 0;
   for (let i = 0; i < LEVELS.length; i++) if (save.stars[i]) unlocked = i + 1;
   LEVELS.forEach((L, i) => {
+    if (i === NEW_WORLD_AT) { const d = document.createElement('div'); d.className = 'world'; d.textContent = '✨ NEW WORLD ✨'; el.appendChild(d); }
     const b = document.createElement('button');
-    const lock = i > unlocked;
-    b.className = 'lv' + (lock ? ' locked' : '');
+    const lock = i > unlocked && i !== NEW_WORLD_AT;
+    b.className = 'lv' + (i >= NEW_WORLD_AT ? ' new' : '') + (lock ? ' locked' : '');
     const st = save.stars[i] || 0;
     b.innerHTML = (lock ? '🔒' : (i + 1)) + '<small>' + (lock ? '' : '★'.repeat(st) + '☆'.repeat(3 - st)) + '</small>';
     if (!lock) b.onclick = () => { ensureAudio(); startLevel(i); };
@@ -1188,7 +1511,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden && (st
 resize();
 buildLevelGrid();
 // test hook
-window.__BA = { set paddle(v) { paddleTarget = v; }, get pct() { return 1 - bricksLeft / totalBricks; }, get maxBalls() { return maxBalls; }, get hearts() { return hearts; }, get grid() { return grid; }, get orbs() { return orbs; }, startLevel, LEVELS, get balls() { return balls; }, spawnBall, get state() { return state; }, get bricksLeft() { return bricksLeft; }, get totalBricks() { return totalBricks; }, launch, applyCapsule, CAPSULES };
+window.__BA = { set paddle(v) { paddleTarget = v; }, get pct() { return 1 - bricksLeft / totalBricks; }, get maxBalls() { return maxBalls; }, get hearts() { return hearts; }, get grid() { return grid; }, get orbs() { return orbs; }, startLevel, LEVELS, get balls() { return balls; }, spawnBall, get state() { return state; }, get bricksLeft() { return bricksLeft; }, get totalBricks() { return totalBricks; }, launch, applyCapsule, CAPSULES, step(dt) { update(dt); updateFx(dt); }, get portals() { return portals; }, get paddleX() { return paddleX; }, get time() { return levelTime; } };
 </script>
 </body>
 </html>
