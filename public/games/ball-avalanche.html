@@ -23,6 +23,7 @@
   .lv small { display: block; font-size: 11px; letter-spacing: -1px; margin-top: 2px; color: #ffd54f; }
   .world { grid-column: 1 / -1; font-weight: 800; font-size: 15px; color: #ffd54f; margin-top: 8px; letter-spacing: 1px; }
   .lv.new { background: linear-gradient(180deg, #ab47bc, #6a1b9a); box-shadow: 0 4px 0 #38006b; }
+  .lv.mega { background: linear-gradient(180deg, #ff7043, #c62828); box-shadow: 0 4px 0 #7f0000; }
   .lv.locked { background: #2a2f4a; box-shadow: 0 4px 0 #161a2e; color: #6b7090; cursor: default; }
   .lv:active:not(.locked) { transform: translateY(3px); box-shadow: 0 1px 0 #1a237e; }
   .demo { width: 210px; height: 120px; margin: 4px auto 0; }
@@ -109,6 +110,7 @@ const EMPTY = 0, BRICK = 1, STEEL = 2, CAGE = 3, ORB = 4, HERO = 6, TNT = 7, TOU
 const ART = { '#': BRICK, 'T': TNT, 'X': TOUGH, 'S': STEEL, '_': EMPTY };
 const PORTAL_COLS = ['#40c4ff', '#ff9100', '#69f0ae', '#ff4081'];
 const NEW_WORLD_AT = 25;
+const WORLDS = { 25: '✨ NEW WORLD ✨', 40: '🌀 MEGA WORLD 🌀' };
 
 // ---------- themes ----------
 const THEMES = [
@@ -399,6 +401,181 @@ const LEVELS = [
       '..XXXXXXXXXXXX..'] }],
     orbs: [[17, 20, 'double'], [41, 20, 'double'], [3, 4, 'split'], [55, 4, 'split'], [2, 30, 'burst'], [56, 30, 'burst'], [2, 56, 'zap'], [14, 58, 'split'], [44, 58, 'split']],
     heroAt: [28, 2] },
+
+  // ===== MEGA WORLD (41-55): ring escapes, plinko buckets, domino TNT, spirals, picture smashes, portal elevator, a mega boss =====
+  { name: 'Onion Rings', hero: '🐞', theme: 12, tip: 'Find the way in, ring by ring!', entrance: [25, 34],
+    chambers: [[20, 58, 20, 11]],
+    gaps: [[22, 57, 16, 'h']],
+    paint(set) {
+      const ring = (a, b, c, d) => { for (let x = a; x <= c; x++) { set(x, b, STEEL); set(x, d, STEEL); } for (let y = b; y <= d; y++) { set(a, y, STEEL); set(c, y, STEEL); } };
+      ring(6, 4, 53, 47); ring(12, 10, 47, 41); ring(18, 16, 41, 35);
+      for (let x = 27; x <= 32; x++) { set(x, 4, BRICK); set(x, 41, BRICK); set(x, 16, BRICK); }
+    },
+    orbs: [[3, 30, 'split'], [55, 30, 'split'], [29, 2, 'bomb'], [10, 60, 'burst'], [48, 60, 'burst'], [8, 30, 'burst'], [50, 30, 'burst'], [29, 6, 'double'], [14, 30, 'split'], [44, 30, 'split'], [29, 37, 'zap'], [21, 19, 'double'], [37, 31, 'burst'], [16, 52, 'split'], [42, 52, 'split']],
+    heroAt: [28, 24] },
+  { name: 'Rainbow Smash', hero: '🐦', theme: 1, tip: 'Smash the rainbow!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    paint(set) {
+      for (let r = 1; r < 47; r++) for (let c = 1; c < 59; c++) {
+        const d = Math.hypot(c - 29.5, r - 46);
+        if (d >= 26 && d < 29) set(c, r, BRICK);
+        else if (d >= 23 && d < 26) set(c, r, TNT);
+        else if (d >= 20 && d < 23) set(c, r, TOUGH);
+        else if (d >= 17 && d < 20) set(c, r, BRICK);
+        else if (d >= 14 && d < 17) set(c, r, TOUGH);
+      }
+    },
+    orbs: [[8, 6, 'split'], [50, 6, 'split'], [29, 4, 'zap'], [3, 44, 'burst'], [55, 44, 'burst'], [16, 56, 'split'], [42, 56, 'split'], [29, 52, 'double'], [29, 62, 'burst'], [6, 62, 'split'], [52, 62, 'split']],
+    heroAt: [28, 39] },
+  { name: 'Plinko Party', hero: '🦩', theme: 9, tip: 'Hit the prize buckets!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    paint(set) {
+      for (let r = 1; r <= 12; r++) for (let c = 1; c <= 58; c++) set(c, r, BRICK);
+      for (let j = 0; j < 6; j++) { const r = 16 + j * 6; for (let c = (j % 2 ? 7 : 4); c < 56; c += 6) { set(c, r, BRICK); set(c + 1, r, BRICK); set(c, r + 1, BRICK); set(c + 1, r + 1, BRICK); } }
+      for (let c = 8; c <= 48; c += 8) for (let r = 52; r <= 60; r++) set(c, r, STEEL);
+    },
+    orbs: [[3, 56, 'split'], [11, 56, 'double'], [19, 56, 'burst'], [27, 56, 'bomb'], [35, 56, 'zap'], [43, 56, 'burst'], [52, 56, 'double'], [29, 30, 'double'], [12, 24, 'split'], [46, 24, 'split']],
+    heroAt: [28, 4] },
+  { name: 'Domino Drop', hero: '🦦', theme: 3, tip: 'Knock over the TNT dominoes!', entrance: [25, 34],
+    chambers: [[22, 58, 16, 11]],
+    gaps: [[24, 57, 12, 'h']],
+    paint(set) {
+      for (const r0 of [46, 30, 14]) for (let c = 4; c <= 55; c += 3) for (let r = r0; r < r0 + 5; r++) set(c, r, TNT);
+    },
+    orbs: [[29, 40, 'double'], [10, 40, 'split'], [48, 40, 'split'], [29, 24, 'burst'], [8, 24, 'split'], [50, 24, 'split'], [10, 8, 'bomb'], [48, 8, 'zap'], [3, 60, 'split'], [55, 60, 'split']],
+    heroAt: [28, 4] },
+  { name: 'Snail Shell', hero: '🐛', theme: 8, tip: 'Spin round and round to the middle!', entrance: [27, 32],
+    chambers: [[24, 62, 12, 7]],
+    gaps: [[26, 61, 8, 'h'], [30, 7, 20, 'v']],
+    paint(set) {
+      for (let a = 0; a < Math.PI * 6; a += 0.01) {
+        const rad = 5 + a * 7 / (2 * Math.PI);
+        set(Math.round(29.5 + rad * Math.cos(a)), Math.round(32 + rad * Math.sin(a)), STEEL);
+      }
+    },
+    orbs: [[8, 32, 'burst'], [50, 32, 'split'], [22, 10, 'double'], [29, 52, 'split'], [18, 20, 'split'], [40, 44, 'burst'], [3, 3, 'bomb'], [55, 3, 'zap'], [3, 62, 'split'], [55, 62, 'split']],
+    heroAt: [28, 30] },
+  { name: 'Pizza Party', hero: '🐤', theme: 6, tip: 'Pop the pepperoni!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    art: [{ x: 4, y: 6, s: 4, rows: [
+      'XXXXXXXXXXXXX',
+      '#############',
+      '.##TT###TT##.',
+      '..#TT###TT#..',
+      '..#########..',
+      '...##TT###...',
+      '...##TT###...',
+      '....#####....',
+      '.....###.....',
+      '.....###.....',
+      '......#......'] }],
+    orbs: [[1, 50, 'split'], [56, 50, 'split'], [29, 56, 'double'], [10, 58, 'burst'], [48, 58, 'burst'], [1, 20, 'zap'], [56, 20, 'bomb']],
+    heroAt: [28, 20] },
+  { name: 'Ice Castle', hero: '🦌', theme: 5, tip: 'Ice walls take 2 hits! ⚡ helps!', entrance: [25, 34],
+    chambers: [[12, 50, 36, 19]],
+    gaps: [[16, 49, 28, 'h']],
+    tough: [[8, 30, 44, 3], [6, 14, 8, 19], [46, 14, 8, 19], [24, 8, 12, 25]],
+    orbs: [[29, 40, 'zap'], [10, 40, 'split'], [48, 40, 'split'], [18, 20, 'double'], [40, 20, 'burst'], [3, 4, 'bomb'], [55, 4, 'split'], [29, 3, 'zap'], [3, 58, 'split'], [55, 58, 'split']],
+    heroAt: [28, 14] },
+  { name: 'Portal Elevator', hero: '🦘', theme: 4, tip: 'Ride the portals up, floor by floor!', entrance: [27, 32],
+    chambers: [[18, 58, 24, 11]],
+    gaps: [[22, 57, 16, 'h'], [40, 50, 8, 'h'], [14, 34, 8, 'h'], [40, 18, 8, 'h']],
+    steel: [[1, 50, 58, 1], [1, 34, 58, 1], [1, 18, 58, 1]],
+    portals: [[4, 62, 54, 42], [4, 42, 54, 26], [4, 26, 54, 10]],
+    orbs: [[10, 54, 'split'], [48, 62, 'burst'], [20, 42, 'double'], [40, 40, 'split'], [14, 26, 'burst'], [40, 26, 'zap'], [10, 8, 'split'], [46, 3, 'bomb'], [20, 12, 'double']],
+    heroAt: [28, 6] },
+  { name: 'Rocket Launch', hero: '🐒', theme: 10, tip: 'Blast off! Light the rocket fire!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    art: [{ x: 16, y: 8, s: 3, rows: [
+      '....S....',
+      '...S#S...',
+      '..S###S..',
+      '..#####..',
+      '..#XXX#..',
+      '..#X_X#..',
+      '..#XXX#..',
+      '..#####..',
+      '..#####..',
+      '.S#####S.',
+      'SS#####SS',
+      'S.#####.S',
+      '..TTTTT..',
+      '...TTT...',
+      '....T....'] }],
+    orbs: [[4, 6, 'split'], [52, 6, 'double'], [6, 30, 'burst'], [50, 30, 'burst'], [29, 58, 'bomb'], [8, 50, 'zap'], [48, 50, 'split'], [29, 2, 'split'], [12, 60, 'burst'], [44, 60, 'burst'], [29, 64, 'double'], [4, 18, 'split'], [52, 18, 'split']],
+    heroAt: [27, 22] },
+  { name: 'The Funnel', hero: '🐳', theme: 2, tip: 'Squeeze through the funnel!', entrance: [25, 34],
+    chambers: [[20, 60, 20, 9]],
+    gaps: [[22, 59, 16, 'h']],
+    paint(set) {
+      for (let k = 0; k <= 22; k++) { set(4 + k, 50 - k, STEEL); set(5 + k, 50 - k, STEEL); set(55 - k, 50 - k, STEEL); set(54 - k, 50 - k, STEEL); }
+    },
+    orbs: [[29, 24, 'double'], [29, 16, 'double'], [8, 56, 'split'], [50, 56, 'split'], [8, 20, 'burst'], [50, 20, 'burst'], [29, 40, 'bomb'], [16, 8, 'zap'], [42, 8, 'split']],
+    heroAt: [28, 3] },
+  { name: 'Ghost House', hero: '🐈‍⬛', theme: 14, tip: 'Boo! The floor blinks on and off!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    gates: [[4, 54, 52, 'h', 2.4, 0]],
+    art: [{ x: 8, y: 8, s: 4, rows: [
+      '...#####...',
+      '.#########.',
+      '###########',
+      '##XX###XX##',
+      '##XS###XS##',
+      '###########',
+      '####TTT####',
+      '###########',
+      '###########',
+      '#.##.#.##.#'] }],
+    orbs: [[2, 4, 'split'], [55, 4, 'split'], [2, 40, 'burst'], [55, 40, 'burst'], [29, 58, 'double'], [14, 58, 'split'], [44, 58, 'split'], [29, 2, 'zap']],
+    heroAt: [28, 26] },
+  { name: 'Laser Checkers', hero: '🦜', theme: 7, tip: '⚡ zaps cut through the ice!', entrance: [25, 34],
+    chambers: [[22, 58, 16, 11]],
+    gaps: [[24, 57, 12, 'h']],
+    paint(set) {
+      for (let by = 0; by < 8; by++) for (let bx = 0; bx < 9; bx++) if ((bx + by) % 2)
+        for (let r = 4 + by * 6; r < 10 + by * 6; r++) for (let c = 2 + bx * 6; c < 8 + bx * 6; c++) set(c, r, TOUGH);
+    },
+    orbs: [[4, 6, 'zap'], [28, 6, 'zap'], [52, 6, 'zap'], [16, 18, 'zap'], [40, 18, 'zap'], [4, 30, 'zap'], [28, 30, 'double'], [52, 30, 'zap'], [16, 42, 'burst'], [40, 42, 'burst'], [4, 60, 'split'], [54, 60, 'split']],
+    heroAt: [28, 1] },
+  { name: 'Fish Bowl', hero: '🐠', theme: 2, tip: 'Get in the bowl from the top!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    paint(set) {
+      for (let r = 1; r < 69; r++) for (let c = 1; c < 59; c++) {
+        const dx = c - 29.5, dy = r - 34, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+        if (d >= 24 && d < 25.6) { if (Math.abs(a + Math.PI / 2) < 0.5) continue; set(c, r, Math.abs(a - Math.PI / 2) < 0.15 ? BRICK : STEEL); }
+        else if (d < 24 && r > 14) set(c, r, BRICK);
+      }
+      for (const [c, r] of [[20, 20], [38, 26], [24, 44], [36, 48]]) { set(c, r, TNT); set(c + 1, r, TNT); set(c, r + 1, TNT); set(c + 1, r + 1, TNT); }
+    },
+    orbs: [[16, 34, 'double'], [42, 34, 'burst'], [29, 46, 'split'], [3, 4, 'split'], [55, 4, 'split'], [29, 4, 'bomb'], [2, 62, 'zap'], [55, 62, 'burst'], [16, 63, 'split'], [42, 63, 'split'], [29, 64, 'burst']],
+    heroAt: [28, 32] },
+  { name: 'Gate Gauntlet', hero: '🐆', theme: 13, tip: 'Time it! Zoom through the blinking gates!', entrance: [27, 32],
+    chambers: [[26, 8, 8, 61]],
+    gaps: [[25, 44, 6, 'v'], [34, 24, 6, 'v'], [25, 14, 6, 'v'], [34, 54, 6, 'v'], [27, 7, 6, 'h']],
+    gates: [[26, 60, 8, 'h', 2.5, 0], [26, 50, 8, 'h', 2.5, 0.6], [26, 40, 8, 'h', 2.5, 1.2], [26, 30, 8, 'h', 2.5, 1.8], [26, 20, 8, 'h', 2.5, 0.3]],
+    orbs: [[29, 55, 'split'], [29, 45, 'double'], [29, 35, 'burst'], [29, 25, 'split'], [29, 15, 'double'], [10, 30, 'burst'], [48, 30, 'burst'], [10, 56, 'split'], [48, 56, 'split'], [10, 6, 'bomb'], [48, 10, 'zap']],
+    heroAt: [28, 2] },
+  { name: 'Mega Robo', hero: '🐉', theme: 3, tip: 'MEGA BOSS! Blow up his TNT mouth and belly!', entrance: [1, 58], fill: false,
+    chambers: [], gaps: [],
+    art: [{ x: 6, y: 6, s: 3, rows: [
+      '.......SS.......',
+      '.......TT.......',
+      '.XXXXXXXXXXXXXX.',
+      '.X############X.',
+      '.X#SSS####SSS#X.',
+      '.X#S_S####S_S#X.',
+      '.X#SSS####SSS#X.',
+      '.X############X.',
+      '.X##TTTTTTTT##X.',
+      '.X############X.',
+      '.XXXXXXXXXXXXXX.',
+      '....XXX..XXX....',
+      '..XX########XX..',
+      '..XX##TTTT##XX..',
+      '..XX########XX..',
+      '..XXXXXXXXXXXX..'] }],
+    orbs: [[17, 30, 'double'], [41, 30, 'double'], [2, 4, 'split'], [56, 4, 'split'], [2, 30, 'burst'], [56, 30, 'burst'], [2, 58, 'zap'], [56, 58, 'zap'], [29, 58, 'bomb'], [14, 60, 'split'], [44, 60, 'split']],
+    heroAt: [28, 1] },
 ];
 
 const ORB_STYLE = {
@@ -1446,10 +1623,10 @@ function buildLevelGrid() {
   let unlocked = 0;
   for (let i = 0; i < LEVELS.length; i++) if (save.stars[i]) unlocked = i + 1;
   LEVELS.forEach((L, i) => {
-    if (i === NEW_WORLD_AT) { const d = document.createElement('div'); d.className = 'world'; d.textContent = '✨ NEW WORLD ✨'; el.appendChild(d); }
+    if (WORLDS[i]) { const d = document.createElement('div'); d.className = 'world'; d.textContent = WORLDS[i]; el.appendChild(d); }
     const b = document.createElement('button');
-    const lock = i > unlocked && i !== NEW_WORLD_AT;
-    b.className = 'lv' + (i >= NEW_WORLD_AT ? ' new' : '') + (lock ? ' locked' : '');
+    const lock = i > unlocked && !WORLDS[i];
+    b.className = 'lv' + (i >= 40 ? ' mega' : i >= NEW_WORLD_AT ? ' new' : '') + (lock ? ' locked' : '');
     const st = save.stars[i] || 0;
     b.innerHTML = (lock ? '🔒' : (i + 1)) + '<small>' + (lock ? '' : '★'.repeat(st) + '☆'.repeat(3 - st)) + '</small>';
     if (!lock) b.onclick = () => { ensureAudio(); startLevel(i); };
