@@ -23,6 +23,11 @@
   .lv small { display: block; font-size: 11px; letter-spacing: -1px; margin-top: 2px; color: #ffd54f; }
   .world { grid-column: 1 / -1; font-weight: 800; font-size: 15px; color: #ffd54f; margin-top: 8px; letter-spacing: 1px; }
   .lv.new { background: linear-gradient(180deg, #ab47bc, #6a1b9a); box-shadow: 0 4px 0 #38006b; }
+  .btn.mega { font-size: 19px; padding: 12px 22px; color: #fff; background: linear-gradient(180deg, #ff7043, #c62828); box-shadow: 0 6px 0 #7f0000, 0 0 22px rgba(255, 112, 67, 0.6); animation: megaPulse 1.4s ease-in-out infinite; }
+  @keyframes megaPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+  .tabs { display: flex; gap: 6px; margin: 10px 0 0; flex-wrap: wrap; justify-content: center; }
+  .tabs button { border: none; border-radius: 12px; padding: 8px 12px; font: inherit; font-weight: 800; font-size: 14px; color: #fff; background: #303f9f; cursor: pointer; }
+  .tabs button:last-child { background: #c62828; }
   .lv.mega { background: linear-gradient(180deg, #ff7043, #c62828); box-shadow: 0 4px 0 #7f0000; }
   .lv.locked { background: #2a2f4a; box-shadow: 0 4px 0 #161a2e; color: #6b7090; cursor: default; }
   .lv:active:not(.locked) { transform: translateY(3px); box-shadow: 0 1px 0 #1a237e; }
@@ -49,6 +54,8 @@
   <canvas class="demo" id="demo" width="420" height="240"></canvas>
   <div class="sub">Sneak one ball through the crack. Pop the orbs. Watch it turn into a <b style="color:#ffd54f">million balls!</b></div>
   <button class="btn" id="playBtn">PLAY ▶</button>
+  <button class="btn mega" id="megaBtn">🌀 NEW! MEGA WORLD ▶</button>
+  <div class="tabs"><button data-w="0">World 1</button><button data-w="25">✨ New World</button><button data-w="40">🌀 Mega World</button></div>
   <div class="levels" id="levelGrid"></div>
   <div class="tip">Slide your thumb under the paddle to steer · Tap to launch · Arrows + Space work too</div>
 </div>
@@ -1623,7 +1630,8 @@ function buildLevelGrid() {
   let unlocked = 0;
   for (let i = 0; i < LEVELS.length; i++) if (save.stars[i]) unlocked = i + 1;
   LEVELS.forEach((L, i) => {
-    if (WORLDS[i]) { const d = document.createElement('div'); d.className = 'world'; d.textContent = WORLDS[i]; el.appendChild(d); }
+    if (i === 0) { const d = document.createElement('div'); d.className = 'world'; d.id = 'world0'; d.textContent = '🌱 WORLD 1'; el.appendChild(d); }
+    if (WORLDS[i]) { const d = document.createElement('div'); d.className = 'world'; d.id = 'world' + i; d.textContent = WORLDS[i]; el.appendChild(d); }
     const b = document.createElement('button');
     const lock = i > unlocked && !WORLDS[i];
     b.className = 'lv' + (i >= 40 ? ' mega' : i >= NEW_WORLD_AT ? ' new' : '') + (lock ? ' locked' : '');
@@ -1642,6 +1650,8 @@ let pausedFrom = 'play';
 function toMenu() { state = 'menu'; showScreen('startScreen'); }
 
 document.getElementById('playBtn').onclick = () => { ensureAudio(); startLevel(firstOpenLevel()); };
+document.getElementById('megaBtn').onclick = () => { ensureAudio(); startLevel(40); };
+for (const t of document.querySelectorAll('.tabs button')) t.onclick = () => { const w = document.getElementById('world' + t.dataset.w); if (w) w.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
 document.getElementById('nextBtn').onclick = () => startLevel(Math.min(levelIdx + 1, LEVELS.length - 1));
 document.getElementById('replayBtn').onclick = () => startLevel(levelIdx);
 document.getElementById('retryBtn').onclick = () => startLevel(levelIdx);
