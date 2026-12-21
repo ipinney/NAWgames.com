@@ -3,6 +3,15 @@
 
 const GAMES = [
   {
+    slug: 'tower-tumble',
+    title: 'Tower Tumble',
+    creator: 'Ivan',
+    description: 'Tap a tower and BOOM, a ball flies out of the cannon and smashes into it. Knock every single block off the floating platform before you run out of balls. Topple stacks, pyramids, houses and castles full of smiley blockies, shatter candy glass and set off TNT chain reactions. Use power balls: the giant MEGA ball, the TRIPLE shot and the BOOM bomb. 30 levels across Sunny Park, Candy Castle and floaty low-gravity Moon Base. Earn up to 3 stars per level to unlock new balls like a soccer ball, a watermelon, a planet and a golden ball.',
+    createdAt: '2026-12-21',
+    thumbnail: '/images/tower-tumble-preview.png',
+    color: 'from-sky-400 to-fuchsia-700',
+  },
+  {
     slug: 'dirt-bike-racing',
     title: 'Dirt Bike Racing',
     creator: 'Nolan',
