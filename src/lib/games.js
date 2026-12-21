@@ -3,6 +3,15 @@
 
 const GAMES = [
   {
+    slug: 'mega-drop',
+    title: 'Mega Drop',
+    creator: 'Ivan',
+    description: 'Slide the dropper and let go: one ball falls into a giant gravity course and you get to watch the chaos. It bounces down glowing pegs, rolls into x2, x3 and x5 gates that split it into more and more balls, smashes a rainbow piñata for 15 more, warps through portals, floats through a Zero Gravity zone, gets batted by spinners and launched by trampolines, then hits the MEGA SPLIT x10 and a flood of hundreds of balls pours into the prize buckets. Aim for the narrow 1000 JACKPOT in the middle and tap to SHAKE the board three times a drop. Golden balls score 5x. 12 boards in Candy Clouds, Space Station and Party Volcano, star scores, 6 ball styles to unlock, and Free Drop with a brand new course every drop.',
+    createdAt: '2026-12-21',
+    thumbnail: '/images/mega-drop-preview.png',
+    color: 'from-pink-400 to-purple-800',
+  },
+  {
     slug: 'dirt-bike-racing',
     title: 'Dirt Bike Racing',
     creator: 'Nolan',
