@@ -3,6 +3,15 @@
 
 const GAMES = [
   {
+    slug: 'wobble-band',
+    title: 'Wobble Band',
+    creator: 'Ivan',
+    description: 'Make your own music with six gummy blobs who sing, drum and wobble to every note you place. Tap the squares to drop in jelly notes and hear them loop, always in tune. Switch between 24 sounds, from Boom Kit and Tuba to Music Box, Kazoo and a whole Zoo, or press the microphone and turn YOUR voice into an instrument. Roll the dice for an instant groove, bang the jam pads, and pick a mood: Beach, Spooky, Disco, Moon or Snow. Build four parts, line them up on the Song Train, then hit SHOW for a full concert with a crowd, fireworks and music you can bend with your finger. Play 12 Beat Quests like Twinkle Twinkle and Jingle Bells to win hats for the band, and send your song to a friend with a link.',
+    createdAt: '2026-12-25',
+    thumbnail: '/images/wobble-band-preview.png',
+    color: 'from-amber-300 to-pink-600',
+  },
+  {
     slug: 'mega-drop',
     title: 'Mega Drop',
     creator: 'Ivan',
