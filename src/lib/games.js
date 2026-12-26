@@ -3,6 +3,15 @@
 
 const GAMES = [
   {
+    slug: 'string-slicer',
+    title: 'String Slicer',
+    creator: 'Ivan',
+    description: 'A bouncing blade, a giant glowing harp, and every string you slice plays the next note of a real song. Tap when the blade SHINES for a PERFECT dive that rips through even more strings, and get 3 in a row for the MEGA BLADE. Drag to steer while you slice: grab stars and coins, set off TNT and dodge the steel plates. Tap fast during a rip for extra slices. 20 songs in 4 worlds, from Twinkle Twinkle to Jingle Bells to the Mountain King, with a Knot Monster boss at the end of each world. Spend your coins on new blades like a carrot, a swordfish, an ice pop and an axe guitar, or see how many strings you can cut in the 60 second Rush.',
+    createdAt: '2026-12-25',
+    thumbnail: '/images/string-slicer-preview.png',
+    color: 'from-emerald-400 to-fuchsia-700',
+  },
+  {
     slug: 'mega-drop',
     title: 'Mega Drop',
     creator: 'Ivan',
