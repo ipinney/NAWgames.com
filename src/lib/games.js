@@ -3,6 +3,15 @@
 
 const GAMES = [
   {
+    slug: 'kill-the-rocket',
+    title: 'Kill the Rocket',
+    creator: 'Wyatt',
+    description: 'Rockets come from everywhere and monsters stomp along the ground. Tap them and your little tank goes BOOM! Every rocket blows up in a big fireball that sets off more rockets and flattens the monsters below, so go for a TRIPLE BOOM. Pop a rainbow rocket for a giant firework, fill up the MEGA BOOM to blast the whole sky, and shoot the presents for triple shots, shields and hearts. 20 levels in 4 worlds with a giant monster boss at the end of each one, 6 rides to unlock like a fire truck, a dino, a shark that shoots fish and a UFO, and an endless Rocket Storm.',
+    createdAt: '2026-12-28',
+    thumbnail: '/images/kill-the-rocket-preview.png',
+    color: 'from-sky-400 to-red-600',
+  },
+  {
     slug: 'string-slicer',
     title: 'String Slicer',
     creator: 'Ivan',
